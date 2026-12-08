@@ -1,0 +1,74 @@
+{
+  "style": "Festive cut-paper, hard shadows",
+  "summary": "A warm cream page dressed for December: fir green, holly red and tinsel gold, chunky cards with thick dark outlines and solid offset shadows, a row of fairy-light dots under the header and a playful handwritten-style display face. It looks like a paper craft kit, and the main tool sits right in the hero.",
+  "scheme": "light",
+  "specimen": "Little winter secrets",
+  "colors": [
+    { "token": "bg", "name": "Snow cream", "hex": "#fffaf1", "role": "Page background" },
+    { "token": "fg", "name": "Pine ink", "hex": "#163028", "role": "Headlines, body text, outlines" },
+    { "token": "accent", "name": "Holly red", "hex": "#c81e3a", "role": "Primary button, star marks, links" },
+    { "token": "bg-deep", "name": "Fir green", "hex": "#143d2c", "role": "Hero panel, thick borders, solid offset shadows" },
+    { "token": "surface", "name": "Paper", "hex": "#fffdf8", "role": "Cards, header, form panel" },
+    { "token": "board", "name": "Calendar red", "hex": "#e23d4a", "role": "The calendar board behind the doors" },
+    { "token": "gold", "name": "Tinsel gold", "hex": "#f0c14b", "role": "Panel edges, door flaps, light dots" },
+    { "token": "berry", "name": "Berry", "hex": "#7c1630", "role": "Door numbers and small badges" },
+    { "token": "tint-pink", "name": "Sugar pink", "hex": "#ffe4e8", "role": "Step card tint" },
+    { "token": "tint-mint", "name": "Mint", "hex": "#dff6e6", "role": "Step card tint" },
+    { "token": "tint-butter", "name": "Butter", "hex": "#fff3c4", "role": "Step card tint" },
+    { "token": "line", "name": "Soft rule", "hex": "rgba(20, 61, 44, 0.12)", "role": "Dividers inside lists and FAQs" }
+  ],
+  "fonts": [
+    { "role": "Display", "family": "ZCOOL KuaiLe", "stack": "\"ZCOOL KuaiLe\", cursive", "source": "Google Fonts", "license": "SIL Open Font License", "cdn": "@fontsource/zcool-kuaile@5/latin-400.css", "note": "A Chinese display face; only its Latin subset is loaded" },
+    { "role": "Interface bold", "family": "Noto Sans SC", "stack": "\"Noto Sans SC\", system-ui, sans-serif", "source": "Google Fonts", "license": "SIL Open Font License", "cdn": "@fontsource/noto-sans-sc@5/latin-700.css", "note": "Latin subset only, to keep it light" },
+    { "role": "Body", "family": "Noto Sans SC", "stack": "\"Noto Sans SC\", system-ui, sans-serif", "source": "Google Fonts", "license": "SIL Open Font License", "cdn": "@fontsource/noto-sans-sc@5/latin-400.css", "note": "Latin subset only, regular weight" }
+  ],
+  "type": [
+    { "token": "display", "use": "Section headlines, led by a red four-point star", "font": 0, "size": "clamp(1.75rem, 3.1vw, 2.75rem)", "weight": 400, "lineHeight": "1.2", "tracking": "0", "measured": "44px at 1440px wide, 28px on phones" },
+    { "token": "hero", "use": "Product name in the hero panel", "font": 1, "size": "clamp(1.6rem, 2.2vw, 1.875rem)", "weight": 700, "lineHeight": "1.15", "tracking": "0", "measured": "30px, white on fir green" },
+    { "token": "title", "use": "Card titles", "font": 0, "size": "1.375rem", "weight": 400, "lineHeight": "1.4", "tracking": "0", "measured": "22px" },
+    { "token": "lead", "use": "Hero intro and form labels", "font": 1, "size": "1.0625rem", "weight": 700, "lineHeight": "1.3", "tracking": "0", "measured": "17px" },
+    { "token": "body", "use": "Card text and answers", "font": 2, "size": "1rem", "weight": 400, "lineHeight": "1.55", "tracking": "0", "measured": "15-16px" },
+    { "token": "number", "use": "Door numbers", "font": 1, "size": "1.375rem", "weight": 700, "lineHeight": "1", "tracking": "0", "measured": "22px in Berry on small pink tags" }
+  ],
+  "space": { "unit": "2px", "scale": [2, 4, 6, 8, 10, 12, 16, 24, 48], "container": "1100px", "gutter": "24px", "section": "80px" },
+  "radius": [
+    { "token": "radius-door", "value": "6px", "use": "Calendar doors and number tags" },
+    { "token": "radius-card", "value": "22px", "use": "Cards and the form panel" },
+    { "token": "radius-panel", "value": "36px", "use": "The hero panel and the header bar" },
+    { "token": "radius-pill", "value": "999px", "use": "Buttons, colour choices, inputs" }
+  ],
+  "line": "3px solid #143d2c",
+  "shadow": "5px 5px 0 #143d2c",
+  "motion": [
+    { "token": "ease-out", "value": "cubic-bezier(0.2, 0.8, 0.2, 1)", "use": "Suggested for door flips and button presses; the site itself runs almost without CSS transitions" },
+    { "token": "dur-fast", "value": "120ms", "use": "Button press: shadow shrinks, button moves into it" },
+    { "token": "dur", "value": "200ms" }
+  ],
+  "layout": [
+    "A pill-shaped header bar with a thick dark outline floats on cream, with a row of red, yellow, green and blue fairy-light dots strung under it.",
+    "The hero is one framed green panel: a live sample of the 24-door calendar on the left, the product name, a three-line pitch and the create form on the right, so you can start without scrolling.",
+    "Below, every block is a chunky outlined card with a solid offset shadow; steps use pastel tints (pink, mint, butter) and reasons use plain paper cards in a three-column grid.",
+    "Section headlines are left-aligned in the playful display face, each led by a small red four-point star.",
+    "A content column of about 1100px; on phones the hero stacks and a bottom tab bar takes over navigation."
+  ],
+  "right": [
+    { "title": "The product is the hero", "body": "A real sample calendar and the create form sit in the first screen. Visitors see exactly what they will make and can make it in one step." },
+    { "title": "A theme you feel instantly", "body": "Fir green, holly red, tinsel gold and fairy-light dots say December before any text is read, without stock photos or heavy illustrations." },
+    { "title": "Hard shadows make it tactile", "body": "Thick dark outlines and solid offset shadows make cards and buttons look like cut paper you could press. It fits a gift-like, handmade idea." },
+    { "title": "Plain words for a simple tool", "body": "Short steps, a reassuring line under the button and a long FAQ answer the real worries (accounts, privacy, time zones) in simple language." },
+    { "title": "Colour choices with names", "body": "Theme options carry small, warm names and a colour dot, which turns a setting into part of the fun." }
+  ],
+  "careful": [
+    "Three typefaces, many tints, outlines and dots make the page busy; visual design was the part reviewers disagreed on. Cut one or two decorations if you borrow this.",
+    "The display face is a Chinese font with quirky Latin letters; it is fun in short headings but tiring in long ones. Keep display lines short.",
+    "Using a CJK font for Latin text can break punctuation: apostrophes render with extra width (friend’ s). Use a Latin font for body text or test every glyph.",
+    "Seasonal styling dates quickly; keep the base system neutral and switch the festive colours per season."
+  ],
+  "apply": [
+    "Start from a cream page (#fffaf1), dark pine text and one strong red for the main action; add a deep green and a gold as secondary colours.",
+    "Give cards and buttons a 3px dark outline and a solid 5px 5px offset shadow with no blur; on press, move the button 3px into its shadow.",
+    "Put a working version of your product (or its main form) inside the hero panel instead of a picture of it.",
+    "Use one playful display face only for headlines and short card titles, and a sturdy sans for everything else.",
+    "Add one small decorative motif that repeats (a dot string, a star before each headline) rather than many different ornaments."
+  ]
+}

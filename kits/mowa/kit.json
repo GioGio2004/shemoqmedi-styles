@@ -1,0 +1,72 @@
+{
+  "style": "Black studio with soft 3D, pills and one electric blue",
+  "summary": "A pure black page split by faint vertical column lines, with a glossy black 3D form in the middle of the first screen. One plain Swiss sans in regular weight does everything, from 130px titles to small lowercase labels. Rounded pills and tiles, one electric blue for the main action, and a real light mode behind a toggle.",
+  "scheme": "both",
+  "specimen": "soft shapes, sharp sites",
+  "colors": [
+    { "token": "bg", "name": "Void", "hex": "#000000", "role": "Page background in dark mode" },
+    { "token": "fg", "name": "White", "hex": "#ffffff", "role": "All text in dark mode, the active side of the theme toggle" },
+    { "token": "accent", "name": "Electric blue", "hex": "#000dff", "role": "The main contact button, the active filter chip, small 'new' tags" },
+    { "token": "surface", "name": "Charcoal", "hex": "#1a1a1a", "role": "Stat tiles, the menu pill, the project preview panel" },
+    { "token": "surface-2", "name": "Soot", "hex": "#1f1f1f", "role": "Tags and pills on top of panels" },
+    { "token": "fg-muted", "name": "Mist", "hex": "rgba(255, 255, 255, 0.6)", "role": "Secondary labels and inactive options" },
+    { "token": "line", "name": "Column line", "hex": "rgba(255, 255, 255, 0.15)", "role": "The vertical page columns, pill outlines, chip borders" },
+    { "token": "paper", "name": "Light mode", "hex": "#ffffff", "role": "Page background in light mode" },
+    { "token": "ink", "name": "Ink", "hex": "#111111", "role": "Text in light mode" }
+  ],
+  "fonts": [
+    { "role": "Everything", "family": "Helvetica Neue", "stack": "\"Helvetica Neue\", \"Inter\", \"Inter Variable\", Helvetica, Arial, sans-serif", "source": "System font (Linotype, commercial)", "license": "Commercial system font. Free stand-in: Inter (SIL OFL)", "cdn": "@fontsource-variable/inter@5/index.css", "previewFamily": "Inter" }
+  ],
+  "type": [
+    { "token": "display", "use": "Page titles", "font": 0, "size": "clamp(2.9rem, 9vw, 8.1rem)", "weight": 400, "lineHeight": "0.9", "tracking": "-0.04em", "measured": "130px at 1440px wide, 47px on phones" },
+    { "token": "title", "use": "Section titles", "font": 0, "size": "clamp(2rem, 4.2vw, 3.75rem)", "weight": 400, "lineHeight": "1", "tracking": "-0.03em", "measured": "46-60px" },
+    { "token": "stat", "use": "Numbers in the stat tiles", "font": 0, "size": "1.625rem", "weight": 400, "lineHeight": "1.1", "tracking": "-0.01em", "measured": "26px" },
+    { "token": "lead", "use": "Studio introduction", "font": 0, "size": "1.125rem", "weight": 400, "lineHeight": "1.4", "tracking": "0", "measured": "18px desktop, 16px phones" },
+    { "token": "body", "use": "Paragraphs", "font": 0, "size": "0.875rem", "weight": 400, "lineHeight": "1.75", "tracking": "0", "measured": "14-15px with a loose 1.75 line-height" },
+    { "token": "label", "use": "Buttons, service lists, chips (written in lowercase)", "font": 0, "size": "0.8125rem", "weight": 400, "lineHeight": "1.3", "tracking": "0.01em", "measured": "13px" }
+  ],
+  "space": { "unit": "4px", "scale": [4, 8, 12, 16, 24, 40, 64, 120], "container": "100%", "gutter": "40px", "section": "120px" },
+  "radius": [
+    { "token": "radius-sm", "value": "12px", "use": "Stat tiles, small panels" },
+    { "token": "radius-md", "value": "18px", "use": "Project cards" },
+    { "token": "radius-lg", "value": "28px", "use": "Large panels and the menu" },
+    { "token": "radius-pill", "value": "100px", "use": "Every button, toggle and filter chip" },
+    { "token": "radius-round", "value": "50%", "use": "Icon buttons with an arrow or a messenger icon" }
+  ],
+  "line": "1px solid rgba(255, 255, 255, 0.15)",
+  "shadow": "0 15px 30px -10px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.04)",
+  "motion": [
+    { "token": "ease", "value": "ease", "use": "Hovers and colour changes" },
+    { "token": "ease-out", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "use": "Panels, cards and text arriving" },
+    { "token": "dur-fast", "value": "300ms" },
+    { "token": "dur", "value": "600ms" },
+    { "token": "dur-slow", "value": "1200ms", "use": "Large reveals" }
+  ],
+  "layout": [
+    "The screen is divided into five equal columns by faint vertical lines that run through the whole page; text blocks and buttons start on those lines.",
+    "A small monogram sits top left, a pill dark/light switch top centre, and a round icon button, an outlined pill and a dark menu pill with an arrow chip top right.",
+    "The first screen is a glossy black 3D form filling the middle, with short lowercase service lists on the column lines, four rounded stat tiles and the introduction bottom left, a row of pill buttons (one electric blue) along the bottom, and a small project preview panel bottom right.",
+    "Inner pages open with a 130px title and a big arrow, a row of pill filters with counts, then a two-column grid of rounded project cards, each with a round arrow button and a sector pill underneath."
+  ],
+  "right": [
+    { "title": "One face, one weight", "body": "A plain Swiss sans in regular weight from 13px to 130px. Big sizes with -0.04em tracking feel confident without going bold, and the whole site reads as one voice." },
+    { "title": "Columns you can see", "body": "The thin vertical lines make the grid visible. Text, tiles and buttons visibly snap to them, which turns a dark empty page into a composed one." },
+    { "title": "A 3D object instead of a photo", "body": "A soft, glossy black form on a black page gives depth and identity in one move, without competing with the white type." },
+    { "title": "Pills everywhere, blue once", "body": "Every control is a pill or a circle, so the interface feels soft and consistent. Only one pill per screen is electric blue, so the main action stands out." },
+    { "title": "A real light mode", "body": "The theme switch sits in the middle of the header, not hidden in a menu, and the light version keeps the same structure." }
+  ],
+  "careful": [
+    "Make sure the work is there before the effects: an agency page whose project area says 'coming soon' undoes the first impression.",
+    "Fixed cookie bars and floating pills can cover the hero text on phones. Test small screens and keep overlays out of the reading area.",
+    "A WebGL hero costs battery and memory. Give it a still fallback, pause it off screen, and add alt text to every project image.",
+    "Pure #000 with pure white text is harsh for long reading; keep paragraphs short or soften the text a touch."
+  ],
+  "apply": [
+    "Set a pure black page with white text and one electric blue (#000dff) for the main action only.",
+    "Draw five faint vertical column lines (white at 15%) across the full page and align every block to them.",
+    "Use one sans in regular weight: titles at 0.9 line-height and -0.04em tracking, body at 14-15px with 1.75 line-height.",
+    "Make every control a pill (100px radius) or a circle; give tiles 12px and cards 18px corners on a #1a1a1a surface.",
+    "Put a visible dark/light toggle in the centre of the header and build the light theme with the same tokens swapped.",
+    "Animate with ease-out over 600ms for arrivals and plain ease for hovers."
+  ]
+}

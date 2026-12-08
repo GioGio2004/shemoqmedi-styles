@@ -83,7 +83,7 @@ function tokensJson({ kit: k }) {
 
 function designMd({ kit: k, site: s }) {
   const L = [];
-  L.push(`# ${k.style}`, '', `Design system learned from **[${s.title}](${s.url})** by ${s.creator}, Shemoqmedi ${s.award}, ${day(s.awardDate)}.`,
+  L.push(`# ${k.style}`, '', `Design system learned from **[${s.title}](${s.url})** by ${s.creator}, ${status(s)}, ${day(s.awardDate)}.`,
     `Listing: ${s.listingUrl}`, '', k.summary, '',
     '> Learn from the system, do not clone the site. Never copy its logo, name, illustrations, photos, 3D models or text. Use your own content and make it yours.', '');
   L.push('## Colour', '', '| Token | Name | Hex | Role |', '|---|---|---|---|');
@@ -112,7 +112,7 @@ function designMd({ kit: k, site: s }) {
 function skillMd(x) {
   const { kit: k, site: s } = x;
   const fm = ['---', `name: style-${s.slug}`,
-    `description: Apply the "${k.style}" design style, learned from ${s.title} (Shemoqmedi Site of the Day), to this project's UI. Use when the user asks to restyle the app, make it look like the ${s.title} kit, or apply the ${s.slug} style kit.`, '---', ''];
+    `description: Apply the "${k.style}" design style, learned from ${s.title} (${status(s)}), to this project's UI. Use when the user asks to restyle the app, make it look like the ${s.title} kit, or apply the ${s.slug} style kit.`, '---', ''];
   const body = [`# Apply the "${k.style}" style`, '',
     'You restyle the user\'s existing interface with the design system below. Work like a careful designer:', '',
     '1. Look at how the project styles things first (CSS files, Tailwind config, CSS-in-JS, component library) and put the tokens where they belong. With Tailwind v4, add the `@theme` block from the kit\'s `tailwind.css`; otherwise add the custom properties from `tokens.css`.',
@@ -126,7 +126,7 @@ function skillMd(x) {
 }
 
 function readmeTxt({ kit: k, site: s }) {
-  return [`# ${k.style}: style kit`, '', `Learned from ${s.title} (${s.url}) by ${s.creator}. Shemoqmedi ${s.award}, ${day(s.awardDate)}.`, '',
+  return [`# ${k.style}: style kit`, '', `Learned from ${s.title} (${s.url}) by ${s.creator}. ${status(s)}, ${day(s.awardDate)}.`, '',
     '## Use it with Claude Code', '', `Copy the folder \`skill/style-${s.slug}\` into your project's \`.claude/skills/\` folder, then ask Claude: "apply the ${s.slug} style".`, '',
     '## Use it with any AI chat', '', 'Paste DESIGN.md into the chat and ask it to restyle your interface with it.', '',
     '## Use it by hand', '', 'Import tokens.css (or tailwind.css for Tailwind CSS v4) and follow DESIGN.md.', '',
@@ -190,6 +190,18 @@ body.wall{overflow:hidden;background:#f6f6f4;height:100vh;height:100dvh;overscro
 #tip.on{opacity:1}#tip b{display:block;font:600 14px/1.3 var(--head)}#tip span{opacity:.7}
 #hint{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:4;pointer-events:none;font:500 13px/1 var(--ui);color:#0a0a0a;background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);padding:12px 16px;border-radius:999px;transition:opacity .6s .2s}
 #hint.gone{opacity:0}
+#intro{position:fixed;inset:0;z-index:20;display:none;align-items:center;background:rgba(246,246,244,.9);-webkit-backdrop-filter:blur(24px) saturate(1.3);backdrop-filter:blur(24px) saturate(1.3);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.intro-on #intro{display:flex}#intro.out{opacity:0;transform:scale(1.04);pointer-events:none}
+.intro-on #hint,.intro-on .pill{opacity:0}
+.intro-in{width:100%;padding:clamp(28px,6vw,96px);display:grid;gap:clamp(28px,4vw,56px)}
+.intro-k{display:inline-flex;align-items:center;gap:10px;font:600 15px/1 var(--head)}.intro-k i{width:10px;height:10px;background:var(--accent)}
+#intro h2{font:800 clamp(40px,6vw,104px)/.94 var(--head);font-stretch:88%;letter-spacing:-.04em;max-width:17ch;color:#0a0a0a}
+#intro h2 em{font-style:normal;color:var(--accent)}
+.intro-row{display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px}
+.intro-go{height:64px;padding:0 32px;border-radius:999px;border:0;background:#0a0a0a;color:#fff;font:600 18px/1 var(--head);cursor:pointer;display:inline-flex;align-items:center;gap:12px;transition:background .25s,transform .4s cubic-bezier(.16,1,.3,1)}
+.intro-go:hover{background:var(--accent);transform:translateY(-2px)}.intro-go span{transition:transform .4s cubic-bezier(.16,1,.3,1)}.intro-go:hover span{transform:translateX(4px)}
+.intro-how{color:#555;font-size:16px;max-width:36ch}.intro-load{font:500 13px/1 var(--ui);color:#888;text-transform:uppercase;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.pill{transition:transform .4s cubic-bezier(.16,1,.3,1),background .3s,opacity .6s}
 #panel{position:fixed;inset:0;z-index:10;overflow:auto;background:rgba(246,246,244,.86);-webkit-backdrop-filter:blur(28px) saturate(1.4);backdrop-filter:blur(28px) saturate(1.4);opacity:0;visibility:hidden;transform:scale(1.02);transition:opacity .45s cubic-bezier(.16,1,.3,1),transform .45s cubic-bezier(.16,1,.3,1),visibility 0s .45s;outline:0}
 .open #panel{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 #panel .close{position:sticky;top:22px;float:right;margin:22px 22px 0 0}
@@ -199,7 +211,7 @@ body.wall{overflow:hidden;background:#f6f6f4;height:100vh;height:100dvh;overscro
 .nogl #panel{position:static;opacity:1;visibility:visible;transform:none;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .nogl .pill{position:absolute}
 /* kit pages: every value comes from the kit via custom properties */
-.kit a{color:inherit}.kit .pill{color:#0a0a0a}.kit .kbtn{color:var(--fg)}.kit .kbtn.ghost{color:var(--bg)}.kit .pill.bl{cursor:pointer;font-variant-numeric:normal}.kit .pill.bl:hover{transform:scale(1.04)}.kit .pill svg{width:14px;height:14px}
+.kit{overflow-x:clip}.kit a{color:inherit}.kit .pill{color:#0a0a0a}.kit .kbtn{color:var(--fg)}.kit .kbtn.ghost{color:var(--bg)}.kit .pill.bl{cursor:pointer;font-variant-numeric:normal}.kit .pill.bl:hover{transform:scale(1.04)}.kit .pill svg{width:14px;height:14px}
 .js .kit [data-r]{opacity:0;transform:translateY(28px);transition:opacity var(--slow) var(--ease),transform var(--slow) var(--ease)}.js .kit [data-r].in{opacity:1;transform:none}
 .khero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:96px clamp(20px,4vw,56px) 0}
 .kmeta{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:auto}
@@ -254,7 +266,10 @@ body.wall{overflow:hidden;background:#f6f6f4;height:100vh;height:100dvh;overscro
 `;
 
 const DL = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v9m0 0L4 7m4 4l4-4M2 14h12"/></svg>';
-const fontLinks = list => [...new Set([...UI_FONTS, ...list])].map(u => `<link rel="stylesheet" href="${CDN}${u}">`).join('\n');
+const fontLinks = (list, lazy) => [...new Set([...UI_FONTS, ...list])].map(u => lazy && !UI_FONTS.includes(u)
+  ? `<link rel="stylesheet" href="${CDN}${u}" media="print" onload="this.media='all'" data-kf>`
+  : `<link rel="stylesheet" href="${CDN}${u}">`).join('\n');
+const status = s => s.award === 'Listed' ? 'Listed on Shemoqmedi' : 'Shemoqmedi ' + s.award;
 const kitFonts = k => k.fonts.map(f => f.cdn).filter(Boolean);
 const zipName = s => `${s.slug}-style-kit.zip`;
 
@@ -278,29 +293,36 @@ function indexPage() {
   }).join('\n');
   const data = kits.map(({ kit: k, site: s }) => ({ slug: s.slug, title: s.title, style: k.style, specimen: k.specimen, specimen2: k.specimen2, specimen2Font: k.specimen2Font,
     colors: k.colors, fonts: k.fonts.map(f => ({ family: f.family, stack: f.stack, italic: !!f.italic, stretch: f.stretch })), type: k.type, motion: k.motion, radius: k.radius }));
-  const title = 'Shemoqmedi Styles: design systems from award-winning sites, ready for Claude';
-  const desc = 'Free style kits learned from Shemoqmedi Site of the Day winners: colours, type, spacing, motion and what each site does right, packed as tokens and a Claude skill.';
+  const title = 'Shemoqmedi Styles: design systems from standout sites, ready for Claude';
+  const desc = 'Free style kits learned from sites listed and awarded on Shemoqmedi: colours, type, spacing, motion and what each site does right, packed as tokens and a Claude skill.';
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${BASE}/">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${BASE}/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#f6f6f4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Crect x='19' y='19' width='7' height='7' fill='%23ff4d00'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-${fontLinks(kits.flatMap(x => kitFonts(x.kit)))}
+${fontLinks(kits.flatMap(x => kitFonts(x.kit)), true)}
 <link rel="stylesheet" href="/styles.css"></head><body class="wall">
+<script>try{if(!localStorage.getItem('styles-intro'))document.body.classList.add('intro-on')}catch(e){}</script>
 <canvas id="wall" aria-hidden="true"></canvas>
+<div id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-h"><div class="intro-in">
+<span class="intro-k"><i></i>Shemoqmedi Styles</span>
+<h2 id="intro-h">Download the design system of a standout site and let Claude bring it into your app<em>.</em></h2>
+<div class="intro-row"><button class="intro-go" data-start>Start exploring <span>→</span></button>
+<p class="intro-how">Drag the wall to look around. Click any tile to open its kit. One download, free.</p>
+<span class="intro-load" id="load">Loading ${kits.length} styles</span></div></div></div>
 <a class="pill tl" href="/" aria-label="Shemoqmedi Styles home"><i></i>Shemoqmedi Styles</a>
 <a class="pill tr" href="https://shemoqmedi.space/submit?utm_source=styles">Submit your site</a>
 <span class="pill bl" id="clock" aria-hidden="true">Tbilisi</span>
 <button class="pill br" data-open>All kits</button>
 <div id="tip" aria-hidden="true"></div><div id="hint" aria-hidden="true">Drag to explore · click a tile</div>
 <div id="panel" tabindex="-1" role="dialog" aria-label="All style kits"><button class="pill close" data-close>Close</button>
-<main class="wrap"><section class="hero"><h1>Style kits from award&#8209;winning sites<em>.</em></h1>
-<p>Each kit reads a Shemoqmedi Site of the Day: its <strong>colours, type, spacing and motion</strong>, plus what it does right. Download it, drop the skill into Claude Code (or paste it into any AI chat) and bring the feel into your own app. Free, open source, one click.</p></section>
+<main class="wrap"><section class="hero"><h1>Style kits from standout sites<em>.</em></h1>
+<p>Each kit reads a site from the Shemoqmedi gallery: its <strong>colours, type, spacing and motion</strong>, plus what it does right. Download it, drop the skill into Claude Code (or paste it into any AI chat) and bring the feel into your own app. Free, open source, one click.</p></section>
 <div class="meta"><span>${kits.length} kits</span><span>Free</span><span>Tokens + Tailwind + Claude skill</span></div>
 <section class="grid">${cards}</section></main>
 <footer class="wrap">
-<div><b style="color:var(--fg)">Learn the system, not the site.</b><br>Every kit describes a site its creator made and Shemoqmedi awarded. Use the colours, type and motion as a starting point and make it your own. Never copy a logo, name, image or text.</div>
+<div><b style="color:var(--fg)">Learn the system, not the site.</b><br>Every kit describes a site its creator made and submitted to Shemoqmedi. Use the colours, type and motion as a starting point and make it your own. Never copy a logo, name, image or text.</div>
 <div>Free and open source. Code MIT, kit text CC BY 4.0.<br><a href="${REPO}">Source on GitHub</a> · <a href="https://shemoqmedi.space">Shemoqmedi awards</a></div>
 <div>Is your site here and you would rather it was not, or something is wrong? Email <a href="mailto:${CONTACT}">${CONTACT}</a> and we will fix or remove it.</div>
 </footer></div>

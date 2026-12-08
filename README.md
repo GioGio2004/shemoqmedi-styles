@@ -1,10 +1,10 @@
 # Shemoqmedi Styles
 
-Free style kits learned from award-winning sites: colours, type, spacing, motion and what each site does right, packed as design tokens and a Claude skill.
+Free style kits learned from standout sites: colours, type, spacing, motion and what each site does right, packed as design tokens and a Claude skill.
 
 **[styles.shemoqmedi.space](https://styles.shemoqmedi.space)**
 
-Every kit comes from a [Shemoqmedi](https://shemoqmedi.space) Site of the Day. We read the live site's computed styles, then write down the system and the decisions that make it work.
+Every kit comes from a site submitted to [Shemoqmedi](https://shemoqmedi.space) under its Terms: Sites of the Day, Honourable Mentions, First 100 and listed sites. We read the live site's computed styles, then write down the system and the decisions that make it work.
 
 ## What's in a kit
 

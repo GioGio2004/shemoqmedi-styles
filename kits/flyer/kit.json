@@ -1,0 +1,80 @@
+{
+  "style": "Lined notebook, marker and sticky notes",
+  "summary": "A cream ruled-paper page with a pink margin line, chunky marker capitals for headlines, a handwritten script for asides and a friendly rounded sans for reading. Pastel sticky notes, a yellow highlighter swash and hard navy offset shadows make the interface feel drawn by hand on a student's desk.",
+  "scheme": "light",
+  "specimen": "Due by Friday!",
+  "colors": [
+    { "token": "bg", "name": "Notebook cream", "hex": "#fbf7ec", "role": "Page background under the ruled lines" },
+    { "token": "fg", "name": "Ink navy", "hex": "#1f2a44", "role": "Headlines, borders and the hard offset shadows" },
+    { "token": "accent", "name": "Biro blue", "hex": "#2f5da8", "role": "Primary buttons and handwritten links" },
+    { "token": "accent-2", "name": "Highlighter", "hex": "#f2cd6e", "role": "Underline swash under headlines, highlight bars, the ticker band" },
+    { "token": "paper", "name": "Sheet", "hex": "#fffdf7", "role": "Cards, inputs, secondary buttons" },
+    { "token": "fg-muted", "name": "Pencil", "hex": "#4b5571", "role": "Body text and handwritten asides" },
+    { "token": "note-yellow", "name": "Lemon note", "hex": "#ffeb85", "role": "Sticky note, active tab" },
+    { "token": "note-sky", "name": "Sky note", "hex": "#bfe3f8", "role": "Sticky note" },
+    { "token": "note-lilac", "name": "Lilac note", "hex": "#dcd0fa", "role": "Sticky note" },
+    { "token": "note-mint", "name": "Mint note", "hex": "#cdedb5", "role": "Sticky note" },
+    { "token": "note-pink", "name": "Bubblegum note", "hex": "#ffc8d5", "role": "Sticky note" },
+    { "token": "rule", "name": "Ruled blue", "hex": "#d7e5f3", "role": "Horizontal notebook lines every 32px" },
+    { "token": "margin", "name": "Margin red", "hex": "#f2a7a7", "role": "The single vertical margin line on the left" },
+    { "token": "line", "name": "Soft ink", "hex": "rgba(31, 42, 68, 0.16)", "role": "Quiet borders on secondary buttons and list rows" }
+  ],
+  "fonts": [
+    { "role": "Display", "family": "Permanent Marker", "stack": "\"Permanent Marker\", \"Comic Sans MS\", cursive", "source": "Google Fonts", "license": "Apache License 2.0", "cdn": "@fontsource/permanent-marker@5/400.css" },
+    { "role": "Handwritten asides", "family": "Caveat", "stack": "\"Caveat\", \"Caveat Variable\", cursive", "source": "Google Fonts", "license": "SIL Open Font License", "cdn": "@fontsource-variable/caveat@5/index.css" },
+    { "role": "Body and interface", "family": "Nunito", "stack": "\"Nunito\", \"Nunito Variable\", system-ui, sans-serif", "source": "Google Fonts", "license": "SIL Open Font License", "cdn": "@fontsource-variable/nunito@5/index.css" }
+  ],
+  "type": [
+    { "token": "display", "use": "Hero headline", "font": 0, "size": "clamp(2.75rem, 6.7vw, 6rem)", "weight": 400, "lineHeight": "1", "tracking": "-0.01em", "measured": "96px at 1440px wide, 44px on phones; the face draws its own capitals" },
+    { "token": "title", "use": "Section headlines", "font": 0, "size": "clamp(1.9rem, 3.5vw, 3.125rem)", "weight": 400, "lineHeight": "1.08", "tracking": "0", "measured": "50px desktop, 30px on phones" },
+    { "token": "card-title", "use": "Sticky note and tab titles", "font": 0, "size": "1.5625rem", "weight": 400, "lineHeight": "1.15", "tracking": "0", "measured": "25px" },
+    { "token": "aside", "use": "Handwritten eyebrow above a headline, little notes", "font": 1, "size": "1.75rem", "weight": 400, "lineHeight": "1.6", "tracking": "0", "measured": "28px in Pencil grey, slightly rotated" },
+    { "token": "body", "use": "Paragraphs and card text", "font": 2, "size": "1.0625rem", "weight": 400, "lineHeight": "1.6", "tracking": "0", "measured": "17px; hero intro at 22px" },
+    { "token": "button", "use": "Buttons", "font": 2, "size": "1rem", "weight": 700, "lineHeight": "1.4", "tracking": "0", "measured": "14-17px" },
+    { "token": "label", "use": "Small status labels inside the app mock", "font": 2, "size": "0.75rem", "weight": 700, "lineHeight": "1.25", "tracking": "0.04em", "transform": "uppercase", "measured": "12px" }
+  ],
+  "space": { "unit": "4px", "scale": [2, 8, 12, 14, 18, 22, 48, 72], "container": "1080px", "gutter": "40px", "section": "80px" },
+  "radius": [
+    { "token": "radius-xs", "value": "4px", "use": "Tape strips, small tags" },
+    { "token": "radius-md", "value": "12px", "use": "Buttons, inputs, list rows" },
+    { "token": "radius-lg", "value": "16px", "use": "Sticky notes (one corner often larger, like a curled page)" },
+    { "token": "radius-device", "value": "22px", "use": "The phone frame" },
+    { "token": "radius-round", "value": "50%", "use": "Avatars and dots" }
+  ],
+  "line": "2px solid #1f2a44",
+  "shadow": "5px 5px 0 #1f2a44",
+  "motion": [
+    { "token": "ease", "value": "ease", "use": "Hovers, tab switches, button presses" },
+    { "token": "ease-in-out", "value": "ease-in-out", "use": "The paper plane gliding along its dotted path" },
+    { "token": "dur-fast", "value": "150ms" },
+    { "token": "dur", "value": "250ms" },
+    { "token": "dur-slow", "value": "1200ms", "use": "Long decorative flights only" }
+  ],
+  "layout": [
+    "The whole page is one notebook sheet: cream background, blue ruled lines every 32px and a pink margin line down the left edge.",
+    "Each section opens with a handwritten aside, then a marker headline, then a short paragraph in the rounded sans, all left-aligned in a column about 1080px wide.",
+    "The hero splits into copy and buttons on the left and a tilted phone drawn with a thick navy outline on the right, with sticky notes and tape overlapping its edges.",
+    "Features sit on rows of pastel sticky notes, each slightly rotated, and a dotted paper-plane trail loops between sections to lead the eye down."
+  ],
+  "right": [
+    { "title": "A metaphor that fits the audience", "body": "Students live in notebooks, so the whole site is one. Ruled lines, a margin, tape and sticky notes make the product feel familiar before anyone reads a word." },
+    { "title": "Three faces, three clear jobs", "body": "Marker for shouting headlines, script for whispered asides, a rounded sans for anything you must actually read. Each face appears only in its own role, so the mix never turns into noise." },
+    { "title": "Hard shadows feel physical", "body": "Buttons and inputs carry a solid navy shadow offset 5px down and right, with no blur. It reads like a sticker on paper and makes every clickable thing obvious." },
+    { "title": "Colour-coded features", "body": "Every feature gets its own pastel note colour, and the same colours appear as tiles inside the app mock. Visitors connect the promise to the screen without labels." },
+    { "title": "A guiding line", "body": "A dotted paper-plane path weaves between sections. It is pure decoration, but it gives the long page a direction and a small reward for scrolling." }
+  ],
+  "careful": [
+    "Playful styling does not excuse rough interaction. Pickers that scroll sideways need a visible hint, and every modal must sit centred on its overlay; test these on phones.",
+    "Marker capitals are for a few words only. Whole sentences in this face become hard to read, and the 28px script should never carry important information.",
+    "Ruled lines, a margin, five pastels and hand-drawn props compete quickly. Keep at least one calm area per screen where only text sits on the paper.",
+    "Navy on pastel is fine, but white text on the lighter notes is not: keep text Ink navy on every note colour."
+  ],
+  "apply": [
+    "Paint your background cream and add ruled lines with a repeating-linear-gradient every 32px, plus one pink vertical margin line.",
+    "Set headlines in Permanent Marker, put a short Caveat aside above each, and keep all reading text in Nunito at 17px or more.",
+    "Give primary buttons Biro blue, a 2px navy border, 12px radius and a 5px 5px 0 navy shadow; on press, move them 3px down-right and shrink the shadow.",
+    "Assign each feature or category one pastel note colour and use it everywhere that feature appears.",
+    "Underline your main headline with a hand-drawn yellow highlighter swash (an SVG path), not a CSS border.",
+    "Keep motion short (150-250ms, ease) and save longer glides for one decorative element."
+  ]
+}

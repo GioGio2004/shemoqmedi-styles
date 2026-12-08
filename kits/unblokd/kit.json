@@ -1,0 +1,75 @@
+{
+  "style": "Night-sky studio with sticker words",
+  "summary": "A blue-black night sky with soft 3D clouds opens the page, then gives way to a plain dark studio layout: big friendly rounded headlines, one key word printed on a tilted white sticker in bright blue, and small mono labels. Springy motion and smooth scrolling keep it playful without clutter.",
+  "scheme": "dark",
+  "specimen": "Ideas, unstuck",
+  "colors": [
+    { "token": "bg", "name": "Night black", "hex": "#090a0d", "role": "Page background" },
+    { "token": "fg", "name": "Moon white", "hex": "#f6f8ff", "role": "Headlines and strong text" },
+    { "token": "accent", "name": "Sticker blue", "hex": "#2a7fd6", "role": "The word on the sticker, links, focus" },
+    { "token": "bg-deep", "name": "Midnight", "hex": "#162038", "role": "Bottom of the sky gradient in the hero" },
+    { "token": "cloud", "name": "Cloud slate", "hex": "#55648c", "role": "Soft 3D clouds and glassy hero letters" },
+    { "token": "paper", "name": "Sticker white", "hex": "#eef2fb", "role": "Sticker and tool-chip fill" },
+    { "token": "ink", "name": "Sticker ink", "hex": "#141311", "role": "Text on stickers and light chips" },
+    { "token": "surface", "name": "Panel", "hex": "#17181c", "role": "Cards and raised panels" },
+    { "token": "fg-muted", "name": "Fog", "hex": "#9a9fab", "role": "Descriptions and secondary text" },
+    { "token": "accent-soft", "name": "Sky glow", "hex": "#9fd0ff", "role": "Soft links and highlights on dark" },
+    { "token": "line", "name": "Hairline", "hex": "rgba(246, 248, 255, 0.12)", "role": "Row dividers in lists" }
+  ],
+  "fonts": [
+    { "role": "Display", "family": "Custom rounded display face (self-hosted, unnamed)", "stack": "\"display\", \"Bricolage Grotesque\", \"Bricolage Grotesque Variable\", system-ui, sans-serif", "source": "Self-hosted custom face; the name is not published", "license": "Custom or commercial, licence unknown. Free stand-in: Bricolage Grotesque (SIL OFL)", "cdn": "@fontsource-variable/bricolage-grotesque@5/index.css", "previewFamily": "Bricolage Grotesque Variable" },
+    { "role": "Body", "family": "Archivo", "stack": "\"Archivo\", \"Archivo Variable\", system-ui, sans-serif", "source": "Google Fonts", "license": "SIL Open Font License", "cdn": "@fontsource-variable/archivo@5/index.css" },
+    { "role": "Labels", "family": "JetBrains Mono", "stack": "\"JetBrains Mono\", \"JetBrains Mono Variable\", ui-monospace, monospace", "source": "Google Fonts", "license": "SIL Open Font License", "cdn": "@fontsource-variable/jetbrains-mono@5/index.css" }
+  ],
+  "type": [
+    { "token": "display", "use": "Service names and the hero sentence", "font": 0, "size": "clamp(2.2rem, 5.6vw, 5rem)", "weight": 600, "lineHeight": "1.05", "tracking": "-0.03em", "measured": "81px service rows, 66px section headlines at 1440px wide; 35px on phones" },
+    { "token": "title", "use": "Card and project titles", "font": 0, "size": "1.8rem", "weight": 600, "lineHeight": "1.5", "tracking": "-0.02em", "measured": "29px" },
+    { "token": "sticker", "use": "The single word on a tilted sticker", "font": 0, "size": "1em", "weight": 600, "lineHeight": "1", "tracking": "-0.02em", "measured": "Same size as the headline it sits in, in Sticker blue" },
+    { "token": "body", "use": "Descriptions and intros", "font": 1, "size": "1.125rem", "weight": 400, "lineHeight": "1.4", "tracking": "-0.01em", "measured": "15-18px" },
+    { "token": "label", "use": "Eyebrows, counts, row numbers, the contact button", "font": 2, "size": "0.75rem", "weight": 400, "lineHeight": "1.5", "tracking": "0.06em", "transform": "uppercase", "measured": "12px" }
+  ],
+  "space": { "unit": "4px", "scale": [8, 10, 12, 16, 18, 20, 24, 28, 144], "container": "1240px", "gutter": "100px", "section": "144px" },
+  "radius": [
+    { "token": "radius-chip", "value": "12px", "use": "Tool chips and small stickers" },
+    { "token": "radius-card", "value": "24px", "use": "The big word sticker and cards" },
+    { "token": "radius-pill", "value": "999px", "use": "Nav group, buttons, contact" },
+    { "token": "radius-round", "value": "50%", "use": "Icon buttons like the theme switch" }
+  ],
+  "line": "1px solid rgba(246, 248, 255, 0.12)",
+  "shadow": "0 0 0 1px rgba(14, 32, 64, 0.07), 0 1px 1px rgba(14, 32, 64, 0.1), 0 6px 14px -6px rgba(14, 32, 64, 0.3)",
+  "motion": [
+    { "token": "ease-out", "value": "cubic-bezier(0.2, 0.8, 0.2, 1)", "use": "Most moves: reveals, hovers, nav pill" },
+    { "token": "ease-spring", "value": "cubic-bezier(0.34, 1.56, 0.64, 1)", "use": "Stickers and chips popping in with a small overshoot" },
+    { "token": "ease", "value": "ease", "use": "Colour fades" },
+    { "token": "dur-fast", "value": "200ms" },
+    { "token": "dur", "value": "400ms" },
+    { "token": "dur-slow", "value": "600ms" }
+  ],
+  "layout": [
+    "The opening is a 3D night sky: stars, light beams and soft clouds drifting in front of glassy letters, with one short sentence and a single black pill button underneath.",
+    "After the hero the page turns into a quiet dark layout on a 1240px column: a centred pill nav group at the top, a round theme switch and an outlined CONTACT pill on the right.",
+    "Each section starts with a mono eyebrow led by a short dash, then a big headline in which one word sits on a tilted white sticker.",
+    "Services are a numbered list, not cards: row number, a huge service name, one line of description and a mono project count, split by hairlines.",
+    "The story is framed as a trip (a check-in step, services presented like tickets), and a marquee of tilted tool chips shows the stack."
+  ],
+  "right": [
+    { "title": "One sticker word per headline", "body": "A single word printed on a slightly rotated white label, in bright blue, makes plain headlines feel handmade and tells you the key idea at a glance." },
+    { "title": "Big moment, then calm", "body": "The 3D sky is the only loud part. Everything after it is a disciplined dark layout, so the playful opening never gets in the way of reading the offer." },
+    { "title": "A service list you can scan", "body": "Numbered rows with a huge name, one sentence and a project count turn services into something you read in seconds, with a clear way into related work." },
+    { "title": "A metaphor that organises the page", "body": "Treating a visit as a journey gives every section a reason to exist and makes the contact step feel like the natural next stop." },
+    { "title": "Motion with a little bounce", "body": "Most moves use a calm ease-out; only stickers and chips get the springy overshoot. The contrast keeps the bounce special." }
+  ],
+  "careful": [
+    "The hero clouds cover the wordmark and the first words for a moment; make sure your key message is readable on the first frame.",
+    "3D, smooth scrolling and a full-screen intro are heavy on phones and older laptops. Lazy-load the scene and offer a still image fallback.",
+    "Grey 15px descriptions on near-black are on the soft side; keep body text at 16px+ and a lighter grey.",
+    "The display face is a custom one; Bricolage Grotesque is only a close free stand-in, so check headline widths after swapping."
+  ],
+  "apply": [
+    "Use a blue-black background (#090a0d), moon-white headlines and fog grey for descriptions; add a deep blue gradient only in the hero.",
+    "Pick one word per headline and set it on a white sticker: 24px radius, 2-4 degree rotation, bright blue text and a soft layered shadow.",
+    "Turn your services or features into numbered rows with a huge name, one sentence and a small mono count, separated by hairlines.",
+    "Put every eyebrow and count in 12px uppercase mono with a short dash before it.",
+    "Run most motion on cubic-bezier(0.2, 0.8, 0.2, 1) at 400ms, and save the spring curve for small pops."
+  ]
+}

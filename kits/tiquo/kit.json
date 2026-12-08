@@ -1,0 +1,77 @@
+{
+  "style": "Candlelit editorial serif, linen and espresso",
+  "summary": "A hospitality product told like a magazine: warm linen pages, espresso-dark photo sections, a bookish serif that turns italic for the second half of the headline, and tiny letter-spaced uppercase labels for navigation. Amber candlelight is the only bright colour.",
+  "scheme": "light",
+  "specimen": "Warm rooms,",
+  "specimen2": "long evenings",
+  "specimen2Font": 1,
+  "colors": [
+    { "token": "bg", "name": "Linen", "hex": "#f1ede5", "role": "Page background" },
+    { "token": "fg", "name": "Espresso", "hex": "#16150f", "role": "Text on linen, dark sections, the nav bar" },
+    { "token": "accent", "name": "Candle amber", "hex": "#f4b645", "role": "Separator dots, glows, small highlights" },
+    { "token": "accent-2", "name": "Burnt amber", "hex": "#d98a2b", "role": "Deep end of the warm gradients" },
+    { "token": "bg-deep", "name": "Night room", "hex": "#20211d", "role": "Dark sections and panels" },
+    { "token": "olive", "name": "Olive", "hex": "#2e3a2c", "role": "Feature panels" },
+    { "token": "paper", "name": "Cream", "hex": "#f3efe6", "role": "Text and buttons on dark" },
+    { "token": "surface", "name": "Sand", "hex": "#e8e2d5", "role": "Cards and soft panels on linen" },
+    { "token": "fg-muted", "name": "Taupe", "hex": "#6f6a5e", "role": "Secondary text and labels" },
+    { "token": "line", "name": "Thin espresso", "hex": "rgba(22, 21, 15, 0.12)", "role": "Hairlines on linen" }
+  ],
+  "fonts": [
+    { "role": "Headlines and lead", "family": "Tiquo Serif", "stack": "\"Tiquo Serif\", \"Newsreader\", \"Newsreader Variable\", Georgia, serif", "source": "Custom brand typeface", "license": "Custom, not available to use. Free stand-in: Newsreader (SIL OFL)", "cdn": "@fontsource-variable/newsreader@5/index.css", "previewFamily": "Newsreader Variable" },
+    { "role": "Headline accent", "family": "Tiquo Serif Italic", "stack": "\"Tiquo Serif Italic\", \"Newsreader\", \"Newsreader Variable\", Georgia, serif", "source": "Custom brand typeface", "license": "Custom, not available to use. Free stand-in: Newsreader Italic (SIL OFL)", "cdn": "@fontsource-variable/newsreader@5/wght-italic.css", "previewFamily": "Newsreader Variable", "italic": true },
+    { "role": "Interface and labels", "family": "Tiquo Sans", "stack": "\"Tiquo Sans\", \"Inter\", \"Inter Variable\", system-ui, sans-serif", "source": "Custom brand typeface", "license": "Custom, not available to use. Free stand-in: Inter (SIL OFL)", "cdn": "@fontsource-variable/inter@5/index.css", "previewFamily": "Inter Variable" }
+  ],
+  "type": [
+    { "token": "display", "use": "Hero headline, first line roman", "font": 0, "size": "clamp(2.5rem, 4.6vw, 4.15rem)", "weight": 400, "lineHeight": "1.04", "tracking": "-0.03em", "measured": "66px at 1440px wide, 40px on phones" },
+    { "token": "display-italic", "use": "Hero headline, second line", "font": 1, "size": "clamp(2.5rem, 4.6vw, 4.15rem)", "weight": 400, "style": "italic", "lineHeight": "1.04", "tracking": "-0.03em", "measured": "Same size, centred under the roman line" },
+    { "token": "title", "use": "Section titles", "font": 0, "size": "clamp(1.8rem, 2.9vw, 2.6rem)", "weight": 400, "lineHeight": "1.1", "tracking": "-0.026em", "measured": "37-42px desktop, 29px phones" },
+    { "token": "card-title", "use": "Product and card titles", "font": 0, "size": "1.53rem", "weight": 400, "lineHeight": "1.14", "tracking": "-0.018em", "measured": "24px" },
+    { "token": "lead", "use": "Intro paragraphs, set in the serif", "font": 0, "size": "1.26rem", "weight": 400, "lineHeight": "1.32", "tracking": "-0.018em", "measured": "20px desktop, 18px phones" },
+    { "token": "body", "use": "UI text and card copy", "font": 2, "size": "0.875rem", "weight": 400, "lineHeight": "1.5", "tracking": "0", "measured": "12-16px" },
+    { "token": "label", "use": "Nav, buttons, eyebrows", "font": 2, "size": "0.72rem", "weight": 500, "lineHeight": "1.3", "tracking": "0.08em", "transform": "uppercase", "measured": "11.5px, 0.92px tracking" }
+  ],
+  "space": { "unit": "4px", "scale": [6, 8, 10, 12, 16, 32, 56, 72, 92], "container": "1400px", "gutter": "72px", "section": "92px" },
+  "radius": [
+    { "token": "radius-xs", "value": "3px", "use": "Buttons and the email field" },
+    { "token": "radius-sm", "value": "6px", "use": "Small cards and menus" },
+    { "token": "radius-lg", "value": "16px", "use": "Feature panels, the nav bar, product cards" },
+    { "token": "radius-pill", "value": "999px", "use": "Carousel dots and chips" }
+  ],
+  "line": "1px solid rgba(22, 21, 15, 0.12)",
+  "shadow": "0 1px 0 rgba(22, 21, 15, 0.04), 0 18px 40px -30px rgba(22, 21, 15, 0.3)",
+  "motion": [
+    { "token": "ease-in-out", "value": "cubic-bezier(0.4, 0, 0.2, 1)", "use": "Hovers, menus, most transitions" },
+    { "token": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "use": "Panels and images arriving" },
+    { "token": "dur-fast", "value": "150ms" },
+    { "token": "dur", "value": "300ms" },
+    { "token": "dur-slow", "value": "1400ms", "use": "Slow crossfades in the hero and carousels" }
+  ],
+  "layout": [
+    "A floating espresso nav bar with rounded corners sits over a full-bleed, warmly lit venue photo; links are tiny uppercase labels and the one action is a cream button.",
+    "The hero headline is centred, roman on the first line and italic on the second, with an inline email field and button under it and a single underlined text link below.",
+    "The photo fades into a dark espresso band with a centred serif paragraph, then an amber-glow stage shows the product on several devices with carousel dots.",
+    "Lower sections return to linen: a client logo row, a big olive panel listing every feature as serif words split by amber dots, and cards on a 1400px grid.",
+    "Sections are separated by colour (linen, espresso, olive, amber glow) rather than by lines."
+  ],
+  "right": [
+    { "title": "Roman plus italic in one headline", "body": "The same serif in two styles, roman for the claim and italic for the feeling, gives the hero an editorial, hotel-brochure tone that suits hospitality better than a tech grotesk." },
+    { "title": "Software that feels like a venue", "body": "Warm interior photography, linen paper and candle amber make a back-office product feel like the places it serves." },
+    { "title": "A feature list as typography", "body": "Thirty features set as one centred paragraph of serif words with amber dots between them says 'all in one' at a glance, without thirty icons." },
+    { "title": "Small labels, big serif", "body": "Navigation and buttons are tiny letter-spaced capitals, so the large serif always carries the message and the UI stays quiet." },
+    { "title": "Colour blocks instead of lines", "body": "Linen, espresso, olive and an amber glow mark each part of the story, so long pages still feel organised." }
+  ],
+  "careful": [
+    "All three typefaces are custom; use free stand-ins (Newsreader, Inter) and never ship the brand files without a licence.",
+    "11.5px uppercase labels are near the lower limit; keep tracking at 0.08em or more and do not use this size for anything people must read carefully.",
+    "A large consent panel covers the hero and the product on first load; keep banners small and out of the main story.",
+    "Do not copy a row of client logos without each company's permission; use your own proof or plain text."
+  ],
+  "apply": [
+    "Use a warm linen background (#f1ede5) with espresso text, and switch to espresso or olive panels for key sections instead of drawing lines.",
+    "Set headlines in a bookish serif at weight 400 with -0.03em tracking; put the emotional half of the main headline on a second line in italic.",
+    "Make every nav item and button label 11-12px uppercase sans with 0.08em tracking; keep buttons nearly square (3px radius).",
+    "Reserve one warm amber for tiny marks (separator dots, glows) and keep it out of buttons.",
+    "Use cubic-bezier(0.4, 0, 0.2, 1) at 300ms for UI and slow 1.4s crossfades for imagery."
+  ]
+}

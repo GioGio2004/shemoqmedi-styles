@@ -1,0 +1,72 @@
+{
+  "style": "Clean freelancer bento, mono details",
+  "summary": "A bright white page with soft grey rounded panels, a calm geometric sans in graphite and one azure blue for status, chips and a single feature tile. Small uppercase mono labels handle every technical detail, so the page reads like a tidy developer's notebook: friendly, plain and easy to trust.",
+  "scheme": "light",
+  "specimen": "Shipped, tested, live.",
+  "colors": [
+    { "token": "bg", "name": "Paper white", "hex": "#ffffff", "role": "Page background" },
+    { "token": "fg", "name": "Graphite", "hex": "#292929", "role": "Headlines, text and the dark buttons" },
+    { "token": "accent", "name": "Azure", "hex": "#0677ec", "role": "Status dot, mono chip text, the one solid blue tile" },
+    { "token": "accent-tint", "name": "Ice", "hex": "#e6f1fd", "role": "Background of blue chips and the availability badge" },
+    { "token": "surface", "name": "Mist", "hex": "#f7f6f9", "role": "Large rounded section panels and project cards" },
+    { "token": "surface-2", "name": "Cloud", "hex": "#e5e8ef", "role": "Inner frames around project previews" },
+    { "token": "fg-muted", "name": "Fog", "hex": "#8f8f8f", "role": "End colour of the grey text fade, secondary text" },
+    { "token": "bg-deep", "name": "Night", "hex": "#0a0a0a", "role": "Dark band and footer" },
+    { "token": "harbour", "name": "Harbour", "hex": "#295184", "role": "Alternate project frame colour" },
+    { "token": "line", "name": "Hairline", "hex": "rgba(41, 41, 41, 0.1)", "role": "Header rule and outlined chips" }
+  ],
+  "fonts": [
+    { "role": "Display and body", "family": "Satoshi", "stack": "\"Satoshi\", \"Manrope Variable\", system-ui, sans-serif", "source": "Fontshare (Indian Type Foundry)", "license": "ITF Free Font License: free to use but not open source and not on Fontsource. Free stand-in: Manrope (SIL OFL)", "cdn": "@fontsource-variable/manrope@5/index.css", "previewFamily": "Manrope Variable" },
+    { "role": "Labels and chips", "family": "Roboto Mono", "stack": "\"Roboto Mono\", \"Roboto Mono Variable\", ui-monospace, monospace", "source": "Google Fonts", "license": "Apache License 2.0", "cdn": "@fontsource-variable/roboto-mono@5/index.css" }
+  ],
+  "type": [
+    { "token": "display", "use": "Hero greeting, three short lines", "font": 0, "size": "clamp(2rem, 5.6vw, 5rem)", "weight": 500, "lineHeight": "1.1", "tracking": "0.025em", "measured": "80px at 1440px wide, 32px on phones, slightly open tracking" },
+    { "token": "title", "use": "Section headlines", "font": 0, "size": "clamp(1.5rem, 2.2vw, 2rem)", "weight": 500, "lineHeight": "1.25", "tracking": "0", "measured": "32px" },
+    { "token": "lead", "use": "Mission statement in a grey panel", "font": 0, "size": "1.5rem", "weight": 500, "lineHeight": "1.33", "tracking": "0", "measured": "24px desktop, 20px on phones" },
+    { "token": "body", "use": "Paragraphs", "font": 0, "size": "1rem", "weight": 400, "lineHeight": "1.5", "tracking": "0", "measured": "16px, often with a graphite-to-grey fade" },
+    { "token": "label", "use": "Nav, badges, tech chips, section tags", "font": 1, "size": "0.875rem", "weight": 400, "lineHeight": "1.5", "tracking": "0.02em", "transform": "uppercase", "measured": "14px" },
+    { "token": "button", "use": "Buttons", "font": 0, "size": "1rem", "weight": 700, "lineHeight": "1.5", "tracking": "-0.01em", "measured": "16px" }
+  ],
+  "space": { "unit": "4px", "scale": [4, 8, 16, 24, 32, 40, 64, 80], "container": "1200px", "gutter": "32px", "section": "80px" },
+  "radius": [
+    { "token": "radius-sm", "value": "16px", "use": "Buttons, small tiles" },
+    { "token": "radius-md", "value": "24px", "use": "Inner preview frames, photo tiles" },
+    { "token": "radius-lg", "value": "32px", "use": "Section panels and project cards" },
+    { "token": "radius-pill", "value": "999px", "use": "Badges, tech chips, round social buttons" }
+  ],
+  "line": "1px solid rgba(41, 41, 41, 0.1)",
+  "shadow": "none",
+  "motion": [
+    { "token": "ease", "value": "cubic-bezier(0.4, 0, 0.2, 1)", "use": "Hovers and UI changes" },
+    { "token": "linear", "value": "linear", "use": "The endless logo or name ticker" },
+    { "token": "dur-fast", "value": "150ms" },
+    { "token": "dur", "value": "300ms" },
+    { "token": "dur-slow", "value": "3s", "use": "One loop of the ticker" }
+  ],
+  "layout": [
+    "A white header with a hairline under it: mark and name left, three mono uppercase links centred, a dark rounded button right.",
+    "The hero splits in two: an availability badge, a three-line greeting, a short grey paragraph and one dark button on the left; a bento of rounded tiles on the right (photo, a card with name and rate chips, round social buttons and one solid blue tile with a ticker).",
+    "Below, content lives in very large Mist panels with 32px corners: a mission statement with a row of tech names, then a two-column grid of project cards.",
+    "Each project card is a grey panel holding a framed preview, an uppercase name, a row of blue mono chips and the year aligned right."
+  ],
+  "right": [
+    { "title": "Bento hero that says everything", "body": "Photo, name, location, speciality, rate and social links all fit in one glance on the right of the hero. A client learns who, where and how much before scrolling." },
+    { "title": "Mono means technical", "body": "Every tech name, tag and nav link is small uppercase mono, often in blue on an ice pill. It separates hard facts from the friendly prose without extra colour." },
+    { "title": "One blue tile", "body": "The page is white and grey except a single solid azure tile. It pulls the eye to the one thing the author is proudest of and gives the hero a focal point." },
+    { "title": "Big soft panels instead of borders", "body": "Sections sit on pale grey panels with 32px corners, no shadows and no outlines. The layout stays calm and grouping is obvious." },
+    { "title": "Stack shown per project", "body": "Each project lists the technologies used and the year. For a developer portfolio that is the information clients and recruiters actually scan for." }
+  ],
+  "careful": [
+    "Showing employer or client names and logos in a ticker needs their permission; ask first or describe the work without brands.",
+    "A personal photo carries a lot of the hero. If you have none, a strong project preview works better than a stock image.",
+    "Text that fades from graphite to light grey looks elegant but loses contrast at the end of the line. Keep the fade on short lines and large sizes.",
+    "The structure (badge, greeting, bento, grey panels) is common among developer portfolios. Add one distinctive detail of your own so it does not feel like a template."
+  ],
+  "apply": [
+    "Keep the page white with graphite text, and group content on #f7f6f9 panels with 32px corners and no shadows.",
+    "Set all metadata (tech names, tags, nav, status) in uppercase Roboto Mono at 14px; put tech chips in Ice pills with Azure text.",
+    "Use one solid Azure block per screen for the thing you want noticed; everything else stays neutral.",
+    "Build your hero as text left and a bento of rounded tiles right, with your name, location, focus and availability inside the tiles.",
+    "Make buttons dark Graphite with 16px corners and bold white text; keep transitions at 300ms with cubic-bezier(0.4, 0, 0.2, 1)."
+  ]
+}

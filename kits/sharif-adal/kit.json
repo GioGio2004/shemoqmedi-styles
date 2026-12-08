@@ -1,0 +1,70 @@
+{
+  "style": "Terminal portfolio, all mono, prompt blue",
+  "summary": "A near-black page set entirely in one monospace face, where every section is a terminal window with traffic-light dots, file names and shell prompts. One bright prompt blue does all the highlighting, a faint grid and scanlines sit underneath, and nothing has a rounded corner.",
+  "scheme": "dark",
+  "specimen": "> compile the night_",
+  "colors": [
+    { "token": "bg", "name": "Terminal black", "hex": "#09090b", "role": "Page background" },
+    { "token": "fg", "name": "Bright white", "hex": "#fafafa", "role": "Headlines, commands, active text" },
+    { "token": "accent", "name": "Prompt blue", "hex": "#1ab3ff", "role": "Prompts, primary button fill, section numbers, frame borders" },
+    { "token": "surface", "name": "Window panel", "hex": "#0e0e11", "role": "Terminal windows, cards, header" },
+    { "token": "fg-muted", "name": "Zinc", "hex": "#a1a1aa", "role": "Body text, nav links, second hero line" },
+    { "token": "accent-2", "name": "Env yellow", "hex": "#ffdf20", "role": "Variable names in code-style blocks" },
+    { "token": "link", "name": "Path blue", "hex": "#50a2ff", "role": "Directory-style links" },
+    { "token": "ok", "name": "Status green", "hex": "#05df72", "role": "Online and success dots" },
+    { "token": "line", "name": "Grid line", "hex": "#1c1c22", "role": "Window borders, header rule, tile outlines" }
+  ],
+  "fonts": [
+    { "role": "Headlines", "family": "Space Mono", "stack": "\"Space Mono\", ui-monospace, monospace", "source": "Google Fonts", "license": "SIL Open Font License", "cdn": "@fontsource/space-mono@5/700.css" },
+    { "role": "Body and interface", "family": "Space Mono", "stack": "\"Space Mono\", ui-monospace, monospace", "source": "Google Fonts", "license": "SIL Open Font License", "cdn": "@fontsource/space-mono@5/400.css", "note": "The same family at 400; the whole site uses this one face" }
+  ],
+  "type": [
+    { "token": "display", "use": "Hero name and role", "font": 0, "size": "clamp(1.75rem, 4.6vw, 4.1rem)", "weight": 700, "lineHeight": "1.1", "tracking": "-0.05em", "measured": "66px at 1440px wide, 28px on phones; the second line drops to Zinc grey" },
+    { "token": "title", "use": "Numbered section titles (\"01. Title\")", "font": 0, "size": "1.875rem", "weight": 700, "lineHeight": "1.2", "tracking": "0", "measured": "30px on desktop and phones; the number in prompt blue" },
+    { "token": "lead", "use": "Hero intro", "font": 1, "size": "1.25rem", "weight": 400, "lineHeight": "1.625", "tracking": "0", "measured": "20px desktop, 16px phones" },
+    { "token": "card-title", "use": "Window and group headings", "font": 1, "size": "1.25rem", "weight": 400, "lineHeight": "1.4", "tracking": "0.025em", "measured": "20px" },
+    { "token": "body", "use": "Window content, nav, buttons", "font": 1, "size": "0.875rem", "weight": 400, "lineHeight": "1.45", "tracking": "0", "measured": "14px, the most used size" },
+    { "token": "label", "use": "Status lines and group tags", "font": 1, "size": "0.75rem", "weight": 400, "lineHeight": "1.4", "tracking": "0.05em", "transform": "uppercase", "measured": "11-12px" }
+  ],
+  "space": { "unit": "4px", "scale": [4, 6, 8, 12, 16, 24, 32, 48, 64, 96], "container": "1152px", "gutter": "24px", "section": "96px" },
+  "radius": [
+    { "token": "radius-none", "value": "0px", "use": "Everything: windows, buttons, tiles, the portrait frame" },
+    { "token": "radius-dot", "value": "50%", "use": "Only the three window dots" }
+  ],
+  "line": "1px solid #1c1c22",
+  "shadow": "none",
+  "motion": [
+    { "token": "ease-in-out", "value": "cubic-bezier(0.4, 0, 0.2, 1)", "use": "Hovers and colour changes, used almost everywhere" },
+    { "token": "ease-out", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "use": "Panels arriving" },
+    { "token": "dur-fast", "value": "150ms" },
+    { "token": "dur", "value": "300ms" },
+    { "token": "dur-slow", "value": "500ms", "use": "Reveals and the portrait decode" }
+  ],
+  "layout": [
+    "A thin top bar with a prompt-style wordmark left, nav items written as paths (\"/about\", \"/projects\") in the centre and a square outlined resume button.",
+    "The hero is two columns: a status line, the big mono name with a grey second line, a short intro and two square buttons on the left; a portrait rendered as ASCII characters inside a blue frame on the right.",
+    "Every section after that is a set of terminal windows: a title bar with three dots and a file name, then content written as shell output, env variables or directory listings.",
+    "A faint 1px grid and soft scanlines cover the background, and random characters drift around the hero, so the whole page reads as one screen.",
+    "Content sits in a 1152px column with 96px between sections; skills are grids of square tiles with an icon and a name."
+  ],
+  "right": [
+    { "title": "One concept, all the way down", "body": "The terminal idea is not a hero gimmick. Nav, buttons, section titles, the about text and the stats all speak in prompts, paths and variables, so the page feels designed as a whole." },
+    { "title": "One face, three voices", "body": "A single monospace family covers everything. Bold for the name, regular for text, uppercase small for status lines: hierarchy comes from size, weight and colour, not from extra fonts." },
+    { "title": "A single accent with a job", "body": "Prompt blue marks what you can act on or what matters: prompts, section numbers, the main button, frames. Yellow appears only inside code-style blocks, so it never competes." },
+    { "title": "Facts as data", "body": "Years, projects and stack size are written as exported variables. Dry numbers turn into a small joke that fits the theme and still reads in two seconds." },
+    { "title": "A portrait that rewards a hover", "body": "The photo is shown as ASCII and decodes on hover or tap. A personal touch that stays on concept." }
+  ],
+  "careful": [
+    "Long paragraphs in a monospace face read slower; usability was the weakest point. Keep mono body text short, or set longer reading text in a sans.",
+    "The drifting random strings and scanlines add noise; keep them very faint and respect reduced-motion settings.",
+    "Many labels sit at 11-12px grey on black. Check contrast and keep anything important at 14px or more.",
+    "A skills grid full of technology logos gets long quickly; group it tightly or show only what you use most."
+  ],
+  "apply": [
+    "Pick one monospace family and set the whole interface in it: 700 for headlines with -0.05em tracking, 400 for everything else.",
+    "Use a near-black background (#09090b), white for commands and headlines, zinc grey for text, and one bright blue for prompts and the main button.",
+    "Wrap content blocks in window frames: a 1px border, a title bar with three small dots and a file name, square corners.",
+    "Write navigation and buttons as paths or commands (/work, /contact_me) and numbered section titles (01. About).",
+    "Add a 1px grid at about 7% opacity behind everything; keep motion short (150-300ms) on one standard curve."
+  ]
+}

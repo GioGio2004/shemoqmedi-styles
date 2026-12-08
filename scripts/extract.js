@@ -14,7 +14,8 @@ const NO_SCROLLBAR = 'html{scrollbar-width:none} ::-webkit-scrollbar{display:non
 async function open(page, url) {
   await page.goto(url, { waitUntil: 'networkidle', timeout: 45000 }).catch(e => console.log('  goto:', e.message.slice(0, 70)));
   await page.waitForTimeout(3000);
-  await page.addStyleTag({ content: NO_SCROLLBAR });
+  await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {}); // sites that redirect after load
+  await page.addStyleTag({ content: NO_SCROLLBAR }).catch(() => {});
 }
 
 // Runs in the page. Everything is measured, nothing is guessed.
@@ -85,6 +86,7 @@ function read() {
   try {
     for (const s of todo) {
       console.log('==', s.slug);
+      try {
       const dir = path.join(__dirname, '..', 'out', s.slug); fs.mkdirSync(dir, { recursive: true });
       const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
       const page = await ctx.newPage(); await open(page, s.url);
@@ -101,6 +103,7 @@ function read() {
       await mctx.close();
       fs.writeFileSync(path.join(dir, 'style.json'), JSON.stringify({ site: s.url, desktop, mobile }, null, 1));
       console.log('  fonts', desktop.fonts.map(f => f[0]).join(', '), '| bg', desktop.bodyBg);
+      } catch (e) { console.log('  FAILED', e.message.split(/\n/)[0]); }
     }
   } finally { await browser.close(); }
 })();

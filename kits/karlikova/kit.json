@@ -1,0 +1,65 @@
+{
+  "style": "Gallery white with hand-drawn lines",
+  "summary": "A white gallery page in one soft graphite tone, where single-line pen drawings replace icons and a hero image. Headings are small bold uppercase, reading text is light and quiet, and the interior photography brings all the colour. Square edges, one outlined button, almost no motion.",
+  "scheme": "light",
+  "specimen": "Light, oak and quiet lines",
+  "colors": [
+    { "token": "bg", "name": "Gallery white", "hex": "#ffffff", "role": "Page background" },
+    { "token": "fg", "name": "Graphite", "hex": "#46494a", "role": "All text, headings and captions" },
+    { "token": "accent", "name": "Pencil", "hex": "#46494a", "role": "Line drawings, nav icons, the outlined button. There is no colour accent: the photographs bring the colour" },
+    { "token": "fg-muted", "name": "Silver", "hex": "#cbd0d1", "role": "Inactive language links" },
+    { "token": "surface", "name": "Concrete", "hex": "#bbbec0", "role": "Grey blocks and image placeholders" },
+    { "token": "line", "name": "Hairline", "hex": "#e1e1e1", "role": "Quiet separators" }
+  ],
+  "fonts": [
+    { "role": "Headings and captions", "family": "Avenir", "stack": "\"Avenir\", \"Nunito Sans\", \"Nunito Sans Variable\", system-ui, sans-serif", "source": "Linotype (commercial)", "license": "Commercial. Free stand-in: Nunito Sans (SIL OFL)", "cdn": "@fontsource-variable/nunito-sans@5/index.css", "previewFamily": "Nunito Sans" },
+    { "role": "Body, nav, buttons", "family": "Roboto", "stack": "\"Roboto\", \"Roboto Variable\", Helvetica, Arial, sans-serif", "source": "Google Fonts", "license": "SIL Open Font License", "cdn": "@fontsource-variable/roboto@5/index.css" }
+  ],
+  "type": [
+    { "token": "display", "use": "Section titles", "font": 0, "size": "clamp(1.5rem, 2.2vw, 1.875rem)", "weight": 700, "lineHeight": "1", "tracking": "0.01em", "transform": "uppercase", "measured": "30px on desktop and phones" },
+    { "token": "lead", "use": "Subtitle under each section title", "font": 1, "size": "1.25rem", "weight": 300, "lineHeight": "1.4", "tracking": "0.01em", "measured": "20px" },
+    { "token": "body", "use": "Paragraphs", "font": 1, "size": "1rem", "weight": 300, "lineHeight": "1.4", "tracking": "0.015em", "measured": "16px / 22px, light weight" },
+    { "token": "label", "use": "Project names under photos", "font": 0, "size": "1rem", "weight": 700, "lineHeight": "1.3", "tracking": "0.02em", "transform": "uppercase", "measured": "16px" },
+    { "token": "button", "use": "Outlined buttons and nav", "font": 1, "size": "1.25rem", "weight": 300, "lineHeight": "1.35", "tracking": "0", "measured": "20px buttons, 16px nav" }
+  ],
+  "space": { "unit": "4px", "scale": [8, 16, 20, 32, 56, 80, 120], "container": "1400px", "gutter": "20px", "section": "120px" },
+  "radius": [
+    { "token": "radius", "value": "0", "use": "Photos, buttons, frames" },
+    { "token": "radius-round", "value": "50%", "use": "The single portrait" }
+  ],
+  "line": "1px solid #46494a",
+  "shadow": "none",
+  "motion": [
+    { "token": "ease", "value": "ease", "use": "Hovers and image fades" },
+    { "token": "dur-fast", "value": "200ms", "use": "Links and buttons" },
+    { "token": "dur", "value": "400ms" },
+    { "token": "dur-slow", "value": "750ms", "use": "Images fading in" }
+  ],
+  "layout": [
+    "The header is a boxed wordmark on the left; from it one long hairline runs across the page, and each nav link sits on that line next to its own small hand-drawn icon.",
+    "The first screen is almost empty white with a single-line pen sketch, so the page breathes before any photo appears.",
+    "Text sits in a narrow centred column (about 980px), and every section opens with a centred bold uppercase title and a light subtitle under it.",
+    "Projects form a photo grid of mixed widths (a narrow image next to a wide one, then three across) with uppercase names under each photo and one outlined button to see more."
+  ],
+  "right": [
+    { "title": "Drawings instead of icons", "body": "Every nav item has a hand-drawn line icon sitting on one continuous rule. It feels like an architect's sketchbook and is lighter than any icon set." },
+    { "title": "Photos carry the colour", "body": "The interface is one graphite tone on white, so warm wood, stone and greenery in the project photos are the only colour on the page and look richer for it." },
+    { "title": "Mixed-width photo grid", "body": "Images of different widths side by side give the portfolio a rhythm that a uniform grid does not, while uppercase captions keep it orderly." },
+    { "title": "Graphite, not black", "body": "#46494a text on white is soft but still very readable, and it matches the pencil drawings, so text and illustration look like one hand." },
+    { "title": "Depth where it counts", "body": "Project pages go long with reasoning, specifications, plans and galleries, so the calm homepage leads into real substance." }
+  ],
+  "careful": [
+    "The type system is close to a stock template; the drawings carry all the identity. If you copy the type, bring your own signature element.",
+    "Light weight 300 at 16px gets thin on low-resolution screens; use 400 for long paragraphs.",
+    "Fill in page titles, descriptions and alt text for every photo, and check that floating buttons never cover text on phones.",
+    "Make your own drawings. Never reuse someone else's sketches or handwriting."
+  ],
+  "apply": [
+    "Set the page to white and use one graphite (#46494a) for every text colour, line and illustration.",
+    "Draw your own single-line icons for the main nav and seat them on one long 1px rule that runs from the logo across the header.",
+    "Open each section with a centred 30px bold uppercase title and a 20px light subtitle beneath.",
+    "Lay out work as a photo grid of mixed widths with 32px gaps and bold uppercase captions; keep photos square-cornered.",
+    "Use one outlined button style (1px graphite border, light 20px label) and no shadows anywhere.",
+    "Keep motion to slow image fades (about 750ms, ease) and quick 200ms hovers."
+  ]
+}

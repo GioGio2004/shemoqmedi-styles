@@ -1,0 +1,63 @@
+{
+  "style": "Plain-spoken developer CV, black on white",
+  "summary": "A white page, near-black ink and one grey for reading text. A tight bold grotesk carries the headlines, Inter does the explaining and a small mono face marks years, filters and numbers. Square corners, hairline rules and no colour at all: the facts and the numbers are the decoration.",
+  "scheme": "both",
+  "specimen": "Shipped, measured, explained.",
+  "colors": [
+    { "token": "bg", "name": "Paper white", "hex": "#ffffff", "role": "Page background" },
+    { "token": "fg", "name": "Ink", "hex": "#121212", "role": "Headlines, key numbers, bold words inside paragraphs" },
+    { "token": "accent", "name": "Ink block", "hex": "#121212", "role": "The filled primary button, year markers and the active filter underline. There is no colour accent: weight and fill do the job" },
+    { "token": "fg-muted", "name": "Graphite", "hex": "#616161", "role": "Paragraphs, bullet text, nav links" },
+    { "token": "surface", "name": "Fog", "hex": "#f2f2f2", "role": "Small tiles behind project icons and the portrait" },
+    { "token": "line", "name": "Hairline", "hex": "#d9d9d9", "role": "Header rule, timeline rules, outlined buttons" }
+  ],
+  "fonts": [
+    { "role": "Headlines", "family": "Inter Tight", "stack": "\"Inter Tight\", \"Inter Tight Variable\", system-ui, sans-serif", "source": "Google Fonts", "license": "SIL Open Font License", "cdn": "@fontsource-variable/inter-tight@5/index.css" },
+    { "role": "Body and interface", "family": "Inter", "stack": "\"Inter\", \"Inter Variable\", system-ui, sans-serif", "source": "Google Fonts", "license": "SIL Open Font License", "cdn": "@fontsource-variable/inter@5/index.css" },
+    { "role": "Years, filters, stat labels", "family": "JetBrains Mono", "stack": "\"JetBrains Mono\", \"JetBrains Mono Variable\", ui-monospace, monospace", "source": "Google Fonts", "license": "SIL Open Font License", "cdn": "@fontsource-variable/jetbrains-mono@5/index.css" }
+  ],
+  "type": [
+    { "token": "display", "use": "Section openers", "font": 0, "size": "clamp(2.25rem, 5vw, 4.5rem)", "weight": 700, "lineHeight": "1", "tracking": "-0.025em", "measured": "72px at 1440px wide, 36px on phones" },
+    { "token": "title", "use": "Hero headline", "font": 0, "size": "clamp(1.875rem, 3.4vw, 3rem)", "weight": 700, "lineHeight": "1", "tracking": "-0.025em", "measured": "48px desktop, 30px phones" },
+    { "token": "subtitle", "use": "Role and project names", "font": 0, "size": "clamp(1.75rem, 2.5vw, 2.25rem)", "weight": 700, "lineHeight": "1.1", "tracking": "-0.025em", "measured": "36px" },
+    { "token": "lead", "use": "Hero introduction", "font": 1, "size": "1.125rem", "weight": 400, "lineHeight": "1.55", "tracking": "0", "measured": "18px / 28px desktop, 16px / 26px phones" },
+    { "token": "body", "use": "Bullets and card text", "font": 1, "size": "0.9375rem", "weight": 400, "lineHeight": "1.6", "tracking": "0", "measured": "15px, the most used size" },
+    { "token": "label", "use": "Stat labels, filters, project domains", "font": 2, "size": "0.75rem", "weight": 400, "lineHeight": "1.5", "tracking": "0.18em", "transform": "uppercase", "measured": "12-13px; filters stay lowercase with no extra tracking" }
+  ],
+  "space": { "unit": "4px", "scale": [4, 8, 12, 16, 20, 48, 64, 112], "container": "1200px", "gutter": "40px", "section": "112px" },
+  "radius": [{ "token": "radius", "value": "0", "use": "Buttons, tiles, portrait, cards: everything is square" }],
+  "line": "1px solid #d9d9d9",
+  "shadow": "none",
+  "motion": [
+    { "token": "ease", "value": "cubic-bezier(0.4, 0, 0.2, 1)", "use": "Every hover and colour change" },
+    { "token": "dur-fast", "value": "150ms", "use": "Links and buttons" },
+    { "token": "dur", "value": "200ms" },
+    { "token": "dur-slow", "value": "300ms", "use": "Carousel and panel changes" }
+  ],
+  "layout": [
+    "A 1200px column with 40px side padding. The header is a square avatar and name on the left, five quiet text links, a theme toggle, a language switch and one outlined button on the right, closed by a full-width hairline.",
+    "The hero is two halves: headline, a four-line introduction and two square buttons (one filled, one outlined) on the left, a cut-out black and white portrait on the right.",
+    "The career section is a timeline: a large mono year, then a hairline running to a small square marker. Under it, the left column holds the role, a short description and a stat table (uppercase mono label left, bold number right); the right column holds bullet points with the key words in bold ink.",
+    "Projects sit in a two-up carousel with mono filter tabs and a mono '01 / 03' counter, each card a screenshot, an icon, a bold name, a one-line description and two text links."
+  ],
+  "right": [
+    { "title": "Numbers instead of adjectives", "body": "Every role ends in a small stat table: projects shipped, team size, servers, clients, deploy time. The reader gets proof in three lines, and the bold-number-right layout makes it scannable." },
+    { "title": "Bold words as a second reading", "body": "Inside grey paragraphs the important facts are set in ink. Skim only the dark words and you still get the story; read everything and nothing feels shouted." },
+    { "title": "Mono means data", "body": "Years, filters, counters and stat labels all use the mono face. It quietly separates facts from prose without adding a colour." },
+    { "title": "No colour, still clear", "body": "Black, one grey and a hairline grey are enough. The single filled button is the only heavy block in the hero, so the main action is obvious." },
+    { "title": "Fast and plain", "body": "Short 150ms transitions, no loader, no heavy media in the hero. The facts are on screen the moment the page opens." }
+  ],
+  "careful": [
+    "Without a colour or a signature visual the look is close to many developer templates. If you borrow it, add one element that is only yours.",
+    "15px grey body text on white is on the edge for long reading; keep paragraphs short or step up to 16-17px.",
+    "Wide uppercase tracking on mono labels is for two or three words only. Do not set sentences that way."
+  ],
+  "apply": [
+    "Set the page to white with #121212 ink and #616161 for paragraphs, then remove every border-radius and shadow.",
+    "Use Inter Tight 700 with -0.025em tracking and line-height 1 for headlines; Inter 400 for all reading text.",
+    "Move every year, counter, filter and stat label into JetBrains Mono at 12-13px.",
+    "End each case or role with a stat table: uppercase mono label on the left, bold number on the right, one row per fact.",
+    "Bold the two or three facts that matter in each paragraph in ink colour, leaving the rest in grey.",
+    "Keep motion to colour and underline changes at 150-200ms with the standard ease curve."
+  ]
+}

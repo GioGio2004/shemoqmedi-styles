@@ -1,0 +1,75 @@
+{
+  "style": "Keynote product page, one gradient phrase",
+  "summary": "A pure black stage with near-white type set big, bold and tight, one phrase in the headline painted with a blue-to-violet-to-pink gradient, and a single blue pill as the action. Black statement sections alternate with white explainer sections full of soft grey cards and chunky keycaps. Quiet, confident, product-first.",
+  "scheme": "dark",
+  "specimen": "Keys first. Always.",
+  "colors": [
+    { "token": "bg", "name": "Stage black", "hex": "#000000", "role": "Page background and statement sections" },
+    { "token": "fg", "name": "Snow", "hex": "#f5f5f7", "role": "Headlines and nav on black" },
+    { "token": "accent", "name": "Action blue", "hex": "#0071e3", "role": "The one pill button per screen" },
+    { "token": "accent-2", "name": "Link blue", "hex": "#2997ff", "role": "Text links with a chevron, gradient start" },
+    { "token": "grad-violet", "name": "Violet", "hex": "#a972ff", "role": "Gradient middle stop, headline phrase only" },
+    { "token": "grad-pink", "name": "Rose", "hex": "#ff6482", "role": "Gradient end stop, headline phrase only" },
+    { "token": "fg-muted", "name": "Steel", "hex": "#86868b", "role": "Eyebrows, supporting lines, the dimmed half of a paragraph" },
+    { "token": "paper", "name": "White", "hex": "#ffffff", "role": "Light explainer sections" },
+    { "token": "surface", "name": "Cloud", "hex": "#f5f5f7", "role": "Cards on light sections" },
+    { "token": "ink", "name": "Graphite", "hex": "#1d1d1f", "role": "Text on light sections" },
+    { "token": "fg-soft", "name": "Slate", "hex": "#515154", "role": "Body text on light sections" },
+    { "token": "key", "name": "Keycap", "hex": "#2b2b2e", "role": "Keyboard keys drawn in the page, top fades to #3d3d41" },
+    { "token": "line", "name": "Mist line", "hex": "#e8e8ed", "role": "Borders on light cards and inputs" }
+  ],
+  "fonts": [
+    { "role": "Everything", "family": "SF Pro (system font)", "stack": "-apple-system, BlinkMacSystemFont, \"Inter\", \"Inter Variable\", system-ui, sans-serif", "source": "Operating system font (Apple devices only)", "license": "System font, not licensed for the web. Free stand-in: Inter (SIL OFL)", "cdn": "@fontsource-variable/inter@5/index.css", "previewFamily": "Inter Variable" }
+  ],
+  "type": [
+    { "token": "display", "use": "Hero headline, one phrase in gradient", "font": 0, "size": "clamp(2.75rem, 5.75vw, 5.2rem)", "weight": 700, "lineHeight": "1.05", "tracking": "-0.035em", "measured": "83px at 1440px wide, 44px on phones" },
+    { "token": "title", "use": "Section statements", "font": 0, "size": "clamp(2.1rem, 4.4vw, 4rem)", "weight": 700, "lineHeight": "1.1", "tracking": "-0.03em", "measured": "56-64px desktop, 34px on phones" },
+    { "token": "lead", "use": "Hero sub-line and the dimmed follow-up paragraph", "font": 0, "size": "1.5rem", "weight": 400, "lineHeight": "1.3", "tracking": "-0.01em", "measured": "24px; follow-ups at 34px weight 600 in grey with the last sentence in white" },
+    { "token": "eyebrow", "use": "Small product line above a headline", "font": 0, "size": "1.3125rem", "weight": 600, "lineHeight": "1.47", "tracking": "-0.01em", "measured": "21px in grey" },
+    { "token": "card-title", "use": "Step and feature card titles", "font": 0, "size": "1.75rem", "weight": 600, "lineHeight": "1.14", "tracking": "-0.025em", "measured": "28px" },
+    { "token": "body", "use": "Paragraphs and card text", "font": 0, "size": "1.0625rem", "weight": 400, "lineHeight": "1.47", "tracking": "-0.01em", "measured": "17px" },
+    { "token": "caption", "use": "Price note, step numbers, fine print", "font": 0, "size": "0.75rem", "weight": 400, "lineHeight": "1.5", "tracking": "0", "measured": "12px" }
+  ],
+  "space": { "unit": "4px", "scale": [6, 8, 12, 16, 20, 28, 64, 164], "container": "1080px", "gutter": "24px", "section": "164px" },
+  "radius": [
+    { "token": "radius-sm", "value": "6px", "use": "Keycaps inline in text, small chips" },
+    { "token": "radius-md", "value": "10px", "use": "Panels and pickers" },
+    { "token": "radius-card", "value": "28px", "use": "Step and feature cards" },
+    { "token": "radius-icon", "value": "22.5%", "use": "App icons (rounded square)" },
+    { "token": "radius-pill", "value": "980px", "use": "Buttons" }
+  ],
+  "line": "1px solid #e8e8ed",
+  "shadow": "0 1px 2px rgba(0, 0, 0, 0.2), inset 0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 1px 0 rgba(255, 255, 255, 0.18)",
+  "motion": [
+    { "token": "ease", "value": "ease", "use": "Every hover and state change: plain and quick" },
+    { "token": "dur-fast", "value": "200ms" },
+    { "token": "dur", "value": "250ms" }
+  ],
+  "layout": [
+    "A slim black top bar: small app icon and name left, six text links and a small blue pill on the right, all on one hairline.",
+    "The hero is centred: a grey eyebrow, a two-line bold headline with one phrase in gradient, a two-line sub-line with real keycaps inline, then a blue pill and a blue text link side by side, then a one-line price note.",
+    "Under the hero a large device frame shows the product working inside a familiar context, followed by a one-line 'try it' prompt.",
+    "Text sections are left-aligned in a 720px column with 164px of black above and below; explainer sections flip to white with three equal grey cards, each with a drawn illustration on top and a step label, title and short text underneath."
+  ],
+  "right": [
+    { "title": "One idea per screen", "body": "Every section says one thing in one big sentence. There is no feature grid competing with the headline, so the pitch lands in a single read." },
+    { "title": "The gradient is rationed", "body": "Only two words of the hero carry the blue-violet-pink gradient. Everything else is white, grey or black, so the colour reads as the product's spark rather than decoration." },
+    { "title": "Grey sets up white", "body": "Long paragraphs are set in grey and only the final sentence turns white. The eye goes straight to the payoff, and the tone feels like a calm narrator." },
+    { "title": "Show the keys, literally", "body": "Keyboard shortcuts appear as small dark keycaps inside the text and as large rendered keys in the step cards. The interface explains itself without a diagram." },
+    { "title": "Honest action area", "body": "One primary pill, one secondary text link and a one-line price note right under them. Visitors know what it costs before they click." }
+  ],
+  "careful": [
+    "The system font only looks this way on Apple devices; on Windows and Android it falls back to Arial or Roboto. Ship a real web font (Inter or similar) if the look must hold everywhere.",
+    "The layout leans heavily on a well-known computer maker's launch-page style. Borrow the restraint, not the chrome: avoid copying their device frames, menu bars or icons, and never show other companies' app icons without permission.",
+    "Pure black with 164px gaps is dramatic on desktop but means a lot of scrolling on phones. Reduce section spacing by about half on small screens.",
+    "Grey text at #86868b on black is near the lower limit for contrast. Keep it for large text and short lines."
+  ],
+  "apply": [
+    "Set the page to pure black with near-white bold headlines at -0.035em tracking; flip explainer sections to white with #f5f5f7 cards at 28px radius.",
+    "Pick one short phrase in your main headline and fill it with a linear gradient (blue to violet to pink) using background-clip: text. Do not use the gradient anywhere else.",
+    "Use one blue pill button per screen and make every secondary action a blue text link with a chevron.",
+    "Write long paragraphs in grey and turn only the last sentence white or ink to land the point.",
+    "Draw your shortcuts or key actions as keycaps (dark gradient, 6px radius, thin inner highlight) inside the copy.",
+    "Keep motion plain: ease at 200-250ms for hovers and state changes."
+  ]
+}

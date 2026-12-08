@@ -1,0 +1,70 @@
+{
+  "style": "Drafting-table cosmos, warm and soft",
+  "summary": "A warm parchment page drawn over a faint graph-paper grid, with thin orbit circles, dot-matrix patches and small red squares scattered like notes on a drafting table. A soft, slightly melted display face carries the headlines, a wide calm sans does the reading, and a red sunburst mark acts as the one bright accent.",
+  "scheme": "light",
+  "specimen": "Orbit the morning",
+  "colors": [
+    { "token": "bg", "name": "Parchment", "hex": "#fef6ed", "role": "Page background, the bright side of the hero glow" },
+    { "token": "fg", "name": "Slate ink", "hex": "#1f2c36", "role": "All text, outlined pills, the active nav pill fill" },
+    { "token": "accent", "name": "Sun red", "hex": "#b84a4a", "role": "Sunburst marks, small squares, bullet stars, scroll dots" },
+    { "token": "bg-deep", "name": "Sand", "hex": "#ebe2d7", "role": "The shaded side of the radial background" },
+    { "token": "accent-2", "name": "Ochre", "hex": "#c4a660", "role": "A per-project accent (each project gets its own colour)" },
+    { "token": "steel", "name": "Steel blue", "hex": "#4a7c9b", "role": "Second per-project accent, inside the sunburst" },
+    { "token": "fg-soft", "name": "Faded ink", "hex": "rgba(31, 44, 54, 0.75)", "role": "Sub-lines, dates, detail text" },
+    { "token": "line", "name": "Pencil line", "hex": "rgba(31, 44, 54, 0.25)", "role": "Orbit circles and thin rules" },
+    { "token": "grid", "name": "Graph paper", "hex": "rgba(31, 44, 54, 0.06)", "role": "The background grid and dot-matrix patches" }
+  ],
+  "fonts": [
+    { "role": "Display and nav (custom variable faces)", "family": "Korab Blur / Korab Morph", "stack": "\"Korab Blur\", \"Outfit Variable\", system-ui, sans-serif", "source": "Custom typefaces made for the site", "license": "Custom, not available for reuse. Free stand-in: Outfit (SIL OFL)", "cdn": "@fontsource-variable/outfit@5/index.css", "previewFamily": "Outfit Variable" },
+    { "role": "Body and statements", "family": "Amiamie", "stack": "\"Amiamie\", \"Lexend Variable\", system-ui, sans-serif", "source": "Third-party typeface, self-hosted by the site", "license": "Not an open font as far as we know; check its licence before use. Free stand-in: Lexend (SIL OFL)", "cdn": "@fontsource-variable/lexend@5/index.css", "previewFamily": "Lexend Variable" }
+  ],
+  "type": [
+    { "token": "display", "use": "Hero name, two lines with the second indented", "font": 0, "size": "clamp(4.2rem, 12vw, 10.8rem)", "weight": 400, "lineHeight": "0.78", "tracking": "-0.01em", "measured": "173px at 1440px wide, 68px on phones" },
+    { "token": "title", "use": "Section titles and project names", "font": 0, "size": "clamp(2.5rem, 4.4vw, 4rem)", "weight": 400, "lineHeight": "1", "tracking": "0", "measured": "about 64px desktop, 40px on phones" },
+    { "token": "lead", "use": "One-sentence statements", "font": 1, "size": "clamp(1.6rem, 2.6vw, 2.3rem)", "weight": 400, "lineHeight": "1.12", "tracking": "0.02em", "measured": "about 36px with generous word spacing" },
+    { "token": "body", "use": "Paragraphs", "font": 1, "size": "1.125rem", "weight": 400, "lineHeight": "1.65", "tracking": "0", "measured": "18px" },
+    { "token": "label", "use": "Nav links and pill chips; weight swells on hover", "font": 0, "size": "0.9375rem", "weight": 900, "lineHeight": "1.2", "tracking": "0", "transform": "lowercase", "measured": "15-18px; the morph face moves between weight 100 and 900" }
+  ],
+  "space": { "unit": "4px", "scale": [4, 10, 12, 24, 28, 48, 56, 120], "container": "100%", "gutter": "60px", "section": "120px" },
+  "radius": [
+    { "token": "radius", "value": "0", "use": "Squares, grid patches, dot matrices" },
+    { "token": "radius-pill", "value": "999px", "use": "Nav pills and chips" },
+    { "token": "radius-round", "value": "50%", "use": "Orbits, the portrait, the planet circle" }
+  ],
+  "line": "1px solid rgba(31, 44, 54, 0.25)",
+  "shadow": "none",
+  "motion": [
+    { "token": "ease-out", "value": "cubic-bezier(0.2, 0.9, 0.2, 1)", "use": "Almost everything: elements arrive fast and settle softly" },
+    { "token": "ease-in", "value": "ease-in", "use": "Things leaving the screen" },
+    { "token": "dur-fast", "value": "160ms", "use": "Hovers and the weight morph" },
+    { "token": "dur", "value": "500ms" },
+    { "token": "dur-exit", "value": "350ms", "use": "Exits, deliberately shorter than entrances" }
+  ],
+  "layout": [
+    "Every screen is a full-viewport scene on a parchment background that glows lighter towards one corner, with a faint graph-paper grid over everything.",
+    "Large thin circles (orbits) cross each screen and the content rides on them: small marks sit on the orbit lines and move between scenes like planets.",
+    "Text sits left in loose columns; decoration (dot matrices, ruled-line patches, red squares) fills the opposite side and the gaps, never behind paragraphs.",
+    "Navigation is three lowercase words top right, each a pill; the current page becomes a solid ink pill, and three red squares with a chevron mark the way down."
+  ],
+  "right": [
+    { "title": "A portfolio with a concept", "body": "The site is built as one day passing, with projects orbiting a sun. It turns a list of work into a small world to explore and makes the author memorable." },
+    { "title": "Drafting-table texture without images", "body": "Grid paper, dot matrices, ruled patches and thin circles are all drawn with lines and dots. The page feels rich and crafted while staying light and on-palette." },
+    { "title": "One bright mark", "body": "A single red sunburst shape does all the accent work: logo spark, bullet, scroll marker, nav decoration. Because it repeats, it becomes a signature." },
+    { "title": "Type with personality, kept to headlines", "body": "The soft, slightly melted display face only appears at big sizes and in short words. Reading text switches to a calm wide sans, so the character never costs legibility." },
+    { "title": "Living navigation", "body": "Nav labels swell in weight on hover thanks to a variable face, and the active page flips to a filled pill. Small, tactile and cheap to build." }
+  ],
+  "careful": [
+    "Some screens carry a lot of text in small areas around the decoration. Give paragraphs their own clear column and cut the copy before adding more ornaments.",
+    "The display and body faces are custom or third-party; use the free stand-ins or commission your own rather than extracting them from the site.",
+    "Layered grids, dot patches and circles can overwhelm on small phones. Drop most of the decoration below 600px and keep only the orbit and the accent mark.",
+    "A 3D scene drives the orbit animation. Pause it off screen and provide a still layout for reduced motion."
+  ],
+  "apply": [
+    "Use a warm parchment background with a soft radial glow, and draw a faint 40px grid over it with two repeating-linear-gradients at 6% ink.",
+    "Add one or two thin 1px circles that run off the edges of the screen, and place your key marks on their lines.",
+    "Choose one bright red accent shape and reuse it for bullets, the logo spark and the scroll hint; give each project its own secondary colour.",
+    "Set headlines in a soft rounded display face (Outfit as a stand-in) at very tight line-height (0.78-0.9), and body text in Lexend at 18px with 1.65 line-height.",
+    "Make nav items lowercase pills; fill the active one with ink and animate font-weight on hover over 160ms.",
+    "Use cubic-bezier(0.2, 0.9, 0.2, 1) at 500ms for entrances and a quicker ease-in for exits."
+  ]
+}

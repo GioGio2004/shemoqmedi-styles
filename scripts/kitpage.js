@@ -74,7 +74,7 @@ ${fontLinks([...kitFonts(k), ...kitFonts(next.kit)])}
 
 <header class="khero">
   <div class="kmeta t-label" data-r><span>${esc(k.style)}</span><span>Learned from <a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a>${credit}</span><span>${esc(s.award)} · ${day(s.awardDate)}</span></div>
-  <h1 class="kspec t-display" data-r style="--len:${(k.specimen + (k.specimen2 || "")).length}">${esc(k.specimen2 ? k.specimen : k.specimen.replace(/[.!]$/, ''))}${k.specimen2 ? `<br><span style="${esc(typeCss(k, { ...display, font: k.specimen2Font, weight: 400, tracking: '-0.02em', style: 'italic' }))}font-size:1em">${esc(k.specimen2)}</span>` : ''}<span class="dot"></span></h1>
+  <h1 class="kspec t-display" data-r style="--len:${Math.round(Math.max((k.specimen + (k.specimen2 || "")).length, 2.4 * Math.max(...(k.specimen + " " + (k.specimen2 || "")).split(/\s+/).map(w => w.length))))}">${esc(k.specimen2 ? k.specimen : k.specimen.replace(/[.!]$/, ''))}${k.specimen2 ? `<br><span style="${esc(typeCss(k, { ...display, font: k.specimen2Font, weight: 400, tracking: '-0.02em', style: 'italic' }))}font-size:1em">${esc(k.specimen2)}</span>` : ''}<span class="dot"></span></h1>
   <div class="kbar">${k.colors.filter(c => c.hex !== bg && /^#/.test(c.hex)).map(c => `<i style="background:${c.hex}"></i>`).join('')}</div>
 </header>
 

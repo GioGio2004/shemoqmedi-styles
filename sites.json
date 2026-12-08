@@ -9,8 +9,19 @@
     "listingUrl": "https://www.shemoqmedi.space/sites/sandra-bamboo-portfolio",
     "award": "Site of the Day",
     "awardDate": "2026-12-02",
-    "categories": ["Portfolio", "3D & Motion", "Experimental"],
-    "technologies": ["Next.js", "Three.js", "WebGL", "GSAP", "Custom Audio", "Tailwind"],
+    "categories": [
+      "Portfolio",
+      "3D & Motion",
+      "Experimental"
+    ],
+    "technologies": [
+      "Next.js",
+      "Three.js",
+      "WebGL",
+      "GSAP",
+      "Custom Audio",
+      "Tailwind"
+    ],
     "cover": "https://ik.imagekit.io/shemoqmedi/listings/sandra-bamboo-portfolio/sandra-bamboo-portfolio-portfolio-cover-shemoqmedi-space_puQr2X8Il.webp"
   },
   {
@@ -23,8 +34,18 @@
     "listingUrl": "https://www.shemoqmedi.space/sites/sweettape",
     "award": "Site of the Day",
     "awardDate": "2026-11-30",
-    "categories": ["3D & Motion", "Business & Corporate"],
-    "technologies": ["Next.js", "Three.js", "WebGL", "GSAP", "Lenis", "Custom Audio"],
+    "categories": [
+      "3D & Motion",
+      "Business & Corporate"
+    ],
+    "technologies": [
+      "Next.js",
+      "Three.js",
+      "WebGL",
+      "GSAP",
+      "Lenis",
+      "Custom Audio"
+    ],
     "cover": "https://ik.imagekit.io/shemoqmedi/listings/sweettape/sweettape-3d-motion-cover-shemoqmedi-space_bCtWw4lNY.webp"
   },
   {
@@ -37,8 +58,17 @@
     "listingUrl": "https://www.shemoqmedi.space/sites/irakli-inanishvili-portfolio",
     "award": "Site of the Day",
     "awardDate": "2026-12-01",
-    "categories": ["Portfolio"],
-    "technologies": ["Next.js", "React", "TypeScript", "GSAP", "Tailwind", "Lenis"],
+    "categories": [
+      "Portfolio"
+    ],
+    "technologies": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "GSAP",
+      "Tailwind",
+      "Lenis"
+    ],
     "cover": "https://ik.imagekit.io/shemoqmedi/listings/irakli-inanishvili-portfolio/irakli-inanishvili-portfolio-portfolio-cover-shemoqmedi-space_F_eYTH5vC.webp"
   },
   {
@@ -51,8 +81,16 @@
     "listingUrl": "https://www.shemoqmedi.space/sites/giorgi-shanidze",
     "award": "Site of the Day",
     "awardDate": "2026-12-03",
-    "categories": ["Portfolio", "3D & Motion"],
-    "technologies": ["Next.js", "React", "Tailwind", "Custom Audio"],
+    "categories": [
+      "Portfolio",
+      "3D & Motion"
+    ],
+    "technologies": [
+      "Next.js",
+      "React",
+      "Tailwind",
+      "Custom Audio"
+    ],
     "cover": "https://ik.imagekit.io/shemoqmedi/listings/giorgi-shanidze/giorgi-shanidze-portfolio-cover-shemoqmedi-space_QkRyVemh7.webp"
   },
   {
@@ -65,8 +103,299 @@
     "listingUrl": "https://www.shemoqmedi.space/sites/the-free-creative-toolkit-for-motion-stock-media",
     "award": "Site of the Day",
     "awardDate": "2026-12-04",
-    "categories": ["SaaS", "3D & Motion", "Film & Video"],
-    "technologies": ["AI", "WebGL", "Custom CMS", "Svelte"],
+    "categories": [
+      "SaaS",
+      "3D & Motion",
+      "Film & Video"
+    ],
+    "technologies": [
+      "AI",
+      "WebGL",
+      "Custom CMS",
+      "Svelte"
+    ],
     "cover": "https://ik.imagekit.io/shemoqmedi/listings/the-free-creative-toolkit-for-motion-stock-media/the-free-creative-toolkit-for-motion-stock-media-saas-cover-shemoqmedi-space_6DUc05_LP.webp"
+  },
+  {
+    "slug": "david-datunashvili",
+    "listing": "david-datunashvili",
+    "title": "David Datunashvili",
+    "url": "https://datunashvili.com",
+    "creator": "David Datunashvili",
+    "creatorUrl": "https://www.shemoqmedi.space/creators/david-datunashvili",
+    "listingUrl": "https://www.shemoqmedi.space/sites/david-datunashvili",
+    "award": "Site of the Day",
+    "awardDate": "2026-12-07",
+    "categories": [
+      "Portfolio"
+    ],
+    "technologies": [
+      "Next.js",
+      "React",
+      "Tailwind"
+    ]
+  },
+  {
+    "slug": "brandingstudio",
+    "listing": "brandingstudio-ai",
+    "title": "BrandingStudio.ai",
+    "url": "https://brandingstudio.ai",
+    "creator": "João Seabra",
+    "creatorUrl": "https://www.shemoqmedi.space/creators/joao-seabra",
+    "listingUrl": "https://www.shemoqmedi.space/sites/brandingstudio-ai",
+    "award": "Site of the Day",
+    "awardDate": "2026-12-05",
+    "categories": [
+      "SaaS",
+      "AI",
+      "Business & Corporate"
+    ],
+    "technologies": [
+      "Next.js",
+      "React",
+      "Tailwind",
+      "MCP",
+      "TypeScript"
+    ]
+  },
+  {
+    "slug": "mowa",
+    "listing": "mowa-studio",
+    "title": "mowa.studio",
+    "url": "https://mowa.studio",
+    "creator": "mowa.studio",
+    "creatorUrl": "https://www.shemoqmedi.space/creators/mowa-studio",
+    "listingUrl": "https://www.shemoqmedi.space/sites/mowa-studio",
+    "award": "Site of the Day",
+    "awardDate": "2026-12-06",
+    "categories": [
+      "Agency",
+      "3D & Motion"
+    ],
+    "technologies": [
+      "React",
+      "Three.js",
+      "WebGL",
+      "GSAP",
+      "Lenis"
+    ]
+  },
+  {
+    "slug": "karlikova",
+    "listing": "karlikova-architects",
+    "title": "Karlikova architects",
+    "url": "https://karlikova.com",
+    "creator": "Karlikova architects",
+    "creatorUrl": "https://www.shemoqmedi.space/creators/karlikova-architects",
+    "listingUrl": "https://www.shemoqmedi.space/sites/karlikova-architects",
+    "award": "Honorable Mention",
+    "awardDate": "2026-11-29",
+    "categories": [
+      "Interior Design",
+      "Architecture"
+    ],
+    "technologies": []
+  },
+  {
+    "slug": "bacho-labadze",
+    "listing": "bacho-labadze",
+    "title": "Bacho Labadze",
+    "url": "https://bacho.click",
+    "creator": "Bacho Labadze",
+    "creatorUrl": "https://www.shemoqmedi.space/creators/bacho-labadze",
+    "listingUrl": "https://www.shemoqmedi.space/sites/bacho-labadze",
+    "award": "First 100",
+    "awardDate": "2026-11-14",
+    "categories": [
+      "Portfolio",
+      "AI",
+      "Film & Video"
+    ],
+    "technologies": [
+      "Three.js",
+      "WebGL",
+      "Lenis",
+      "Custom Audio"
+    ]
+  },
+  {
+    "slug": "slash",
+    "listing": "slash",
+    "title": "Slash",
+    "url": "https://getslashapp.online",
+    "creator": "Archil Sharashenidze",
+    "creatorUrl": "https://www.shemoqmedi.space/creators/archil-sharashenidze",
+    "listingUrl": "https://www.shemoqmedi.space/sites/slash",
+    "award": "First 100",
+    "awardDate": "2026-11-14",
+    "categories": [
+      "SaaS",
+      "Developer Tools"
+    ],
+    "technologies": []
+  },
+  {
+    "slug": "flyer",
+    "listing": "flyer-app",
+    "title": "Flyer",
+    "url": "https://useflyer.app",
+    "creator": "Eternity Works",
+    "creatorUrl": "https://www.shemoqmedi.space/creators/eternity-works",
+    "listingUrl": "https://www.shemoqmedi.space/sites/flyer-app",
+    "award": "Listed",
+    "awardDate": "2026-12-07",
+    "categories": [
+      "Education",
+      "Mobile Apps"
+    ],
+    "technologies": []
+  },
+  {
+    "slug": "korab",
+    "listing": "korab-design",
+    "title": "korab.design",
+    "url": "https://korab.design",
+    "creator": "Samuel Korab",
+    "creatorUrl": "https://www.shemoqmedi.space/creators/samuel-korab",
+    "listingUrl": "https://www.shemoqmedi.space/sites/korab-design",
+    "award": "Listed",
+    "awardDate": "2026-12-05",
+    "categories": [
+      "Portfolio"
+    ],
+    "technologies": [
+      "React"
+    ]
+  },
+  {
+    "slug": "tech-conversion",
+    "listing": "tech-conversion",
+    "title": "Tech Conversion",
+    "url": "https://techconversion.tech/portfolio",
+    "creator": "Tech Conversion",
+    "creatorUrl": "https://www.shemoqmedi.space/creators/tech-conversion",
+    "listingUrl": "https://www.shemoqmedi.space/sites/tech-conversion",
+    "award": "Listed",
+    "awardDate": "2026-12-04",
+    "categories": [
+      "Agency"
+    ],
+    "technologies": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind"
+    ]
+  },
+  {
+    "slug": "nebski",
+    "listing": "nebski-dev",
+    "title": "Nebski Dev",
+    "url": "https://www.nebski.dev",
+    "creator": "Giorgi Nebieridze",
+    "creatorUrl": "https://www.shemoqmedi.space/creators/giorgi-nebieridze",
+    "listingUrl": "https://www.shemoqmedi.space/sites/nebski-dev",
+    "award": "Listed",
+    "awardDate": "2026-12-04",
+    "categories": [
+      "Portfolio",
+      "Agency"
+    ],
+    "technologies": [
+      "Next.js",
+      "React"
+    ]
+  },
+  {
+    "slug": "sharif-adal",
+    "listing": "sharif-adal",
+    "title": "Sharif Adal",
+    "url": "https://sharifadal.me",
+    "creator": "Sharif Adal",
+    "creatorUrl": "https://www.shemoqmedi.space/creators/sharif-adal",
+    "listingUrl": "https://www.shemoqmedi.space/sites/sharif-adal",
+    "award": "Listed",
+    "awardDate": "2026-12-04",
+    "categories": [
+      "Portfolio"
+    ],
+    "technologies": []
+  },
+  {
+    "slug": "nkvatsabaia",
+    "listing": "nkvatsabaia-ge",
+    "title": "nkvatsabaia",
+    "url": "https://www.nkvatsabaia.ge",
+    "creator": "Nika Kvatsabaia",
+    "creatorUrl": "https://www.shemoqmedi.space/creators/nika-kvatsabaia",
+    "listingUrl": "https://www.shemoqmedi.space/sites/nkvatsabaia-ge",
+    "award": "First 100",
+    "awardDate": "2026-12-04",
+    "categories": [
+      "Portfolio"
+    ],
+    "technologies": [
+      "Framer"
+    ]
+  },
+  {
+    "slug": "unblokd",
+    "listing": "unblokd",
+    "title": "unblokd",
+    "url": "https://unblokd.dev",
+    "creator": "unblokd",
+    "creatorUrl": "https://www.shemoqmedi.space/creators/unblokd",
+    "listingUrl": "https://www.shemoqmedi.space/sites/unblokd",
+    "award": "First 100",
+    "awardDate": "2026-12-04",
+    "categories": [
+      "Agency",
+      "AI"
+    ],
+    "technologies": [
+      "Next.js",
+      "React",
+      "GSAP",
+      "Lenis",
+      "Three.js"
+    ]
+  },
+  {
+    "slug": "friends-advent-calendar",
+    "listing": "friends-advent-calendar",
+    "title": "Friends Advent Calendar",
+    "url": "https://friendsadventcalendar.me",
+    "creator": "friendsadventcalendar",
+    "creatorUrl": "https://www.shemoqmedi.space/creators/friendsadventcalendar",
+    "listingUrl": "https://www.shemoqmedi.space/sites/friends-advent-calendar",
+    "award": "First 100",
+    "awardDate": "2026-12-04",
+    "categories": [
+      "Games & Entertainment",
+      "Culture"
+    ],
+    "technologies": [
+      "Next.js",
+      "React"
+    ]
+  },
+  {
+    "slug": "tiquo",
+    "listing": "tiquo",
+    "title": "Tiquo",
+    "url": "https://www.tiquo.co",
+    "creator": "Tiquo",
+    "creatorUrl": "https://www.shemoqmedi.space/creators/tiquo",
+    "listingUrl": "https://www.shemoqmedi.space/sites/tiquo",
+    "award": "First 100",
+    "awardDate": "2026-12-04",
+    "categories": [
+      "SaaS",
+      "Hospitality"
+    ],
+    "technologies": [
+      "Next.js",
+      "Tailwind"
+    ]
   }
 ]

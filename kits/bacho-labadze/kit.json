@@ -1,0 +1,69 @@
+{
+  "style": "Narrated night story, point cloud and mint",
+  "summary": "A near-black stage with a curved wireframe grid and a glowing dot-matrix 3D bust at its centre. Bone-white type in a clean geometric sans (with a matching Georgian face) tells the story step by step, rounded pills hold every control, and one mint button with a soft glow is the way to get in touch.",
+  "scheme": "dark",
+  "specimen": "Press play, then scroll.",
+  "colors": [
+    { "token": "bg", "name": "Night", "hex": "#050505", "role": "Page background" },
+    { "token": "fg", "name": "Bone", "hex": "#f2f0ea", "role": "Text, the selected option fill, the audio pill" },
+    { "token": "accent", "name": "Mint signal", "hex": "#9dffb0", "role": "The contact button and its glow, small live dots. Only once per screen" },
+    { "token": "surface", "name": "Graphite night", "hex": "#090a0c", "role": "Panels, the caption box, control pills" },
+    { "token": "ink", "name": "Ink", "hex": "#0b0b0c", "role": "Text and icons on Bone and Mint fills" },
+    { "token": "fg-muted", "name": "Dim bone", "hex": "rgba(242, 240, 234, 0.62)", "role": "Eyebrows, secondary lines, subtitles under buttons" },
+    { "token": "line", "name": "Veil", "hex": "rgba(242, 240, 234, 0.22)", "role": "Pill outlines, side-note rules, the wireframe grid" }
+  ],
+  "fonts": [
+    { "role": "Display and Latin text", "family": "Satoshi", "stack": "\"Satoshi\", \"Plus Jakarta Sans\", \"Plus Jakarta Sans Variable\", system-ui, sans-serif", "source": "Fontshare (Indian Type Foundry)", "license": "Foundry licence (ITF Free Font License), not open source and not on Fontsource. Free stand-in: Plus Jakarta Sans (SIL OFL)", "cdn": "@fontsource-variable/plus-jakarta-sans@5/index.css", "previewFamily": "Plus Jakarta Sans" },
+    { "role": "Georgian text", "family": "Noto Sans Georgian", "stack": "\"Noto Sans Georgian\", \"Noto Sans Georgian Variable\", system-ui, sans-serif", "source": "Google Fonts", "license": "SIL Open Font License", "cdn": "@fontsource-variable/noto-sans-georgian@5/index.css" }
+  ],
+  "type": [
+    { "token": "display", "use": "Name in the hero, two lines", "font": 0, "size": "clamp(3rem, 6.2vw, 5.6rem)", "weight": 500, "lineHeight": "1.02", "tracking": "-0.01em", "measured": "89px at 1440px wide, 48px on phones" },
+    { "token": "lead", "use": "Side notes and the caption box", "font": 1, "size": "0.9375rem", "weight": 500, "lineHeight": "1.45", "tracking": "0.005em", "measured": "13.5-15.5px" },
+    { "token": "body", "use": "Roles, descriptions, button subtitles", "font": 1, "size": "0.8125rem", "weight": 500, "lineHeight": "1.45", "tracking": "0.005em", "measured": "12.5-13px" },
+    { "token": "label", "use": "Eyebrows, step counter, pill buttons", "font": 1, "size": "0.75rem", "weight": 500, "lineHeight": "1.4", "tracking": "0.005em", "measured": "11.5-12px" }
+  ],
+  "space": { "unit": "2px", "scale": [2, 6, 10, 16, 22, 52, 70], "container": "100%", "gutter": "52px", "section": "100vh" },
+  "radius": [
+    { "token": "radius-sm", "value": "10px", "use": "Segment buttons inside a group" },
+    { "token": "radius-md", "value": "14px", "use": "Panels, the caption box, the option group" },
+    { "token": "radius-pill", "value": "99px", "use": "Every control: language, counter, audio, autoplay, contact" },
+    { "token": "radius-round", "value": "50%", "use": "Play, sound and scroll buttons" }
+  ],
+  "line": "1px solid rgba(242, 240, 234, 0.22)",
+  "shadow": "0 10px 30px -8px rgba(157, 255, 176, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.25)",
+  "motion": [
+    { "token": "ease", "value": "ease", "use": "Hovers and fades" },
+    { "token": "ease-spring", "value": "cubic-bezier(0.34, 1.56, 0.64, 1)", "use": "Pills and toggles popping into place" },
+    { "token": "linear", "value": "linear", "use": "Audio progress and the rotating point cloud" },
+    { "token": "dur-fast", "value": "200ms" },
+    { "token": "dur", "value": "300ms" },
+    { "token": "dur-slow", "value": "800ms", "use": "Step changes in the story" }
+  ],
+  "layout": [
+    "One full screen per story step, driven by scroll (Lenis) over a WebGL scene: a curved wireframe grid like the inside of a room and a dot-matrix bust that turns and changes between steps.",
+    "Header in pills: the name small at top left, compact nav links, a language switch, a menu, a '01 / 23' step counter and a 'plain CV' pill on the right.",
+    "The left column holds an eyebrow, the big two-line name and a role line, then a 'what brings you here?' choice of three options and a large bone pill to listen to the story. Short side notes on the right are separated by thin vertical rules.",
+    "A fixed bottom bar holds a caption box with the spoken text, an autoplay pill, a sound toggle and the mint contact button with its glow."
+  ],
+  "right": [
+    { "title": "A CV told as a story", "body": "Instead of sections, the page is a sequence of steps with a visible counter. Visitors always know where they are and how much is left." },
+    { "title": "Choose your path first", "body": "Three options at the start (projects, hiring, films) let the visitor say why they came, so the site can lead with what matters to them." },
+    { "title": "Sound as an offer, not an ambush", "body": "Narration is behind a clear listen button with its length shown, autoplay and sound are separate toggles, and a caption box shows the spoken words." },
+    { "title": "One visual anchor", "body": "A monochrome point-cloud bust stays at the centre of every step. It is memorable, technical and keeps the mint accent free to mean 'contact'." },
+    { "title": "An escape hatch", "body": "A plain CV pill sits in the header for people who want the facts without the experience. Every immersive site should have one." }
+  ],
+  "careful": [
+    "Many lines are set at 12-13px. Georgian script needs more size than Latin to read comfortably; keep reading text at 15px or more.",
+    "A full-screen point cloud on every step is heavy on phones. Lower the dot count on small screens and offer a still for reduced motion.",
+    "Never start audio without a tap. Keep captions on by default and the sound toggle always in view.",
+    "Avoid making the visitor scroll 20+ steps to reach contact details; the fixed contact button is what makes the long story acceptable."
+  ],
+  "apply": [
+    "Set a near-black page (#050505) with Bone (#f2f0ea) text and keep Mint (#9dffb0) for one contact button only, with a soft mint glow shadow.",
+    "Make every control a pill with a 1px Bone-at-22% outline; selected options and the main audio control fill with Bone and use dark ink text.",
+    "Break long content into numbered full-screen steps and show a '01 / 23' counter in the header.",
+    "Add a three-option 'why are you here?' choice near the top and use it to order what follows.",
+    "If you add narration, put it behind a labelled button with its duration, plus separate autoplay and mute controls and visible captions.",
+    "Use a spring curve for pills and toggles and slower 800ms fades between story steps."
+  ]
+}

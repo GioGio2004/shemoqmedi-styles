@@ -9,9 +9,12 @@
   if (!gl || !KITS.length) { root.classList.add('nogl'); return; }
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const TW = 560, TH = 420;                 // tile texture size
+  const TW = 560, TH = 420;                 // drawing space of a tile
+  const SC = Math.min(innerWidth, innerHeight) < 700 ? 0.6 : 0.8, TXW = Math.round(TW * SC), TXH = Math.round(TH * SC); // texture size per tile (a layer of a 2D array texture)
   const VARIANTS = ['hero', 'palette', 'glyph', 'ui', 'motion', 'ladder'];
-  const AC = VARIANTS.length, AR = KITS.length; // atlas grid: one column per variant, one row per kit
+  // three tiles per kit: its specimen plus two other kinds, rotated so the wall stays varied
+  const OTHERS = [1, 2, 3, 4, 5];
+  const TILES = []; KITS.forEach((_, k) => { TILES.push({ k, v: 0 }, { k, v: OTHERS[k % 5] }, { k, v: OTHERS[(k + 2) % 5] }); });
 
   // ---------- colour + type helpers ----------
   const hexRgb = h => { const m = /^#?([0-9a-f]{6})$/i.exec(h || ''); if (!m) return [128, 128, 128]; const n = parseInt(m[1], 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
@@ -140,44 +143,45 @@
   };
 
   // ---------- atlas ----------
-  async function buildAtlas() {
+  async function loadFonts() {
+    // kit stylesheets load without blocking the page: wait for them (or 4s) before asking for the faces
+    await Promise.race([Promise.all([...document.querySelectorAll('link[data-kf]')].map(l => l.sheet && l.media === 'all' ? 0 : new Promise(r => { l.addEventListener('load', r); l.addEventListener('error', r); }))), new Promise(r => setTimeout(r, 4000))]);
     const loads = [];
     for (const k of KITS) for (const t of k.type) {
       const f = fontOf(k, t); loads.push(document.fonts.load(`${t.style || (f.italic ? 'italic' : 'normal')} ${t.weight} 40px ${f.stack}`, 'AgSM'));
     }
     for (const k of KITS) if (k.specimen2) loads.push(document.fonts.load(`italic 400 40px ${k.fonts[k.specimen2Font].stack}`));
-    await Promise.race([Promise.allSettled(loads), new Promise(r => setTimeout(r, 3500))]);
-    const c = document.createElement('canvas'); c.width = TW * AC; c.height = TH * AR;
-    const ctx = c.getContext('2d');
-    KITS.forEach((k, r) => VARIANTS.forEach((v, i) => {
-      ctx.save(); ctx.translate(i * TW, r * TH); ctx.beginPath(); ctx.rect(0, 0, TW, TH); ctx.clip();
-      try { draw[v](ctx, k); } catch (e) { ctx.fillStyle = col(k, 'bg'); ctx.fillRect(0, 0, TW, TH); }
-      ctx.restore();
-    }));
-    return c;
+    let done = 0; loads.forEach(p => p.finally(() => { done++; window.dispatchEvent(new CustomEvent('styles-progress', { detail: done / loads.length })); }));
+    await Promise.race([Promise.allSettled(loads), new Promise(r => setTimeout(r, 6000))]);
+  }
+  function drawTile(ctx, t) {
+    const k = KITS[t.k]; ctx.save(); ctx.setTransform(SC, 0, 0, SC, 0, 0); ctx.beginPath(); ctx.rect(0, 0, TW, TH); ctx.clip();
+    try { draw[VARIANTS[t.v]](ctx, k); } catch (e) { ctx.fillStyle = col(k, 'bg'); ctx.fillRect(0, 0, TW, TH); }
+    ctx.restore();
   }
 
   // ---------- layout of the endless wall: a 6x5 block that repeats, no neighbours from the same kit ----------
-  const BX = 6, BY = 5;
+  const BX = Math.min(10, Math.max(5, Math.ceil(Math.sqrt(TILES.length * 1.4)))), BY = Math.max(3, Math.ceil(TILES.length / BX));
   function makeBlock() {
-    // depth-first fill, row by row: every tile differs in kit and kind from its four neighbours (the block wraps)
+    // depth-first fill, row by row: no two neighbours (the block wraps) share a kit; first try also keeps the kinds apart
     let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const pool = []; KITS.forEach((_, k) => VARIANTS.forEach((_, v) => pool.push({ k, v })));
-    const N = BX * BY, g = new Array(N), used = new Array(pool.length).fill(0);
-    const per = Math.ceil(N / pool.length);
-    const clash = (a, i) => { const x = i % BX, y = (i / BX) | 0; const nb = [];
-      if (x > 0) nb.push(g[i - 1]); if (x === BX - 1) nb.push(g[i - BX + 1]); if (y > 0) nb.push(g[i - BX]); if (y === BY - 1) nb.push(g[x]);
-      return nb.some(n => n && (n.k === a.k || n.v === a.v)); };
-    let steps = 0;
-    const fill = i => { if (i === N) return true; if (++steps > 200000) return false;
-      const order = pool.map((_, j) => j).sort(() => rnd() - 0.5);
-      for (const j of order) { if (used[j] >= per || clash(pool[j], i)) continue; used[j]++; g[i] = pool[j]; if (fill(i + 1)) return true; used[j]--; g[i] = undefined; }
-      return false; };
-    if (!fill(0)) for (let i = 0; i < N; i++) g[i] = pool[i % pool.length];
-    return g;
+    const N = BX * BY, per = Math.ceil(N / TILES.length);
+    for (const strict of [true, false]) {
+      const g = new Array(N), used = new Array(TILES.length).fill(0); let steps = 0;
+      const clash = (a, i) => { const x = i % BX, y = (i / BX) | 0; const nb = [];
+        if (x > 0) nb.push(g[i - 1]); if (x === BX - 1) nb.push(g[i - BX + 1]); if (y > 0) nb.push(g[i - BX]); if (y === BY - 1) nb.push(g[x]);
+        return nb.some(n => n && (n.k === a.k || (strict && n.v === a.v))); };
+      const fill = i => { if (i === N) return true; if (++steps > 150000) return false;
+        const order = TILES.map((_, j) => j).sort(() => rnd() - 0.5);
+        for (const j of order) { if (used[j] >= per || clash(TILES[j], i)) continue; used[j]++; g[i] = j; if (fill(i + 1)) return true; used[j]--; g[i] = undefined; }
+        return false; };
+      const gt = g; const ok = (() => { const r = fill(0); return r; })();
+      if (ok) return gt.map(j => ({ ...TILES[j], layer: j }));
+    }
+    return Array.from({ length: N }, (_, i) => ({ ...TILES[i % TILES.length], layer: i % TILES.length }));
   }
   const block = makeBlock();
-  const map = new Float32Array(BX * BY); block.forEach((c, i) => (map[i] = c.k * AC + c.v));
+  const map = new Float32Array(BX * BY); block.forEach((c, i) => (map[i] = c.layer));
 
   // ---------- GL ----------
   const VS = `#version 300 es
@@ -186,7 +190,7 @@
   precision highp float;
   uniform vec2 uRes; uniform float uDpr; uniform vec2 uOff; uniform vec2 uVel;
   uniform vec2 uCell; uniform float uGap; uniform float uRad; uniform vec2 uLens;
-  uniform sampler2D uAtlas; uniform vec2 uGrid; uniform vec2 uBlock; uniform float uMap[${BX * BY}];
+  uniform highp sampler2DArray uAtlas; uniform vec2 uGrid; uniform vec2 uBlock; uniform float uMap[${BX * BY}];
   uniform vec2 uHover; uniform float uHoverT; uniform float uIntro; uniform vec3 uBg; uniform float uTexW;
   out vec4 o;
   float sdBox(vec2 p, vec2 b, float r){ vec2 q = abs(p) - b + r; return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r; }
@@ -202,23 +206,21 @@
     vec2 cell = floor(world / uCell);
     vec2 size = uCell - uGap;
     vec2 local = world - cell * uCell - .5 * uGap;
-    float edge = smoothstep(.42, 1., abs(c.y)) + .45 * smoothstep(.7, 1.1, abs(c.x));
-    float blur = clamp(edge * (1. + min(sp * .05, 1.6)) + min(sp * .012, .35), 0., 2.6);
+    float edge = smoothstep(.62, 1.08, abs(c.y)) + .3 * smoothstep(.82, 1.15, abs(c.x));
+    float blur = clamp(edge * (.75 + min(sp * .03, .9)) + min(sp * .006, .18), 0., 1.7);
     float hov = (cell == uHover) ? uHoverT : 0.;
     vec2 lc = (local - .5 * size) / (1. + .035 * hov) + .5 * size;           // hovered tile leans in
     float d = sdBox(local - .5 * size, .5 * size, uRad);
-    float aa = .75 / uDpr + blur * 9.;
+    float aa = .75 / uDpr + blur * 4.;
     float mask = 1. - smoothstep(-aa, aa, d);
     vec2 bc = cell - uBlock * floor(cell / uBlock);
     float idx = uMap[int(bc.y * uBlock.x + bc.x)];
-    float lod = blur * 2.2 + log2(max(uTexW / (size.x * uDpr), 1.));
-    vec2 m = vec2(exp2(lod) * 1.5) / (uGrid * vec2(${TW}., ${TH}.));
-    vec2 uv = clamp(lc / size, m * uGrid, 1. - m * uGrid);
-    uv = (vec2(mod(idx, uGrid.x), floor(idx / uGrid.x)) + uv) / uGrid;
-    vec3 tex = textureLod(uAtlas, uv, lod).rgb;
+    float lod = blur * 1.5 + log2(max(uTexW / (size.x * uDpr), 1.));
+    vec2 uv = clamp(lc / size, 0., 1.);
+    vec3 tex = textureLod(uAtlas, vec3(uv, idx), lod).rgb;
     tex = mix(tex, tex * 1.04 + .015, hov);
     vec3 col = mix(uBg, tex, mask);
-    col = mix(col, uBg, clamp(edge * .32, 0., .5));                         // milky lens edge
+    col = mix(col, uBg, clamp(edge * .16, 0., .3));                         // milky lens edge
     o = vec4(col, 1.);
   }`;
   function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
@@ -229,7 +231,7 @@
   const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const U = {}; for (const n of ['uRes', 'uDpr', 'uOff', 'uVel', 'uCell', 'uGap', 'uRad', 'uLens', 'uAtlas', 'uGrid', 'uBlock', 'uMap', 'uHover', 'uHoverT', 'uIntro', 'uBg', 'uTexW']) U[n] = gl.getUniformLocation(prog, n);
-  gl.uniform1fv(U.uMap, map); gl.uniform2f(U.uGrid, AC, AR); gl.uniform2f(U.uBlock, BX, BY); gl.uniform1i(U.uAtlas, 0); gl.uniform1f(U.uTexW, TW);
+  gl.uniform1fv(U.uMap, map); gl.uniform2f(U.uGrid, 1, 1); gl.uniform2f(U.uBlock, BX, BY); gl.uniform1i(U.uAtlas, 0); gl.uniform1f(U.uTexW, TXW);
   gl.uniform3f(U.uBg, 0.965, 0.965, 0.957);
 
   // ---------- state ----------
@@ -272,13 +274,13 @@
       const dx = e.clientX - last.x, dy = e.clientY - last.y, now = performance.now(), dt = Math.max(now - last.t, 1);
       target.x -= dx; target.y -= dy; moved += Math.abs(dx) + Math.abs(dy);
       flick = { x: dx / dt * 16, y: dy / dt * 16 }; last = { x: e.clientX, y: e.clientY, t: now };
-      if (moved > 8) { hint && hint.classList.add('gone'); tip.classList.remove('on'); }
+      if (moved > 14) { hint && hint.classList.add('gone'); tip.classList.remove('on'); }
     } else hoverAt(e.clientX, e.clientY);
     dirty = true;
   });
   const end = e => {
     if (!down) return; root.classList.remove('dragging');
-    if (moved < 8 && e.type === 'pointerup') { const h = pick(e.clientX, e.clientY); if (h.inside) location.href = '/' + KITS[h.tile.k].slug + '/'; }
+    if (moved < 14 && e.type === 'pointerup') { const h = pick(e.clientX, e.clientY); if (h.inside) location.href = '/' + KITS[h.tile.k].slug + '/'; }
     else if (!reduce) { target.x -= flick.x * 14; target.y -= flick.y * 14; }
     down = null; dirty = true;
   };
@@ -293,7 +295,7 @@
   function hoverAt(x, y) {
     const h = pick(x, y);
     if (!h.inside || !h.tile) { hover = { x: -1e6, y: -1e6 }; tip.classList.remove('on'); canvas.style.cursor = ''; return; }
-    if (h.cell.x !== hover.x || h.cell.y !== hover.y) { hover = h.cell; hoverT = 0; const k = KITS[h.tile.k]; tip.innerHTML = `<b>${k.style}</b><span>${k.title} · open kit</span>`; }
+    if (h.cell.x !== hover.x || h.cell.y !== hover.y) { hover = h.cell; hoverT = 0; const k = KITS[h.tile.k]; tip.innerHTML = `<b>${k.style}</b><span>${k.title} · click to open the kit</span>`; }
     tip.style.transform = `translate(${x + 18}px, ${y + 18}px)`; tip.classList.add('on'); canvas.style.cursor = 'pointer';
   }
 
@@ -305,7 +307,7 @@
     const nx = off.x + (target.x - off.x) * ease, ny = off.y + (target.y - off.y) * ease;
     vel.x = vel.x * 0.8 + (nx - off.x) / dt * 0.2; vel.y = vel.y * 0.8 + (ny - off.y) / dt * 0.2;
     off.x = nx; off.y = ny;
-    if (ready && intro < 1) { intro = Math.min(1, intro + 0.018 * dt); dirty = true; }
+    if (ready && started && intro < 1) { intro = Math.min(1, intro + 0.018 * dt); dirty = true; }
     const hT = hover.x > -1e5 ? 1 : 0; if (Math.abs(hoverT - hT) > 0.001) { hoverT += (hT - hoverT) * Math.min(0.2 * dt, 1); dirty = true; }
     const moving = Math.abs(target.x - off.x) + Math.abs(target.y - off.y) > 0.05 || Math.abs(vel.x) + Math.abs(vel.y) > 0.02;
     if (ready && (dirty || moving)) {
@@ -319,14 +321,19 @@
   }
   requestAnimationFrame(frame);
 
-  buildAtlas().then(c => {
-    const tex = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
-    gl.generateMipmap(gl.TEXTURE_2D);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    const an = gl.getExtension('EXT_texture_filter_anisotropic'); if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 4);
-    ready = true; dirty = true; root.classList.add('ready');
+  // the wall waits for the intro to be closed before it settles in
+  let started = !document.body.classList.contains('intro-on');
+  addEventListener('styles-start', () => { started = true; if (ready) { intro = reduce ? 1 : 0; dirty = true; } });
+  loadFonts().then(() => {
+    const tex = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D_ARRAY, tex);
+    gl.texImage3D(gl.TEXTURE_2D_ARRAY, 0, gl.RGBA8, TXW, TXH, TILES.length, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    const cv = document.createElement('canvas'); cv.width = TXW; cv.height = TXH; const ctx = cv.getContext('2d', { willReadFrequently: false });
+    TILES.forEach((t, i) => { ctx.clearRect(0, 0, TXW, TXH); drawTile(ctx, t); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, TXW, TXH, 1, gl.RGBA, gl.UNSIGNED_BYTE, cv); });
+    gl.generateMipmap(gl.TEXTURE_2D_ARRAY);
+    gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    const an = gl.getExtension('EXT_texture_filter_anisotropic'); if (an) gl.texParameterf(gl.TEXTURE_2D_ARRAY, an.TEXTURE_MAX_ANISOTROPY_EXT, 4);
+    ready = true; dirty = true; root.classList.add('ready'); window.dispatchEvent(new Event('styles-ready'));
   });
 })();
 
@@ -341,4 +348,18 @@
   document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => open(false)));
   addEventListener('keydown', e => { if (e.key === 'Escape') open(false); });
   if (location.hash === '#kits') open(true);
+
+  // first visit: one sentence, then the wall
+  const intro = document.getElementById('intro'), load = document.getElementById('load');
+  const start = () => {
+    if (!body.classList.contains('intro-on')) return;
+    try { localStorage.setItem('styles-intro', '1'); } catch (e) {}
+    intro.classList.add('out'); window.dispatchEvent(new Event('styles-start'));
+    setTimeout(() => { body.classList.remove('intro-on'); intro.classList.remove('out'); }, 700);
+  };
+  document.querySelectorAll('[data-start]').forEach(b => b.addEventListener('click', start));
+  addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === 'Enter') start(); });
+  if (body.classList.contains('intro-on')) document.querySelector('[data-start]').focus();
+  addEventListener('styles-progress', e => { if (load) load.textContent = 'Loading styles ' + Math.round(e.detail * 100) + '%'; });
+  addEventListener('styles-ready', () => { if (load) load.textContent = (window.STYLE_KITS || []).length + ' styles ready'; });
 })();

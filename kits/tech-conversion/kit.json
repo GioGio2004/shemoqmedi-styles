@@ -1,0 +1,79 @@
+{
+  "style": "Midnight glass agency, blue signal",
+  "summary": "A deep navy page washed with soft blue radial glows, frosted glass panels with hairline borders, and one signal blue for labels and links. Headlines pair a heavy tight grotesk with an italic serif line in blue; square outlined buttons with wide-tracked capitals give it a confident, corporate edge.",
+  "scheme": "dark",
+  "specimen": "Show the work,",
+  "specimen2": "then the promise.",
+  "specimen2Font": 1,
+  "colors": [
+    { "token": "bg", "name": "Midnight", "hex": "#070b16", "role": "Page background" },
+    { "token": "fg", "name": "Frost", "hex": "#f4f7ff", "role": "Headlines and strong text" },
+    { "token": "accent", "name": "Signal blue", "hex": "#4d9bff", "role": "Eyebrow labels, the italic headline line, glows, active states" },
+    { "token": "accent-deep", "name": "Cobalt", "hex": "#1878df", "role": "Filled pills and the active filter" },
+    { "token": "bg-deep", "name": "Abyss", "hex": "#05070f", "role": "Header and footer bands" },
+    { "token": "surface", "name": "Deep panel", "hex": "#0b1020", "role": "Cards and the search bar under the glass tint" },
+    { "token": "glow-green", "name": "Deep teal", "hex": "#0e3028", "role": "Second radial wash further down the page" },
+    { "token": "fg-soft", "name": "Haze", "hex": "#c9d2e6", "role": "Body text" },
+    { "token": "fg-muted", "name": "Fog", "hex": "#9aa8c6", "role": "Nav, metadata, secondary text" },
+    { "token": "success", "name": "Mint", "hex": "#3ddc97", "role": "Status dots" },
+    { "token": "glass", "name": "Glass", "hex": "rgba(150, 186, 255, 0.06)", "role": "Frosted panel fill with backdrop blur" },
+    { "token": "line", "name": "Glass edge", "hex": "rgba(255, 255, 255, 0.13)", "role": "Hairlines on cards, chips and outlined buttons" }
+  ],
+  "fonts": [
+    { "role": "Hero headline", "family": "Archivo", "stack": "\"Archivo\", \"Archivo Variable\", system-ui, sans-serif", "source": "Google Fonts", "license": "SIL Open Font License", "cdn": "@fontsource-variable/archivo@5/index.css" },
+    { "role": "Headline accent", "family": "Instrument Serif", "stack": "\"Instrument Serif\", Georgia, serif", "source": "Google Fonts", "license": "SIL Open Font License", "cdn": "@fontsource/instrument-serif@5/400-italic.css", "italic": true },
+    { "role": "Interface and body", "family": "Inter", "stack": "\"Inter\", \"Inter Variable\", system-ui, sans-serif", "source": "Google Fonts", "license": "SIL Open Font License", "cdn": "@fontsource-variable/inter@5/index.css" }
+  ],
+  "type": [
+    { "token": "display", "use": "Hero headline, first line", "font": 0, "size": "clamp(2rem, 3.8vw, 3.42rem)", "weight": 700, "lineHeight": "0.98", "tracking": "-0.035em", "measured": "55px at 1440px wide, 32px on phones" },
+    { "token": "display-serif", "use": "Hero headline, second line in blue", "font": 1, "size": "clamp(2rem, 3.8vw, 3.42rem)", "weight": 400, "style": "italic", "lineHeight": "0.98", "tracking": "-0.01em", "measured": "Same size as the grotesk line" },
+    { "token": "title", "use": "Section titles", "font": 2, "size": "clamp(1.6rem, 3.2vw, 2.875rem)", "weight": 700, "lineHeight": "1.08", "tracking": "-0.03em", "measured": "46px desktop, 24px on phones" },
+    { "token": "card-title", "use": "Project names on cards", "font": 2, "size": "1.17rem", "weight": 700, "lineHeight": "1.3", "tracking": "-0.01em", "measured": "19px" },
+    { "token": "body", "use": "Paragraphs", "font": 2, "size": "0.95rem", "weight": 400, "lineHeight": "1.6", "tracking": "0", "measured": "15px; hero intro 18px" },
+    { "token": "label", "use": "Eyebrows, card categories, button text", "font": 2, "size": "0.75rem", "weight": 700, "lineHeight": "1.5", "tracking": "0.14em", "transform": "uppercase", "measured": "12px, +1.7px tracking, Signal blue for eyebrows" }
+  ],
+  "space": { "unit": "4px", "scale": [6, 8, 10, 12, 14, 22, 56, 90], "container": "1256px", "gutter": "60px", "section": "90px" },
+  "radius": [
+    { "token": "radius-none", "value": "0", "use": "Main call-to-action buttons: square and outlined" },
+    { "token": "radius-sm", "value": "10px", "use": "Small panels and menus" },
+    { "token": "radius-md", "value": "14px", "use": "Project cards" },
+    { "token": "radius-lg", "value": "22px", "use": "Large glass panels and device frames" },
+    { "token": "radius-pill", "value": "999px", "use": "Eyebrow badge, chips, search bar, round arrow buttons" }
+  ],
+  "line": "1px solid rgba(255, 255, 255, 0.13)",
+  "shadow": "0 40px 90px -20px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.22)",
+  "motion": [
+    { "token": "ease", "value": "ease", "use": "Hovers, chips, menus" },
+    { "token": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "use": "Reveals on scroll" },
+    { "token": "dur-fast", "value": "200ms" },
+    { "token": "dur", "value": "250ms" },
+    { "token": "dur-slow", "value": "1100ms", "use": "Scroll reveals, with smooth scrolling on top" }
+  ],
+  "layout": [
+    "A dark top bar: wordmark left, centred nav with dropdown chevrons, a square outlined button with uppercase tracked text and an arrow on the right.",
+    "The hero sits in two columns: breadcrumb, a blue pill eyebrow, the two-face headline, an intro paragraph and two square outlined buttons on the left; a fanned stack of tilted page previews on the right.",
+    "Below the hero a full-width pill search bar and a row of filter chips lead into a three-column grid of glass cards, each with a preview image on top, a blue uppercase category, a bold name, a short description, chips and a 'View project' link with a round arrow.",
+    "Soft radial glows in blue (and later deep teal) sit behind everything, so the navy never looks flat."
+  ],
+  "right": [
+    { "title": "Glass that earns its place", "body": "Panels use a faint blue tint, a 1px light edge, a top inner highlight and a deep soft drop shadow. On a dark navy page that combination reads as real depth without heavy blur everywhere." },
+    { "title": "A portfolio you can search", "body": "A wide search bar and industry chips sit right under the hero. For a page with dozens of projects that turns browsing into finding." },
+    { "title": "Consistent cards", "body": "Every project card follows the same order: image, category, name, one-sentence summary, chips, action. Scanning a grid of many projects stays easy." },
+    { "title": "Uppercase blue labels as signposts", "body": "Small wide-tracked blue capitals mark every category and eyebrow. They form a quiet second layer of navigation through the page." },
+    { "title": "Concrete numbers up front", "body": "The intro states how many projects there are and how many are written up in full. Specific counts build more trust than adjectives." }
+  ],
+  "careful": [
+    "The 'bold grotesk plus blue italic serif' headline is a very common pattern right now and can make a site look template-made. If you use it, give the serif a real reason (a quote, a name) or drop it for one strong face.",
+    "Many surfaces, glows, chips, cookie bar and chat bubble stack up at the bottom of the screen. Keep floating elements to one at a time.",
+    "Grey-blue body text on navy is close to the contrast limit at 15px. Use 16px+ and the lighter Haze tone for paragraphs.",
+    "Smooth-scroll libraries change native scrolling. Respect reduced motion and make sure keyboard and anchor scrolling still work."
+  ],
+  "apply": [
+    "Set a navy background (#070b16) and add two large radial gradients of the accent blue at about 50% opacity fading to transparent at opposite corners.",
+    "Build cards as glass: rgba(150, 186, 255, 0.06) fill, 1px rgba(255, 255, 255, 0.13) border, inset top highlight, deep soft shadow, 14-22px radius.",
+    "Make primary actions square outlined buttons with 12-13px uppercase text, 0.14em tracking and an arrow; make chips and search fields pills.",
+    "Put a small blue uppercase label above every headline and on every card.",
+    "Use Archivo 700 at tight tracking for hero headlines, Inter for everything else; add an italic serif line only if it carries meaning.",
+    "Reveal sections with the ease-out curve over about 1.1s; keep hovers at 200-250ms."
+  ]
+}

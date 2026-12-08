@@ -1,0 +1,64 @@
+{
+  "style": "Carbon product page, wide display grotesk",
+  "summary": "A carbon-black page with chalk headlines in a wide, tightly spaced display grotesk, a neutral sans for reading and spaced-out mono labels for every eyebrow and index. Square corners, hairline grids and one signal blue kept for the primary button and links.",
+  "scheme": "dark",
+  "specimen": "Order beats instinct.",
+  "colors": [
+    { "token": "bg", "name": "Carbon", "hex": "#0a0a0b", "role": "Page background" },
+    { "token": "fg", "name": "Chalk", "hex": "#f0efec", "role": "Headlines and the light call-to-action block" },
+    { "token": "accent", "name": "Signal blue", "hex": "#0066ff", "role": "Primary button in the header, text links. Nowhere else" },
+    { "token": "surface", "name": "Graphite", "hex": "#101012", "role": "Banners and raised panels, one step off the page" },
+    { "token": "fg-soft", "name": "Stone", "hex": "#a6a5a0", "role": "Paragraphs and nav links" },
+    { "token": "fg-muted", "name": "Pebble", "hex": "#8a8984", "role": "Mono labels, row numbers, captions" },
+    { "token": "line", "name": "Smoke line", "hex": "rgba(255, 255, 255, 0.1)", "role": "Grid rules between rows and columns" },
+    { "token": "line-strong", "name": "Iron", "hex": "#32312f", "role": "Outlines of secondary buttons and the language switch" }
+  ],
+  "fonts": [
+    { "role": "Display", "family": "Clash Display", "stack": "\"Clash Display\", \"Archivo\", \"Archivo Variable\", system-ui, sans-serif", "source": "Fontshare (Indian Type Foundry)", "license": "Foundry licence (ITF Free Font License), not open source and not on Fontsource. Free stand-in: Archivo (SIL OFL)", "cdn": "@fontsource-variable/archivo@5/index.css", "previewFamily": "Archivo" },
+    { "role": "Body and interface", "family": "Switzer", "stack": "\"Switzer\", \"Inter\", \"Inter Variable\", system-ui, sans-serif", "source": "Fontshare (Indian Type Foundry)", "license": "Foundry licence (ITF Free Font License), not open source and not on Fontsource. Free stand-in: Inter (SIL OFL)", "cdn": "@fontsource-variable/inter@5/index.css", "previewFamily": "Inter" },
+    { "role": "Labels and indexes", "family": "JetBrains Mono", "stack": "\"JetBrains Mono\", \"JetBrains Mono Variable\", ui-monospace, monospace", "source": "Google Fonts", "license": "SIL Open Font License", "cdn": "@fontsource-variable/jetbrains-mono@5/index.css" }
+  ],
+  "type": [
+    { "token": "display", "use": "Hero statement", "font": 0, "size": "clamp(3rem, 10.4vw, 9.375rem)", "weight": 500, "lineHeight": "0.94", "tracking": "-0.03em", "measured": "150px at 1440px wide, 48px on phones" },
+    { "token": "title", "use": "Section headlines", "font": 0, "size": "clamp(1.875rem, 3.6vw, 3.25rem)", "weight": 500, "lineHeight": "1.04", "tracking": "-0.02em", "measured": "52px desktop, 30px phones" },
+    { "token": "subtitle", "use": "Row and card titles", "font": 0, "size": "clamp(1.375rem, 1.8vw, 1.625rem)", "weight": 500, "lineHeight": "1.3", "tracking": "-0.01em", "measured": "22-26px; product names mix weight 500 and 700 in one word" },
+    { "token": "lead", "use": "Intro paragraphs", "font": 1, "size": "1rem", "weight": 400, "lineHeight": "1.65", "tracking": "0", "measured": "16px, Stone grey" },
+    { "token": "body", "use": "Row descriptions, nav", "font": 1, "size": "0.875rem", "weight": 500, "lineHeight": "1.6", "tracking": "0", "measured": "13.5-14px" },
+    { "token": "label", "use": "Eyebrows, indexes, figure captions", "font": 2, "size": "0.75rem", "weight": 400, "lineHeight": "1.6", "tracking": "0.22em", "transform": "uppercase", "measured": "12px with 2.64px tracking; 10px in the densest spots" }
+  ],
+  "space": { "unit": "4px", "scale": [4, 8, 12, 16, 24, 48, 96, 144], "container": "1280px", "gutter": "32px", "section": "128px" },
+  "radius": [{ "token": "radius", "value": "0", "use": "Buttons, panels, switches: all square" }],
+  "line": "1px solid rgba(255, 255, 255, 0.1)",
+  "shadow": "none",
+  "motion": [
+    { "token": "ease-in-out", "value": "cubic-bezier(0.65, 0, 0.35, 1)", "use": "Hovers and menu changes" },
+    { "token": "dur-fast", "value": "120ms", "use": "Button presses" },
+    { "token": "dur", "value": "200ms" }
+  ],
+  "layout": [
+    "A slim dark header: wordmark left, six centred text links, a square language switch, a text sign-in and one solid blue button on the right.",
+    "The hero lays a tilted 45-degree mosaic of product mockups under a dark gradient, then sets the statement in two lines: the first flush left, the second pushed right, with a tiny mono index tucked between them. A mono eyebrow sits above, a chalk block button and a short grey paragraph sit below on separate columns.",
+    "Content sections are split by a vertical hairline: a headline and paragraph on the left, a list of hairline-separated rows on the right, each with a mono letter or number, a mono tag line, a title and one sentence.",
+    "The bottom of the page becomes a three-column hairline grid, each cell opened by the same small mono eyebrow."
+  ],
+  "right": [
+    { "title": "Mono as the indexing system", "body": "Every eyebrow, row number, tag and figure caption is spaced-out uppercase mono. It turns a long marketing page into something that reads like a well-organised document." },
+    { "title": "A headline with a rhythm", "body": "Splitting the statement across two lines and pushing the second line right makes a 150px headline feel composed, not just big. The small mono index beside it adds a detail to look at." },
+    { "title": "Weight inside a word", "body": "Product names join two parts in one word, the first at medium weight and the second heavy. It explains the naming system without a sentence." },
+    { "title": "Blue is rationed", "body": "Signal blue appears only on the main button and text links. On a carbon page it is the brightest thing, so the action is never in doubt." },
+    { "title": "Grids instead of cards", "body": "Hairline rows and columns hold everything. No radius, no shadow, no boxes, which keeps a text-heavy page calm." }
+  ],
+  "careful": [
+    "10px mono labels are too small for many readers. Keep labels at 12px or more and never put important information only in them.",
+    "After the hero the page is mostly text. Show real work, screenshots or results early so the design has something to frame.",
+    "The tilted mosaic hero is a familiar technique and loads many images. Compress them hard and keep the overlay dark enough for the type."
+  ],
+  "apply": [
+    "Set a carbon background (#0a0a0b, not pure black) with chalk headlines and Stone grey paragraphs.",
+    "Use a wide display grotesk at weight 500 with -0.02 to -0.03em tracking for headlines; a neutral sans for everything you read.",
+    "Put a 12px uppercase mono eyebrow above every section and number every list row in the same mono.",
+    "Replace cards with rows split by 1px white-at-10% hairlines, and split sections into two columns with a vertical hairline.",
+    "Give one colour, a strong blue, to the primary button and links only. Secondary buttons are square outlines.",
+    "Keep motion short: 120-200ms with a symmetric ease-in-out."
+  ]
+}

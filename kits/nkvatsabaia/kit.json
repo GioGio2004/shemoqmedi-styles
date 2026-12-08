@@ -1,0 +1,73 @@
+{
+  "style": "Graphite cards with a volt-lime highlight",
+  "summary": "A soft black page built from large rounded graphite cards, a huge tight grotesk headline with one word lit in volt lime, and small mono meta lines. A chrome blob and a cut-out portrait give the hero depth; everything else is calm, pill-shaped and product-like.",
+  "scheme": "dark",
+  "specimen": "Pixels with purpose",
+  "colors": [
+    { "token": "bg", "name": "Studio black", "hex": "#0a0a0b", "role": "Page background, text on lime" },
+    { "token": "fg", "name": "Chalk", "hex": "#f4f4f2", "role": "Headlines and strong text" },
+    { "token": "accent", "name": "Volt lime", "hex": "#c6ff3d", "role": "One highlighted word, the primary pill, active nav dot, quote mark" },
+    { "token": "surface", "name": "Graphite", "hex": "#131316", "role": "Project cards and the hero frame" },
+    { "token": "surface-2", "name": "Raised graphite", "hex": "#17171a", "role": "Pill groups and inner panels" },
+    { "token": "fg-soft", "name": "Mist", "hex": "#b4b4bc", "role": "Body paragraphs" },
+    { "token": "fg-muted", "name": "Ash", "hex": "#8a8a93", "role": "Mono meta lines and small labels" },
+    { "token": "line", "name": "Pill border", "hex": "#3a3a42", "role": "Tag pills, outlined buttons" },
+    { "token": "line-soft", "name": "Card edge", "hex": "#26262b", "role": "Card borders and the header rule" }
+  ],
+  "fonts": [
+    { "role": "Headlines", "family": "Manrope", "stack": "\"Manrope\", \"Manrope Variable\", system-ui, sans-serif", "source": "Google Fonts", "license": "SIL Open Font License", "cdn": "@fontsource-variable/manrope@5/index.css" },
+    { "role": "Body and interface", "family": "Geist", "stack": "\"Geist\", \"Geist Variable\", system-ui, sans-serif", "source": "Vercel (also on Google Fonts)", "license": "SIL Open Font License", "cdn": "@fontsource-variable/geist@5/index.css" },
+    { "role": "Labels", "family": "Geist Mono", "stack": "\"Geist Mono\", \"Geist Mono Variable\", ui-monospace, monospace", "source": "Vercel (also on Google Fonts)", "license": "SIL Open Font License", "cdn": "@fontsource-variable/geist-mono@5/index.css" }
+  ],
+  "type": [
+    { "token": "display", "use": "Hero greeting, one word in lime", "font": 0, "size": "clamp(3.3rem, 8.8vw, 7.9rem)", "weight": 600, "lineHeight": "0.98", "tracking": "-0.045em", "measured": "126px at 1440px wide, 53px on phones" },
+    { "token": "title", "use": "Section titles", "font": 0, "size": "clamp(2rem, 3.8vw, 3.36rem)", "weight": 600, "lineHeight": "1.06", "tracking": "-0.035em", "measured": "54px desktop, 32px phones" },
+    { "token": "card-title", "use": "Project names on cards", "font": 0, "size": "clamp(1.5rem, 2.2vw, 2rem)", "weight": 600, "lineHeight": "1.16", "tracking": "-0.025em", "measured": "32px" },
+    { "token": "body", "use": "Paragraphs", "font": 1, "size": "1.0625rem", "weight": 400, "lineHeight": "1.65", "tracking": "0", "measured": "17px / 28px, 16px on phones" },
+    { "token": "ui", "use": "Nav, tags, buttons", "font": 1, "size": "0.9375rem", "weight": 400, "lineHeight": "1.5", "tracking": "0", "measured": "13-15px" },
+    { "token": "label", "use": "Meta lines (year, month, type) and small captions", "font": 2, "size": "0.75rem", "weight": 500, "lineHeight": "1.33", "tracking": "0.08em", "transform": "uppercase", "measured": "12px" }
+  ],
+  "space": { "unit": "4px", "scale": [8, 10, 12, 18, 20, 28, 32, 80, 140], "container": "1600px", "gutter": "80px", "section": "140px" },
+  "radius": [
+    { "token": "radius-md", "value": "22px", "use": "Images inside cards" },
+    { "token": "radius-lg", "value": "32px", "use": "Project cards" },
+    { "token": "radius-xl", "value": "40px", "use": "The hero frame" },
+    { "token": "radius-pill", "value": "999px", "use": "Buttons, tags, the hero switch" }
+  ],
+  "line": "1px solid #26262b",
+  "shadow": "inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 30px 60px rgba(0, 0, 0, 0.55)",
+  "motion": [
+    { "token": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "use": "Reveals, hovers, card lifts" },
+    { "token": "ease", "value": "ease", "use": "Small colour changes" },
+    { "token": "dur-fast", "value": "200ms" },
+    { "token": "dur", "value": "300ms" },
+    { "token": "dur-slow", "value": "1100ms", "use": "Headline and section reveals" }
+  ],
+  "layout": [
+    "The hero lives inside one big rounded frame: a centred two-line headline on top, a cut-out portrait in front of a chrome blob below it, a short quote on the left and a rating with years of experience on the right.",
+    "A pill switch at the bottom of the hero (lime active half, dark inactive half) is the main way into the work.",
+    "Projects are large graphite cards: one full-width card, then two per row. Each card has a title, a mono meta line, outlined tag pills, a short paragraph, an outlined Read More pill and a rounded preview image.",
+    "A slim top bar with a monogram left and three text links plus an outlined pill right; the active link gets a small lime dot underneath.",
+    "Generous spacing: 80px side gutters on a 1600px max width and about 140px between sections."
+  ],
+  "right": [
+    { "title": "One lime word does the branding", "body": "The headline is chalk white except one word in volt lime. The same lime returns only on the main pill, the active dot and the quote mark, so it always reads as 'this matters'." },
+    { "title": "Cards with a clear recipe", "body": "Every project card follows the same order: title, mono meta, tags, short text, button, image. Scanning many case studies stays easy because the eye knows where to look." },
+    { "title": "Three faces with three jobs", "body": "A tight geometric grotesk for headlines, a neutral sans for reading and a small uppercase mono for dates and types. The roles never mix." },
+    { "title": "Depth without clutter", "body": "A chrome blob behind the portrait, a 1px inner highlight on cards and deep soft shadows give the dark page a premium, physical feel with almost no extra elements." },
+    { "title": "Soft geometry everywhere", "body": "Pills for every control and 22-40px radii on frames and cards make a dense portfolio feel friendly and consistent." }
+  ],
+  "careful": [
+    "Mono meta lines in grey at 12px are close to the contrast limit on graphite; keep them for secondary facts only.",
+    "A cut-out portrait over the headline can cover words at some widths; check the overlap on every breakpoint.",
+    "Never put an email address or phone number as plain text in a hero you copy from; use a contact button.",
+    "Lime on near-black is loud; it loses its meaning if used for more than one or two things per screen."
+  ],
+  "apply": [
+    "Set a soft black page (#0a0a0b) and build sections as #131316 cards with 32px radius, a 1px #26262b border and a faint 1px inner top highlight.",
+    "Write your hero headline in a geometric grotesk at weight 600 with -0.045em tracking, and colour exactly one word in a bright lime.",
+    "Add a small uppercase mono meta line (year, type) under every card title in grey, 12px, 0.08em tracking.",
+    "Make every button and tag a pill: outlined by default, lime fill with dark text for the single primary action.",
+    "Use the ease-out curve at 300ms for hovers and about 1s for section reveals."
+  ]
+}
