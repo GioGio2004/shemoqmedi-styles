@@ -4,6 +4,7 @@
 // No screenshots, logos or favicons of the listed sites are used anywhere: previews are drawn from the tokens.
 const fs = require('fs'); const path = require('path');
 const { zipSync, strToU8 } = require('fflate');
+const kitPage = require('./kitpage');
 
 const ROOT = path.join(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
@@ -164,7 +165,7 @@ h1 em{font-style:normal;color:var(--accent)}
 .card:hover .spec{transform:translateY(-4px)}
 .spec .sample{display:block;max-width:100%;margin:auto 0 24px;padding-top:24px}
 .spec .aa{font-size:12px;gap:16px;opacity:.7;display:flex;justify-content:space-between}
-.sw{display:flex;height:22px}.sw span{flex:1}
+.strip{display:flex;height:22px}.strip span{flex:1}
 .info{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:start}
 .info h2{font:700 22px/1.15 var(--head);letter-spacing:-.02em}.info h2 a{text-decoration:none}
 .info .by,.info .fonts{color:var(--muted);font-size:14px}.info .fonts{grid-column:1/-1}
@@ -173,30 +174,8 @@ h1 em{font-style:normal;color:var(--accent)}
 .btn svg{width:14px;height:14px}
 footer{border-top:1px solid var(--line);padding:40px 0 56px;color:var(--muted);font-size:13px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
 footer a{color:var(--fg)}
-/* kit page */
-.back{display:inline-block;margin:28px 0 0;font-size:14px;color:var(--muted);text-decoration:none}.back:hover{color:var(--fg)}
-.khead{padding:28px 0 32px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
-.khead h1{font-size:clamp(40px,6vw,84px)}
-.khead .src{margin-top:16px;color:var(--muted);font-size:15px}.khead .src a{color:var(--fg)}
-.actions{display:flex;gap:10px;flex-wrap:wrap}
-.big{aspect-ratio:auto;min-height:min(62vh,560px);padding:clamp(24px,4vw,56px)}
-.sec{display:grid;grid-template-columns:220px 1fr;gap:32px;padding:48px 0;border-top:1px solid var(--line)}
-.sec>h3{font:700 13px/1.4 var(--ui);text-transform:uppercase;letter-spacing:.08em}
-.lead{font-size:20px;line-height:1.45;max-width:60ch}
-.colors{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
-.chip{border:1px solid var(--line);background:none;text-align:left;padding:0;cursor:pointer;font:inherit;color:inherit}
-.chip i{display:block;height:88px}.chip div{padding:12px}.chip b{display:block;font-weight:600}.chip code{font-size:12px;color:var(--muted)}.chip small{display:block;color:var(--muted);font-size:12px;margin-top:6px;line-height:1.4}
-.types{display:flex;flex-direction:column}.trow{padding:20px 0;border-bottom:1px solid var(--line);overflow:hidden}.trow:first-child{padding-top:0}
-.trow .s{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trow .d{font-size:12px;color:var(--muted);margin-top:10px;font-family:ui-monospace,monospace}
-.fontlist{display:grid;gap:12px}.fontlist div{display:grid;grid-template-columns:160px 1fr;gap:16px}.fontlist span{color:var(--muted)}
-table{border-collapse:collapse;width:100%;font-size:14px}td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{white-space:nowrap;font-family:ui-monospace,monospace;font-size:13px}
-.motion{display:grid;gap:14px}.mv{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:center;font-size:13px}.track{height:28px;border-bottom:1px solid var(--line);position:relative}
-.track i{position:absolute;left:0;bottom:0;width:28px;height:28px;background:var(--fg)}.motion:hover .track i,.motion.play .track i{left:calc(100% - 28px)}
-.right{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:28px}.right h4{font:700 18px/1.25 var(--head);margin-bottom:8px}.right p{color:#3a3a3a}
-ul.plain,ol.plain{padding-left:20px;display:grid;gap:10px;max-width:72ch}
-.files{font-family:ui-monospace,monospace;font-size:13px;line-height:1.9}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--fg);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;transition:transform .35s cubic-bezier(.16,1,.3,1)}.toast.on{transform:translate(-50%,0)}
-@media (max-width:820px){.hero,.khead{grid-template-columns:1fr}.sec{grid-template-columns:1fr;gap:16px}.grid{grid-template-columns:1fr}.mv{grid-template-columns:1fr}.fontlist div{grid-template-columns:1fr;gap:2px}.bar nav{gap:16px}}
+@media (max-width:820px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.bar nav{gap:16px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 /* the wall */
 body.wall{overflow:hidden;background:#f6f6f4;height:100vh;height:100dvh;overscroll-behavior:none}
@@ -219,6 +198,58 @@ body.wall{overflow:hidden;background:#f6f6f4;height:100vh;height:100dvh;overscro
 .nogl body.wall,body.wall.nogl{overflow:auto}
 .nogl #panel{position:static;opacity:1;visibility:visible;transform:none;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .nogl .pill{position:absolute}
+/* kit pages: every value comes from the kit via custom properties */
+.kit a{color:inherit}.kit .pill{color:#0a0a0a}.kit .kbtn{color:var(--fg)}.kit .kbtn.ghost{color:var(--bg)}.kit .pill.bl{cursor:pointer;font-variant-numeric:normal}.kit .pill.bl:hover{transform:scale(1.04)}.kit .pill svg{width:14px;height:14px}
+.js .kit [data-r]{opacity:0;transform:translateY(28px);transition:opacity var(--slow) var(--ease),transform var(--slow) var(--ease)}.js .kit [data-r].in{opacity:1;transform:none}
+.khero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:96px clamp(20px,4vw,56px) 0}
+.kmeta{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:auto}
+.kspec{margin:48px 0 clamp(28px,4vw,56px);max-width:15ch}
+.kspec .dot{display:inline-block;width:.13em;height:.13em;background:var(--ac);margin-left:.05em}
+.kbar{display:flex;height:clamp(14px,2vw,22px);margin:0 calc(-1*clamp(20px,4vw,56px))}.kbar i{flex:1}
+.ksec{padding:clamp(80px,11vw,160px) clamp(20px,4vw,56px);border-top:1px solid var(--line)}.ksec.full{padding-left:0;padding-right:0}.wrapk{padding:0 clamp(20px,4vw,56px)}
+.khead{display:grid;gap:14px;margin-bottom:clamp(36px,5vw,64px);max-width:960px}
+.intro{display:grid;grid-template-columns:minmax(140px,1fr) 3fr;gap:32px;border-top:0}.intro p{max-width:34ch}
+.rights{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:clamp(32px,4vw,56px)}
+.right i{display:block;width:14px;height:14px;background:var(--ac);margin-bottom:22px}.right .t-title{font-size:clamp(1.55rem,2.3vw,2.2rem);margin-bottom:14px}.right p{color:var(--muted)}
+.swatches{display:flex;height:min(72vh,640px)}
+.sw{flex:1;min-width:0;background:var(--c);border:0;box-shadow:inset 0 0 0 1px var(--line);padding:0;cursor:pointer;position:relative;text-align:left;color:inherit;font:inherit;transition:flex var(--slow) var(--ease)}
+.sw:hover,.sw:focus-visible{flex:2.8;outline:0}
+.sw-in{position:absolute;left:14px;right:14px;bottom:14px;display:grid;gap:6px;padding:14px;background:var(--bg);color:var(--fg);border-radius:min(var(--card-r),18px);overflow:hidden}
+.sw .t-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sw .hex{font:500 13px/1 ui-monospace,monospace}
+.sw .role{max-height:0;opacity:0;font-size:14px!important;line-height:1.4;transition:max-height var(--slow) var(--ease),opacity var(--dur) var(--ease)}.sw:hover .role,.sw:focus-visible .role{max-height:140px;opacity:1}
+.fcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.fcard{background:var(--soft);border-radius:var(--card-r);padding:clamp(22px,3vw,36px);display:grid;gap:28px;align-content:space-between;min-height:340px}
+.fcard .aa{font-size:clamp(96px,11vw,168px);line-height:.9}.fname{font-size:26px;margin:8px 0 6px}.muted{color:var(--muted)}
+.link{display:inline-block;margin-top:14px;text-decoration:none;border-bottom:2px solid var(--ac);padding-bottom:3px}
+.tester{display:grid;gap:8px;margin-top:10px;max-width:680px}.tester input{background:none;border:0;border-bottom:1px solid var(--line);color:var(--fg);padding:10px 0;outline:0;width:100%;border-radius:0}
+.tester input:focus{border-color:var(--ac)}.tester input::placeholder{color:var(--muted);opacity:1}
+.trow{display:grid;grid-template-columns:250px minmax(0,1fr);gap:32px;align-items:center;padding:30px 0;border-top:1px solid var(--line)}
+.tspec{display:grid;gap:5px;color:var(--muted)}.tspec b,.mrow b{color:var(--fg);font-weight:inherit}
+.tsample{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:.08em 0}
+.mrow{display:grid;grid-template-columns:300px 1fr;gap:32px;align-items:center;padding:26px 0;border-top:1px solid var(--line)}.mrow .t-label{display:grid;gap:5px;color:var(--muted)}
+.mtrack{height:2px;background:var(--line);position:relative}
+.mtrack i{position:absolute;top:-12px;left:0;width:26px;height:26px;border-radius:var(--btn-r);background:var(--ac);animation:kmove calc(var(--slow) + 700ms) infinite alternate;animation-play-state:paused}
+.run .mtrack i{animation-play-state:running}@keyframes kmove{to{left:calc(100% - 26px)}}
+.shape{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,96px)}
+.spbars{display:grid;gap:10px;margin:22px 0}.sp{display:grid;grid-template-columns:1fr 64px;align-items:center;gap:14px}.sp i{display:block;height:14px;background:var(--fg);min-width:4px}.sp span{color:var(--muted)}
+.rboxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px;margin-top:22px}.rbox{display:grid;gap:6px;align-content:start}
+.rbox i{display:block;aspect-ratio:1;background:var(--soft);border:1px solid var(--line);margin-bottom:10px}.rbox .t-body{font-size:14px}
+.klist{list-style:none;padding:0;display:grid;max-width:960px;margin:0}.klist li{padding:22px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:34px 1fr;gap:10px}
+.klist li::before{content:'';width:10px;height:10px;background:var(--ac);margin-top:.5em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,96px)}
+.kget{background:var(--fg);color:var(--bg);padding:clamp(90px,12vw,180px) clamp(20px,4vw,56px)}
+.kget h2{margin:18px 0 clamp(40px,5vw,72px);max-width:12ch}
+.kget-row{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(32px,5vw,80px);align-items:start}
+.kget .files{font:500 14px/2 ui-monospace,monospace;text-transform:none;letter-spacing:0}
+.kbtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.kbtn{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 28px;border-radius:min(var(--btn-r),999px);background:var(--bg);color:var(--fg);font:600 16px/1 var(--ui);text-decoration:none;border:0;cursor:pointer;transition:transform var(--dur) var(--ease),background var(--dur) var(--ease)}
+.kbtn:hover{transform:translateY(-3px)}.kbtn.ghost{background:none;color:var(--bg);box-shadow:inset 0 0 0 1.5px var(--bg)}.kbtn svg{width:16px;height:16px}
+.kget code{font-family:ui-monospace,monospace;font-size:.88em;padding:2px 6px;border-radius:6px;background:color-mix(in srgb,var(--bg) 14%,var(--fg))}
+.credit{margin-top:clamp(56px,7vw,96px);max-width:72ch;font-size:14px!important;opacity:.7}
+.knext{display:flex;flex-direction:column;justify-content:flex-end;gap:24px;min-height:62vh;padding:clamp(80px,10vw,140px) clamp(20px,4vw,56px) clamp(90px,10vw,120px);text-decoration:none}
+.knext .nspec{transition:transform var(--slow) var(--ease)}.knext:hover .nspec{transform:translateX(18px)}.knext b{margin-left:.15em;font-weight:inherit}
+@media (max-width:820px){.intro,.two,.shape,.kget-row{grid-template-columns:1fr}.trow,.mrow{grid-template-columns:1fr;gap:14px}.swatches{flex-direction:column;height:auto}.sw{min-height:112px;flex:none}.sw:hover{flex:none}.sw .role{max-height:none;opacity:1}.kmeta{flex-direction:column}.khero .kspec{font-size:clamp(3rem,calc(380vw / var(--len)),7.5rem);margin-bottom:88px;max-width:none}}
+@media (prefers-reduced-motion:reduce){.js .kit [data-r]{opacity:1;transform:none}.mtrack i{animation:none}}
 @media (max-width:640px){.pill{height:40px;padding:0 15px;font-size:14px}.tl{top:14px;left:14px}.tr{top:14px;right:14px}.bl{bottom:14px;left:14px}.br{bottom:14px;right:14px}#hint{display:none}}
 `;
 
@@ -226,30 +257,6 @@ const DL = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-wi
 const fontLinks = list => [...new Set([...UI_FONTS, ...list])].map(u => `<link rel="stylesheet" href="${CDN}${u}">`).join('\n');
 const kitFonts = k => k.fonts.map(f => f.cdn).filter(Boolean);
 const zipName = s => `${s.slug}-style-kit.zip`;
-
-function page({ title, desc, url, fonts, body }) {
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">
-<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:type" content="website"><meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Crect x='19' y='19' width='7' height='7' fill='%23ff4d00'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-${fontLinks(fonts)}
-<link rel="stylesheet" href="/styles.css"></head><body>
-<header class="wrap bar"><a href="/" style="text-decoration:none"><b>Shemoqmedi <i>Styles</i></b></a><nav><a href="${REPO}">GitHub</a><a href="https://shemoqmedi.space">shemoqmedi.space</a></nav></header>
-${body}
-<footer class="wrap">
-<div><b style="color:var(--fg)">Learn the system, not the site.</b><br>Every kit describes a site its creator made and Shemoqmedi awarded. Use the colours, type and motion as a starting point and make it your own. Never copy a logo, name, image or text.</div>
-<div>Free and open source. Code MIT, kit text CC BY 4.0.<br><a href="${REPO}">Source on GitHub</a> · <a href="https://shemoqmedi.space">Shemoqmedi awards</a></div>
-<div>Is your site here and you would rather it was not, or something is wrong? Email <a href="mailto:${CONTACT}">${CONTACT}</a> and we will fix or remove it.</div>
-</footer>
-<div class="toast" id="toast"></div>
-<script>
-function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},1600)}
-document.addEventListener('click',function(e){var c=e.target.closest('[data-copy]');if(!c)return;var v=c.getAttribute('data-copy');
- var go=function(t){navigator.clipboard.writeText(t).then(function(){toast(c.getAttribute('data-done')||'Copied')})};
- if(v.charAt(0)==='/')fetch(v).then(function(r){return r.text()}).then(go);else go(v)});
-</script></body></html>`;
-}
 
 function specimen({ kit: k, site: s }, big) {
   const bg = color(k, 'bg'), fg = color(k, 'fg'), d = k.type[0];
@@ -259,7 +266,7 @@ function specimen({ kit: k, site: s }, big) {
   return `<${tag} class="spec${big ? ' big' : ''}" style="background:${bg};color:${fg}" aria-label="${esc(k.style)} specimen">
 <span class="aa" style="font-family:${esc(fontOf(k, k.type.find(t => t.token === 'label' || t.token === 'body') || d).stack)}"><span>${esc(k.fonts.map(f => f.family).join(' + '))}</span><span>${esc({ both: 'light + dark', color: 'colour' }[k.scheme] || k.scheme)}</span></span>
 <span class="sample" style="${esc(typeCss(k, d))}font-size:${size};color:${fg}">${esc(k.specimen)}${k.specimen2 ? `<br><span style="${esc(typeCss(k, { ...d, font: k.specimen2Font, tracking: '-0.02em', weight: 400 }))}font-size:1em">${esc(k.specimen2)}</span>` : ''}<span style="color:${color(k, 'accent')}">${/[.!]$/.test(text) ? '' : '.'}</span></span>
-<span class="sw">${sw}</span></${big ? 'div' : 'a'}>`;
+<span class="strip">${sw}</span></${big ? 'div' : 'a'}>`;
 }
 
 function indexPage() {
@@ -302,55 +309,16 @@ ${fontLinks(kits.flatMap(x => kitFonts(x.kit)))}
 </body></html>`;
 }
 
-function kitPage(x) {
-  const { kit: k, site: s } = x;
-  const colors = k.colors.map(c => `<button class="chip" data-copy="${esc(c.hex)}" data-done="${esc(c.hex)} copied"><i style="background:${c.hex}"></i><div><b>${esc(c.name)}</b><code>${esc(c.hex)}</code><small>${esc(c.role)}</small></div></button>`).join('');
-  const fonts = k.fonts.map(f => `<div><b>${esc(f.role)}</b><p>${esc(f.family)} <span>· ${esc(f.source)} · ${esc(f.license)}</span></p></div>`).join('');
-  const types = k.type.map(t => {
-    const f = fontOf(k, t);
-    return `<div class="trow"><span class="s" style="${esc(typeCss(k, t))}font-size:min(${t.size},11vw)">${esc(t.use)}</span>
-<div class="d">${t.token} · ${esc(f.family)} ${t.weight}${t.style ? ' ' + t.style : ''} · ${esc(t.size)} / ${t.lineHeight} · tracking ${t.tracking || 0}${t.transform ? ' · ' + t.transform : ''}${t.measured ? ' · measured ' + esc(t.measured) : ''}</div></div>`;
-  }).join('');
-  const eases = k.motion.filter(m => !m.token.startsWith('dur'));
-  const slow = (k.motion.find(m => m.token === 'dur-slow') || k.motion.find(m => m.token === 'dur') || { value: '600ms' }).value;
-  const motion = eases.map(m => `<div class="mv"><div><code>${esc(m.value)}</code><br><span style="color:var(--muted)">${esc(m.use || '')}</span></div><div class="track"><i style="transition:left ${parseInt(slow) < 500 ? '900ms' : slow} ${esc(m.value)}"></i></div></div>`).join('');
-  const durs = k.motion.filter(m => m.token.startsWith('dur')).map(m => `${m.token} ${m.value}${m.use ? ' (' + m.use.toLowerCase() + ')' : ''}`).join(' · ');
-  const space = `<table><tr><td>scale</td><td>${k.space.scale.map(v => v + 'px').join(' · ')}</td></tr><tr><td>container</td><td>${esc(k.space.container)}</td></tr><tr><td>gutter</td><td>${esc(k.space.gutter)}</td></tr><tr><td>section</td><td>${esc(k.space.section)}</td></tr>
-${k.radius.map(r => `<tr><td>${esc(r.token)}</td><td>${esc(r.value)} · ${esc(r.use)}</td></tr>`).join('')}<tr><td>line</td><td>${esc(k.line)}</td></tr><tr><td>shadow</td><td>${esc(k.shadow)}</td></tr></table>`;
-  return page({
-    title: `${k.style}: style kit from ${s.title} · Shemoqmedi Styles`,
-    desc: `${k.summary.split('. ')[0]}. Free kit with tokens, Tailwind theme and a Claude skill.`,
-    url: `${BASE}/${s.slug}/`, fonts: kitFonts(k),
-    body: `<main class="wrap"><a class="back" href="/">← All kits</a>
-<section class="khead"><div><h1>${esc(k.style)}</h1><p class="src">Learned from <a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a>${s.creator !== s.title ? ` by ${s.creatorUrl ? `<a href="${esc(s.creatorUrl)}">${esc(s.creator)}</a>` : esc(s.creator)}` : ''} · ${esc(s.award)}, ${day(s.awardDate)} · <a href="${esc(s.listingUrl)}">See it on Shemoqmedi</a></p></div>
-<div class="actions"><a class="btn" href="/kits/${zipName(s)}" download>${DL}Download kit</a><button class="btn ghost" data-copy="/${s.slug}/DESIGN.md" data-done="DESIGN.md copied: paste it into Claude">Copy for Claude</button></div></section>
-${specimen(x, true)}
-<section class="sec"><h3>The idea</h3><p class="lead">${esc(k.summary)}</p></section>
-<section class="sec"><h3>What it does right</h3><div class="right">${k.right.map(r => `<div><h4>${esc(r.title)}</h4><p>${esc(r.body)}</p></div>`).join('')}</div></section>
-<section class="sec"><h3>Colour</h3><div class="colors">${colors}</div></section>
-<section class="sec"><h3>Typefaces</h3><div class="fontlist">${fonts}</div></section>
-<section class="sec"><h3>Type scale</h3><div class="types">${types}</div></section>
-<section class="sec"><h3>Motion</h3><div><div class="motion" tabindex="0">${motion}</div><p style="color:var(--muted);font-size:13px;margin-top:14px">Hover to play. ${esc(durs)}</p></div></section>
-<section class="sec"><h3>Space and shape</h3>${space}</section>
-<section class="sec"><h3>Layout</h3><ul class="plain">${k.layout.map(l => `<li>${esc(l)}</li>`).join('')}</ul></section>
-<section class="sec"><h3>Be careful with</h3><ul class="plain">${k.careful.map(l => `<li>${esc(l)}</li>`).join('')}</ul></section>
-<section class="sec"><h3>Apply it</h3><ol class="plain">${k.apply.map(l => `<li>${esc(l)}</li>`).join('')}</ol></section>
-<section class="sec"><h3>In the kit</h3><div><div class="files">${s.slug}-style/<br>├ DESIGN.md<br>├ tokens.css<br>├ tailwind.css<br>├ tokens.json<br>└ skill/style-${s.slug}/SKILL.md</div>
-<p style="color:var(--muted);margin-top:16px;max-width:60ch">Claude Code: copy <code>skill/style-${s.slug}</code> into your project's <code>.claude/skills/</code> and ask "apply the ${s.slug} style". Anywhere else: paste DESIGN.md into the chat.</p>
-<p style="margin-top:20px"><a class="btn" href="/kits/${zipName(s)}" download>${DL}Download kit</a></p></div></section>
-</main>`,
-  });
-}
-
 // ---------- write ----------
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(path.join(DIST, 'kits'), { recursive: true });
 fs.writeFileSync(path.join(DIST, 'styles.css'), CSS.trim() + '\n');
 fs.writeFileSync(path.join(DIST, 'index.html'), indexPage());
-fs.copyFileSync(path.join(ROOT, 'site', 'canvas.js'), path.join(DIST, 'canvas.js'));
+for (const js of ['canvas.js', 'kit.js']) fs.copyFileSync(path.join(ROOT, 'site', js), path.join(DIST, js));
 for (const x of kits) {
   const d = path.join(DIST, x.site.slug); fs.mkdirSync(d, { recursive: true });
-  fs.writeFileSync(path.join(d, 'index.html'), kitPage(x));
+  const next = kits[(kits.indexOf(x) + 1) % kits.length];
+  fs.writeFileSync(path.join(d, 'index.html'), kitPage(x, next, { esc, day, color, fontOf, typeCss, fontLinks, kitFonts, zipName, BASE, REPO, CONTACT, DL }));
   fs.writeFileSync(path.join(d, 'DESIGN.md'), designMd(x));
   const z = makeZip(x); fs.writeFileSync(path.join(DIST, 'kits', zipName(x.site)), z);
   console.log(`${x.site.slug}: ${(z.length / 1024).toFixed(1)} KB zip`);
