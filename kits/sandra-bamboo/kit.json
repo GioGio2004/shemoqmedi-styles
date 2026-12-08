@@ -1,0 +1,63 @@
+{
+  "style": "Dark editorial, one acid accent",
+  "summary": "A near-black page with warm bone text, one typeface used at two extremes (huge and light, tiny and uppercase) and a single lime accent used as punctuation. Sharp corners, hairline rules, no shadows: the type does all the work.",
+  "scheme": "dark",
+  "specimen": "Useful systems. Unnecessary beauty.",
+  "colors": [
+    { "token": "bg", "name": "Ink", "hex": "#121213", "role": "Page background" },
+    { "token": "fg", "name": "Bone", "hex": "#efeee8", "role": "Headlines and primary text" },
+    { "token": "accent", "name": "Acid lime", "hex": "#bccf3f", "role": "Full stops, bullets, the active marker. Never a background for text blocks" },
+    { "token": "bg-deep", "name": "Pit", "hex": "#0a0a0b", "role": "Panels and footer, one step darker than the page" },
+    { "token": "fg-soft", "name": "Ash", "hex": "#cfcdc5", "role": "Supporting text" },
+    { "token": "fg-muted", "name": "Smoke", "hex": "#838387", "role": "Labels, metadata, inactive nav" },
+    { "token": "line", "name": "Hairline", "hex": "#252527", "role": "1px rules that frame sections" },
+    { "token": "paper", "name": "Paper", "hex": "#ebe9e3", "role": "Rare light sections for contrast" }
+  ],
+  "fonts": [
+    { "role": "Everything", "family": "Manrope", "stack": "\"Manrope\", \"Manrope Variable\", system-ui, sans-serif", "source": "Google Fonts", "license": "SIL Open Font License", "cdn": "@fontsource-variable/manrope@5/index.css" }
+  ],
+  "type": [
+    { "token": "display", "use": "Hero statement", "font": 0, "size": "clamp(4rem, 8vw, 7.25rem)", "weight": 500, "lineHeight": "0.88", "tracking": "-0.055em", "measured": "115px at 1440px wide, 66px on phones" },
+    { "token": "title", "use": "Section titles", "font": 0, "size": "clamp(2.5rem, 5vw, 4.5rem)", "weight": 500, "lineHeight": "0.95", "tracking": "-0.045em", "measured": "72-80px" },
+    { "token": "lead", "use": "Intro lines under a statement", "font": 0, "size": "1.75rem", "weight": 500, "lineHeight": "1.05", "tracking": "-0.04em", "measured": "28px, two weights mixed in one sentence" },
+    { "token": "body", "use": "Paragraphs", "font": 0, "size": "1rem", "weight": 400, "lineHeight": "1.5", "tracking": "0", "measured": "13-18px; use 16px for reading" },
+    { "token": "label", "use": "Nav, eyebrows, metadata", "font": 0, "size": "0.75rem", "weight": 500, "lineHeight": "1.33", "tracking": "0.12em", "transform": "uppercase", "measured": "12px, +1.44px tracking" }
+  ],
+  "space": { "unit": "4px", "scale": [4, 8, 12, 24, 40, 64, 108], "container": "1440px", "gutter": "36px", "section": "108px" },
+  "radius": [{ "token": "radius", "value": "0", "use": "Everything is square" }],
+  "line": "1px solid #252527",
+  "shadow": "none",
+  "motion": [
+    { "token": "ease", "value": "cubic-bezier(0.4, 0, 0.2, 1)", "use": "Hovers and UI changes" },
+    { "token": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "use": "Things arriving on screen" },
+    { "token": "ease-in-out", "value": "cubic-bezier(0.76, 0, 0.24, 1)", "use": "Big reveals and page changes" },
+    { "token": "dur-fast", "value": "150ms" },
+    { "token": "dur", "value": "300ms" },
+    { "token": "dur-slow", "value": "1100ms", "use": "Reveals only" }
+  ],
+  "layout": [
+    "A full-width frame: 36px side margins, a thin top bar (name left, sound and menu right) and an eyebrow row of uppercase labels split left and right above a hairline.",
+    "The hero statement sits low and left, at 115px, two short lines. The supporting line is offset into the middle column, not stacked under it.",
+    "A 12-column grid; text blocks start on uneven columns so the page feels composed, not centred.",
+    "One WebGL texture (a glitchy smear) bleeds in from the right edge behind the type and never competes with it."
+  ],
+  "right": [
+    { "title": "The accent is punctuation", "body": "Lime appears as the full stop of each headline, a bullet, a scroll marker. Because it is so rare, every lime pixel reads as intentional. Most sites would have used it for buttons and lost it." },
+    { "title": "One typeface, two voices", "body": "Manrope at 115px weight 500 with very tight tracking, and Manrope at 12px uppercase with wide tracking. The contrast in size and spacing gives a full hierarchy without a second family." },
+    { "title": "Light weight at huge size", "body": "Weight 500 instead of bold keeps a giant headline elegant. Tight negative tracking (-0.055em) stops the letters from drifting apart at that size." },
+    { "title": "Hairlines instead of boxes", "body": "Sections are framed by 1px rules and uppercase labels, not cards or shadows. The page stays flat and calm on a dark background." },
+    { "title": "Respectful defaults", "body": "Sound starts off with a visible toggle, and the cookie note is written in the site's own voice with a real 'reject optional' choice." }
+  ],
+  "careful": [
+    "12px uppercase is for labels only. Long reading text at that size is hard on the eyes; keep paragraphs at 16px or more.",
+    "A WebGL background costs battery on phones. Pause it when it is off screen and offer a still image for reduced motion.",
+    "Some sections lean on large empty space. Keep it purposeful: empty space should frame one thing, not separate nothing."
+  ],
+  "apply": [
+    "Set the page to Ink with Bone text, then remove every border-radius and box-shadow from your components.",
+    "Pick one moment per screen for the lime accent (a full stop, an active dot, a focus ring). Buttons stay Bone on Ink or outlined.",
+    "Use Manrope for everything. Headlines: weight 500, tracking -0.05em, line-height 0.9. Labels: 12px uppercase, tracking 0.12em.",
+    "Replace cards with hairline-separated rows. Put a small uppercase label above every section.",
+    "Use the ease-out curve for entrances and keep hovers at 150-300ms."
+  ]
+}

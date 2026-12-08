@@ -1,0 +1,241 @@
+{
+  "style": "Grotesk meets italic serif, warm dark",
+  "summary": "A warm near-black page where a tight grotesk and a large italic serif share every headline, with small mono labels for the facts. A soft ember glow replaces imagery, and one cream pill button carries the call to action.",
+  "scheme": "dark",
+  "specimen": "Quiet code,",
+  "colors": [
+    {
+      "token": "bg",
+      "name": "Warm black",
+      "hex": "#0b0b0a",
+      "role": "Page background"
+    },
+    {
+      "token": "fg",
+      "name": "Cream",
+      "hex": "#f2efe9",
+      "role": "Text and the primary button fill"
+    },
+    {
+      "token": "accent",
+      "name": "Ember",
+      "hex": "#ff5b2e",
+      "role": "Highlights, active states, the glow's core"
+    },
+    {
+      "token": "accent-soft",
+      "name": "Clay",
+      "hex": "#ed6842",
+      "role": "Secondary accent on light sections"
+    },
+    {
+      "token": "glow",
+      "name": "Ember shadow",
+      "hex": "#2a1012",
+      "role": "Radial glow behind the hero"
+    },
+    {
+      "token": "paper",
+      "name": "Bone",
+      "hex": "#e8e5df",
+      "role": "Light sections"
+    },
+    {
+      "token": "ink",
+      "name": "Ink",
+      "hex": "#111110",
+      "role": "Text on light sections"
+    },
+    {
+      "token": "line",
+      "name": "Veil",
+      "hex": "rgba(242, 239, 233, 0.14)",
+      "role": "Hairlines and button outlines"
+    }
+  ],
+  "fonts": [
+    {
+      "role": "Display and body",
+      "family": "Inter Tight",
+      "stack": "\"Inter Tight\", \"Inter Tight Variable\", system-ui, sans-serif",
+      "source": "Google Fonts",
+      "license": "SIL Open Font License",
+      "cdn": "@fontsource-variable/inter-tight@5/index.css"
+    },
+    {
+      "role": "Display accent",
+      "family": "Instrument Serif",
+      "stack": "\"Instrument Serif\", Georgia, serif",
+      "source": "Google Fonts",
+      "license": "SIL Open Font License",
+      "cdn": "@fontsource/instrument-serif@5/400-italic.css",
+      "italic": true
+    },
+    {
+      "role": "Labels",
+      "family": "JetBrains Mono",
+      "stack": "\"JetBrains Mono\", \"JetBrains Mono Variable\", ui-monospace, monospace",
+      "source": "Google Fonts",
+      "license": "SIL Open Font License",
+      "cdn": "@fontsource-variable/jetbrains-mono@5/index.css"
+    }
+  ],
+  "type": [
+    {
+      "token": "display",
+      "use": "Hero, first word",
+      "font": 0,
+      "size": "clamp(4.5rem, 12vw, 10.75rem)",
+      "weight": 500,
+      "lineHeight": "0.82",
+      "tracking": "-0.065em",
+      "measured": "171px at 1440px wide, 74px on phones"
+    },
+    {
+      "token": "display-serif",
+      "use": "Hero, second word",
+      "font": 1,
+      "size": "clamp(4.5rem, 12vw, 10.75rem)",
+      "weight": 400,
+      "style": "italic",
+      "lineHeight": "0.82",
+      "tracking": "-0.03em",
+      "measured": "Same size as the grotesk, indented under it"
+    },
+    {
+      "token": "title",
+      "use": "Section titles",
+      "font": 1,
+      "size": "clamp(2.5rem, 7vw, 6.3rem)",
+      "weight": 400,
+      "style": "italic",
+      "lineHeight": "0.9",
+      "tracking": "-0.03em",
+      "measured": "101px"
+    },
+    {
+      "token": "lead",
+      "use": "Intro paragraphs",
+      "font": 0,
+      "size": "1.45rem",
+      "weight": 400,
+      "lineHeight": "1.3",
+      "tracking": "-0.015em",
+      "measured": "23px desktop, 18px phones"
+    },
+    {
+      "token": "label",
+      "use": "Meta lines, nav indexes, buttons in mono",
+      "font": 2,
+      "size": "0.6875rem",
+      "weight": 500,
+      "lineHeight": "1",
+      "tracking": "0.1em",
+      "transform": "uppercase",
+      "measured": "11px"
+    }
+  ],
+  "space": {
+    "unit": "4px",
+    "scale": [
+      4,
+      8,
+      12,
+      22,
+      40,
+      54,
+      100,
+      162
+    ],
+    "container": "100%",
+    "gutter": "48px",
+    "section": "162px"
+  },
+  "radius": [
+    {
+      "token": "radius-card",
+      "value": "24px",
+      "use": "Project cards"
+    },
+    {
+      "token": "radius-pill",
+      "value": "99px",
+      "use": "Buttons, language switch"
+    }
+  ],
+  "line": "1px solid rgba(242, 239, 233, 0.14)",
+  "shadow": "none",
+  "motion": [
+    {
+      "token": "ease-out",
+      "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "use": "Reveals and hovers"
+    },
+    {
+      "token": "ease-in-out",
+      "value": "cubic-bezier(0.76, 0, 0.24, 1)",
+      "use": "Big transitions"
+    },
+    {
+      "token": "linear",
+      "value": "linear",
+      "use": "Marquees and continuous loops"
+    },
+    {
+      "token": "dur-fast",
+      "value": "250ms"
+    },
+    {
+      "token": "dur",
+      "value": "400ms"
+    },
+    {
+      "token": "dur-slow",
+      "value": "1300ms",
+      "use": "Text reveals"
+    }
+  ],
+  "layout": [
+    "A thin top bar: small monogram and name left, a mono 'city + live time' with a green status dot in the centre, nav and a pill language switch right.",
+    "The hero name is split across two lines and two typefaces: grotesk on the first line, italic serif indented under it.",
+    "A mono eyebrow row above the hero lists role, service and location separated by dashes.",
+    "A vertical index (01-05) on the right edge shows where you are on the page.",
+    "Smooth scrolling (Lenis) with long, slow text reveals."
+  ],
+  "right": [
+    {
+      "title": "Two typefaces, one headline",
+      "body": "A tight grotesk and a big italic serif at the same size, one under the other. The pairing feels personal and expensive, and it only needs two words to work."
+    },
+    {
+      "title": "Mono for facts",
+      "body": "Every factual line (role, city, time, section numbers) is small uppercase mono. Readers learn that mono means information, and the big type stays free for the message."
+    },
+    {
+      "title": "A glow instead of a photo",
+      "body": "One soft ember radial gradient behind the hero gives warmth and depth with almost no weight. No hero image needed."
+    },
+    {
+      "title": "One clear action",
+      "body": "A single cream pill button is the brightest thing on the dark page. Secondary actions are mono text links, so nobody wonders what to click."
+    },
+    {
+      "title": "Live details",
+      "body": "The local time with a status dot makes the site feel like a person is on the other end. Cheap to build, memorable."
+    }
+  ],
+  "careful": [
+    "The scroll intro is long before the work appears. Show some work within the first two screens.",
+    "Keep the italic serif for display sizes. Below 24px it loses its character and hurts reading.",
+    "Tracking of -0.065em is only safe above 100px; tighten less as the size drops."
+  ],
+  "apply": [
+    "Set a warm black background (not pure #000) and cream text. Add one ember radial gradient behind your hero, very low opacity.",
+    "Split your main headline into a grotesk line and an italic serif line at the same size.",
+    "Move every piece of metadata (dates, roles, counts, section numbers) into 11px uppercase mono with 0.1em tracking.",
+    "Make exactly one cream pill button per screen; everything else is a text link.",
+    "Use the ease-out curve for all reveals; give headline reveals 1-1.3s."
+  ],
+  "specimen2": "loud craft",
+  "specimen2Font": 1
+}

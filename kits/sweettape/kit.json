@@ -1,0 +1,68 @@
+{
+  "style": "Loud product world, tactile and playful",
+  "summary": "The product's own colours become the whole world: lime, forest green and sunny yellow on crumpled-paper textures. Heavy condensed capitals set so tight the lines nearly touch, springy motion and small hands-on details make a plain product feel fun.",
+  "scheme": "color",
+  "specimen": "STICK WITH IT",
+  "colors": [
+    { "token": "bg", "name": "Lime", "hex": "#b6fe00", "role": "Hero and loud sections" },
+    { "token": "fg", "name": "Deep forest", "hex": "#013900", "role": "Display type on lime" },
+    { "token": "accent", "name": "Sun yellow", "hex": "#ffdc13", "role": "Highlights, product labels, text on dark green" },
+    { "token": "bg-deep", "name": "Forest", "hex": "#034102", "role": "The second world: dark sections and curves" },
+    { "token": "orange", "name": "Tape orange", "hex": "#fa8005", "role": "A second product colour, used per product" },
+    { "token": "brown", "name": "Cardboard", "hex": "#754402", "role": "Headlines on light paper sections" },
+    { "token": "paper", "name": "Note paper", "hex": "#f5f2e8", "role": "Sticky notes and tabs" }
+  ],
+  "fonts": [
+    { "role": "Display", "family": "Futura PT Condensed", "stack": "\"futura-pt-condensed\", \"Barlow Condensed\", \"Arial Narrow\", sans-serif", "source": "Adobe Fonts (paid licence)", "license": "Commercial. Free stand-in: Barlow Condensed 800 (SIL OFL)", "cdn": "@fontsource/barlow-condensed@5/800.css", "previewFamily": "Barlow Condensed" },
+    { "role": "Interface", "family": "Inter Tight", "stack": "\"Inter Tight\", \"Inter Tight Variable\", system-ui, sans-serif", "source": "Google Fonts", "license": "SIL Open Font License", "cdn": "@fontsource-variable/inter-tight@5/index.css" },
+    { "role": "Handwritten notes", "family": "Nothing You Could Do", "stack": "\"Nothing You Could Do\", cursive", "source": "Google Fonts", "license": "SIL Open Font License", "cdn": "@fontsource/nothing-you-could-do@5/400.css" }
+  ],
+  "type": [
+    { "token": "display", "use": "Hero slogan", "font": 0, "size": "clamp(7rem, 20vw, 18rem)", "weight": 800, "lineHeight": "0.73", "tracking": "0", "transform": "uppercase", "measured": "293px at 1440px wide, 125px on phones" },
+    { "token": "title", "use": "Section headlines", "font": 0, "size": "clamp(3rem, 6vw, 5.5rem)", "weight": 800, "lineHeight": "0.79", "tracking": "-0.03em", "transform": "uppercase", "measured": "87px" },
+    { "token": "lead", "use": "Short loud lines", "font": 0, "size": "1.25rem", "weight": 700, "lineHeight": "0.9", "tracking": "-0.03em", "transform": "uppercase", "measured": "20px, line-height 18px" },
+    { "token": "body", "use": "Paragraphs and UI", "font": 1, "size": "1rem", "weight": 400, "lineHeight": "1.5", "tracking": "0" },
+    { "token": "note", "use": "Handwritten asides on sticky notes", "font": 2, "size": "1.5rem", "weight": 400, "lineHeight": "1.2", "tracking": "0" }
+  ],
+  "space": { "unit": "4px", "scale": [4, 8, 12, 16, 24, 68, 118], "container": "1428px", "gutter": "24px", "section": "150px" },
+  "radius": [
+    { "token": "radius-sm", "value": "6px", "use": "Tabs and tags" },
+    { "token": "radius-lg", "value": "25px", "use": "Cards and panels" },
+    { "token": "radius-pill", "value": "999px", "use": "Toggles and round stickers" }
+  ],
+  "line": "1px solid #013900",
+  "shadow": "0 10px 24px rgba(1, 57, 0, 0.25)",
+  "motion": [
+    { "token": "ease-spring", "value": "cubic-bezier(0.34, 1.56, 0.64, 1)", "use": "Pops, stickers, buttons: overshoots then settles" },
+    { "token": "ease-out", "value": "cubic-bezier(0.16, 0.84, 0.3, 1)", "use": "Sections arriving" },
+    { "token": "dur-fast", "value": "220ms" },
+    { "token": "dur", "value": "450ms" },
+    { "token": "dur-slow", "value": "750ms" }
+  ],
+  "layout": [
+    "The hero is one slogan filling the width, each word slightly rotated like stuck-on letters, with the product rolling up from below.",
+    "Sections switch between two worlds (lime and forest) along big curved edges instead of straight lines.",
+    "Paper textures sit under everything: crumpled sheets, sticky notes, a 'pull me' tab hanging from the top edge.",
+    "3D product renders act as characters, one per product, each with its own colour."
+  ],
+  "right": [
+    { "title": "The product is the palette", "body": "Every colour comes from the tape and its packaging. The site feels like the product before you read a word, and the brand is impossible to mix up." },
+    { "title": "Texture makes it touchable", "body": "Crumpled paper, sticky notes and a tab you can pull turn a flat page into a desk you want to play with. Real-world materials suit a physical product." },
+    { "title": "Type that sticks together", "body": "Heavy condensed capitals with line-height 0.73, so lines almost touch and the words read as one block, like tape. The type itself says the slogan." },
+    { "title": "Motion with a bounce", "body": "One springy curve that overshoots and settles gives everything a playful snap. Used on small things, it feels lively without being chaotic." },
+    { "title": "Characters, not product shots", "body": "Each tape gets a personality and a colour. Product lines become a cast you remember." }
+  ],
+  "careful": [
+    "The page is heavy: textures, 3D and video took a long time to settle on a normal connection. Compress textures, lazy-load 3D and show the slogan first.",
+    "Text split into separate letters for animation needs an aria-label with the full sentence, or screen readers read it letter by letter.",
+    "Line-height 0.73 only works for short uppercase display lines. Never on anything longer than a slogan.",
+    "Futura PT needs an Adobe Fonts licence. Barlow Condensed 800 is a free stand-in with a similar weight and width."
+  ],
+  "apply": [
+    "Take your product's real colours and make the lightest loud one the page background. Pick one dark partner for the second world.",
+    "Set headlines in a heavy condensed face, uppercase, line-height 0.75-0.8. Rotate a few words by 1-4 degrees.",
+    "Add one tactile material that fits your product (paper, cardboard, fabric) as a subtle texture, under 100 KB.",
+    "Use the spring curve for buttons and small pops; keep big section moves on a calm ease-out.",
+    "Split sections with curves instead of straight edges, alternating the two worlds."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "installCommand": "npm ci --omit=dev",
+  "buildCommand": "node scripts/build.js",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "headers": [
+    { "source": "/kits/(.*)", "headers": [{ "key": "Content-Disposition", "value": "attachment" }] },
+    { "source": "/(.*)/DESIGN.md", "headers": [{ "key": "Content-Type", "value": "text/markdown; charset=utf-8" }] }
+  ]
+}

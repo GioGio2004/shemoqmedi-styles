@@ -1,0 +1,69 @@
+{
+  "style": "Friendly product UI, colour-coded",
+  "summary": "A warm off-white app shell with a chunky grotesk for headlines and Inter for everything else. Two bright colours do real work: coral means one product area and violet the other, from the headline words to the buttons, chips and card tints. Rounded, quick and clear.",
+  "scheme": "light",
+  "specimen": "Make it move",
+  "colors": [
+    { "token": "bg", "name": "Warm white", "hex": "#f5f3ef", "role": "Page background" },
+    { "token": "fg", "name": "Ink", "hex": "#151517", "role": "Headlines and strong text" },
+    { "token": "accent", "name": "Coral", "hex": "#ff5466", "role": "Area one (templates): words, dots, primary button" },
+    { "token": "accent-2", "name": "Violet", "hex": "#6b4ee6", "role": "Area two (tools): words, dots, secondary button" },
+    { "token": "surface", "name": "White", "hex": "#ffffff", "role": "Cards, inputs, ghost buttons" },
+    { "token": "fg-muted", "name": "Graphite", "hex": "#6b6a70", "role": "Body text, nav" },
+    { "token": "tint-coral", "name": "Blush", "hex": "#ffeef0", "role": "Coral card backgrounds" },
+    { "token": "tint-violet", "name": "Lilac", "hex": "#f5f2ff", "role": "Violet card backgrounds" },
+    { "token": "tint-blue", "name": "Sky", "hex": "#ecf6ff", "role": "Third card tint" },
+    { "token": "line", "name": "Sand line", "hex": "#e3dfd8", "role": "Borders on inputs and cards" }
+  ],
+  "fonts": [
+    { "role": "Headlines", "family": "Bricolage Grotesque", "stack": "\"Bricolage Grotesque\", \"Bricolage Grotesque Variable\", system-ui, sans-serif", "source": "Google Fonts", "license": "SIL Open Font License", "cdn": "@fontsource-variable/bricolage-grotesque@5/index.css" },
+    { "role": "Interface", "family": "Inter", "stack": "\"Inter\", \"Inter Variable\", system-ui, sans-serif", "source": "Google Fonts", "license": "SIL Open Font License", "cdn": "@fontsource-variable/inter@5/index.css" }
+  ],
+  "type": [
+    { "token": "display", "use": "Hero headline", "font": 0, "size": "clamp(2.6rem, 5.6vw, 5rem)", "weight": 800, "lineHeight": "0.98", "tracking": "-0.04em", "measured": "80px at 1440px wide, 42px on phones" },
+    { "token": "title", "use": "Section titles", "font": 0, "size": "clamp(1.9rem, 3.4vw, 3rem)", "weight": 700, "lineHeight": "1.05", "tracking": "-0.03em", "measured": "48px" },
+    { "token": "lead", "use": "Intro paragraph", "font": 1, "size": "1.125rem", "weight": 400, "lineHeight": "1.5", "tracking": "0" },
+    { "token": "body", "use": "Card text, UI", "font": 1, "size": "0.9375rem", "weight": 500, "lineHeight": "1.5", "tracking": "0", "measured": "13-15px; prefer 15px+" },
+    { "token": "button", "use": "Buttons", "font": 1, "size": "0.9375rem", "weight": 600, "lineHeight": "1.5", "tracking": "0" }
+  ],
+  "space": { "unit": "4px", "scale": [4, 8, 10, 16, 32, 56, 96], "container": "1360px", "gutter": "40px", "section": "96px" },
+  "radius": [
+    { "token": "radius-sm", "value": "9px", "use": "Chips inside cards" },
+    { "token": "radius-md", "value": "15px", "use": "Inner panels" },
+    { "token": "radius-lg", "value": "24px", "use": "Cards" },
+    { "token": "radius-pill", "value": "999px", "use": "Buttons, search, filter chips" }
+  ],
+  "line": "1px solid #e3dfd8",
+  "shadow": "0 8px 20px -8px rgba(255, 84, 102, 0.55)",
+  "motion": [
+    { "token": "ease", "value": "ease", "use": "Everything: quick and plain" },
+    { "token": "dur-fast", "value": "150ms" },
+    { "token": "dur", "value": "200ms" },
+    { "token": "dur-slow", "value": "250ms" }
+  ],
+  "layout": [
+    "Hero in two halves: headline, intro, three pill buttons, a large search field and a stats row on the left; a bento of tinted cards on the right.",
+    "A small chip above the headline explains the colour code (coral dot = templates, violet dot = tools).",
+    "Every card is tinted with its area's colour and carries a small labelled chip in the corner.",
+    "A slim top bar: wordmark, four text links, round icon buttons for search and account."
+  ],
+  "right": [
+    { "title": "Colour is navigation", "body": "Coral always means templates, violet always means tools: in the headline words, the dots, the buttons and the card tints. Users learn the map in one glance." },
+    { "title": "Search up front", "body": "A big pill search field sits in the hero itself. For a library of tools that is the fastest route to value." },
+    { "title": "Proof in numbers", "body": "A small stats row (templates, tools, presets) gives instant scale without a sales paragraph." },
+    { "title": "Fast by design", "body": "Short, plain transitions (150-250ms, ease) and light pages. Nothing waits on an animation." },
+    { "title": "Picking up where you left off", "body": "The site remembers what you used and offers to continue. Small product thinking that brings people back." }
+  ],
+  "careful": [
+    "The homepage is mostly static; a hint of motion in the hero cards would show what the product does.",
+    "Body text at 13px is small; keep reading text at 15-16px.",
+    "Coloured shadows look great on buttons but get muddy if used on every card."
+  ],
+  "apply": [
+    "Give each main area of your app one colour and use it everywhere that area appears: headings, dots, buttons, card tints.",
+    "Set headlines in Bricolage Grotesque 800 with -0.04em tracking; everything else in Inter.",
+    "Make all buttons and inputs pills, cards 24px radius, and tint each card with its area's pale colour.",
+    "Put search and a stats row in the hero if your product is a library.",
+    "Keep transitions at 150-250ms with plain ease."
+  ]
+}

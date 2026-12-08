@@ -1,0 +1,63 @@
+{
+  "style": "Condensed poster type on warm paper",
+  "summary": "Heavy condensed capitals over a grainy warm paper (or deep brown-black in dark mode), calm IBM Plex for reading and mono for labels. Burnt orange marks only what is active. One easing curve runs every animation, which is why the whole site feels like one hand made it.",
+  "scheme": "both",
+  "specimen": "BUILT TO SHIP",
+  "colors": [
+    { "token": "bg", "name": "Night soil", "hex": "#1a1816", "role": "Dark mode background and the top bar" },
+    { "token": "fg", "name": "Chalk", "hex": "#f1ede4", "role": "Text on dark" },
+    { "token": "accent", "name": "Burnt orange", "hex": "#e56a3b", "role": "Active row rule, active number, one dot in the logo, a single 3D pixel" },
+    { "token": "paper", "name": "Paper", "hex": "#f4efe6", "role": "Light mode background, with grain" },
+    { "token": "paper-deep", "name": "Kraft", "hex": "#ebe5d8", "role": "Preview panels on paper" },
+    { "token": "ink", "name": "Ink", "hex": "#1d1a16", "role": "Headlines on paper" },
+    { "token": "fg-muted", "name": "Stone", "hex": "#aca79d", "role": "Body text on dark" },
+    { "token": "fg-faint", "name": "Slate", "hex": "#54504a", "role": "Mono labels" },
+    { "token": "line", "name": "Rule", "hex": "#3d3935", "role": "1px row separators" }
+  ],
+  "fonts": [
+    { "role": "Display", "family": "Anybody", "stack": "\"Anybody\", \"Anybody Variable\", Impact, sans-serif", "source": "Google Fonts (variable width)", "license": "SIL Open Font License", "cdn": "@fontsource-variable/anybody@5/wdth.css", "stretch": "62%", "note": "Uses the width axis at 62% for the condensed look" },
+    { "role": "Body", "family": "IBM Plex Sans", "stack": "\"IBM Plex Sans\", \"IBM Plex Sans Variable\", system-ui, sans-serif", "source": "Google Fonts", "license": "SIL Open Font License", "cdn": "@fontsource-variable/ibm-plex-sans@5/index.css" },
+    { "role": "Labels", "family": "IBM Plex Mono", "stack": "\"IBM Plex Mono\", ui-monospace, monospace", "source": "Google Fonts", "license": "SIL Open Font License", "cdn": "@fontsource/ibm-plex-mono@5/400.css" }
+  ],
+  "type": [
+    { "token": "display", "use": "Hero", "font": 0, "size": "clamp(4.5rem, 11.5vw, 10.5rem)", "weight": 800, "stretch": "62%", "lineHeight": "0.86", "tracking": "-0.012em", "transform": "uppercase", "measured": "168px at 1440px wide, 71px on phones" },
+    { "token": "title", "use": "Section and project titles", "font": 0, "size": "clamp(2.25rem, 5vw, 4.5rem)", "weight": 800, "stretch": "62%", "lineHeight": "0.86", "tracking": "-0.012em", "transform": "uppercase", "measured": "72px" },
+    { "token": "lead", "use": "Intro and project descriptions", "font": 1, "size": "1.5rem", "weight": 400, "lineHeight": "1.42", "tracking": "-0.006em", "measured": "24px desktop, 14-18px phones" },
+    { "token": "body", "use": "UI and paragraphs", "font": 1, "size": "1rem", "weight": 400, "lineHeight": "1.55", "tracking": "0" },
+    { "token": "label", "use": "Category, status, numbers", "font": 2, "size": "0.75rem", "weight": 400, "lineHeight": "1.45", "tracking": "0.035em", "transform": "uppercase", "measured": "12px" }
+  ],
+  "space": { "unit": "4px", "scale": [4, 8, 12, 14, 24, 48, 80, 126], "container": "1472px", "gutter": "56px", "section": "126px" },
+  "radius": [{ "token": "radius", "value": "0", "use": "Square everywhere" }],
+  "line": "1px solid #3d3935",
+  "shadow": "none",
+  "motion": [
+    { "token": "ease", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "use": "Every transition on the site" },
+    { "token": "dur-fast", "value": "220ms", "use": "Hovers" },
+    { "token": "dur", "value": "420ms", "use": "Panels and reveals" }
+  ],
+  "layout": [
+    "Work is a numbered list, not a grid of cards: number, a mono meta line (category and honest status), a huge condensed title, one sentence of description, a hairline under each row.",
+    "A sticky preview panel on the right shows the hovered project, framed by small corner ticks like a viewfinder.",
+    "The hero is a 3D pixel field (switchable between pixel, point and wire modes) with the type on top.",
+    "Light and dark modes are both first-class, switched by a square icon button in the top bar."
+  ],
+  "right": [
+    { "title": "One curve for everything", "body": "Every transition uses the same ease-out curve at two durations. That single decision is why hovers, panels and reveals all feel related." },
+    { "title": "Honest status labels", "body": "Each project says what it really is: live, deployed, pre-pilot, in development. It builds trust and reads like a real engineer's notebook." },
+    { "title": "Poster type, calm reading", "body": "Anybody at 62% width and weight 800 shouts the titles; IBM Plex Sans whispers the details. The gap between them is the whole hierarchy." },
+    { "title": "Orange means active", "body": "Burnt orange only appears where something is current: the rule above the active row, its number, a dot. Nothing decorative." },
+    { "title": "A list that sells", "body": "A numbered list with one strong preview beats a grid of thumbnails: titles are readable at a glance and the preview gets the full stage." }
+  ],
+  "careful": [
+    "Uppercase condensed titles at 168px eat width; long words overflow on phones. Use clamp() and allow wrapping.",
+    "Grain textures over the paper should be a tiny tiled image or CSS noise, not a full-page PNG.",
+    "The 3D hero needs a static fallback for low-power devices and reduced motion."
+  ],
+  "apply": [
+    "Load Anybody as a variable font and set font-stretch: 62% with weight 800 for all titles, uppercase.",
+    "Use IBM Plex Sans for every sentence and IBM Plex Mono 12px uppercase for metadata.",
+    "Define one easing curve, cubic-bezier(0.16, 1, 0.3, 1), and use it for every transition in your app.",
+    "Turn your card grid into a numbered list with a sticky preview panel.",
+    "Reserve the orange for the active state only, and support both a paper light mode and a warm dark mode."
+  ]
+}
