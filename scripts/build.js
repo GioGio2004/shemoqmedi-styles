@@ -215,7 +215,7 @@ body.wall{overflow:hidden;background:#f6f6f4;height:100vh;height:100dvh;overscro
 /* kit pages: every value comes from the kit via custom properties */
 .kit{overflow-x:clip}.kit a{color:inherit}.kit .pill{color:#0a0a0a}.kit .kbtn{color:var(--fg)}.kit .kbtn.ghost{color:var(--bg)}.kit .pill.bl{cursor:pointer;font-variant-numeric:normal}.kit .pill.bl:hover{transform:scale(1.04)}.kit .pill svg{width:14px;height:14px}
 .js .kit [data-r]{opacity:0;transform:translateY(28px);transition:opacity var(--slow) var(--ease),transform var(--slow) var(--ease)}.js .kit [data-r].in{opacity:1;transform:none}
-.khero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:96px clamp(20px,4vw,56px) 0}
+.khero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:96px clamp(20px,4vw,56px) 0}.khero .kspec{font-size:clamp(3.5rem,calc(200vw / var(--len)),10rem)}
 .kmeta{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:auto}.kmeta h1{font:inherit;letter-spacing:inherit;text-transform:inherit;margin:0}
 .kspec{margin:48px 0 clamp(28px,4vw,56px);max-width:15ch}
 .kspec .dot{display:inline-block;width:.13em;height:.13em;background:var(--ac);margin-left:.05em}
