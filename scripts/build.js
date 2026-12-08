@@ -198,6 +198,28 @@ ul.plain,ol.plain{padding-left:20px;display:grid;gap:10px;max-width:72ch}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--fg);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;transition:transform .35s cubic-bezier(.16,1,.3,1)}.toast.on{transform:translate(-50%,0)}
 @media (max-width:820px){.hero,.khead{grid-template-columns:1fr}.sec{grid-template-columns:1fr;gap:16px}.grid{grid-template-columns:1fr}.mv{grid-template-columns:1fr}.fontlist div{grid-template-columns:1fr;gap:2px}.bar nav{gap:16px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* the wall */
+body.wall{overflow:hidden;background:#f6f6f4;height:100vh;height:100dvh;overscroll-behavior:none}
+#wall{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;opacity:0;transition:opacity .8s}
+.ready #wall{opacity:1}.dragging #wall{cursor:grabbing}
+.pill{position:fixed;z-index:5;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;border-radius:999px;font:500 16px/1 var(--head);letter-spacing:-.01em;color:#0a0a0a;text-decoration:none;border:0;cursor:pointer;
+ background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px rgba(255,255,255,.5),0 8px 28px rgba(0,0,0,.1);transition:transform .4s cubic-bezier(.16,1,.3,1),background .3s}
+.pill:hover{transform:scale(1.04);background:rgba(255,255,255,.78)}
+.pill i{width:9px;height:9px;background:var(--accent);display:block}
+.tl{top:22px;left:22px}.tr{top:22px;right:22px}.bl{bottom:22px;left:22px;font-variant-numeric:tabular-nums;cursor:default}.bl:hover{transform:none}.br{bottom:22px;right:22px}
+#tip{position:fixed;left:0;top:0;z-index:6;pointer-events:none;padding:10px 14px;border-radius:14px;background:rgba(10,10,10,.82);color:#fff;font:500 13px/1.35 var(--ui);opacity:0;transition:opacity .2s;max-width:260px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#tip.on{opacity:1}#tip b{display:block;font:600 14px/1.3 var(--head)}#tip span{opacity:.7}
+#hint{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:4;pointer-events:none;font:500 13px/1 var(--ui);color:#0a0a0a;background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);padding:12px 16px;border-radius:999px;transition:opacity .6s .2s}
+#hint.gone{opacity:0}
+#panel{position:fixed;inset:0;z-index:10;overflow:auto;background:rgba(246,246,244,.86);-webkit-backdrop-filter:blur(28px) saturate(1.4);backdrop-filter:blur(28px) saturate(1.4);opacity:0;visibility:hidden;transform:scale(1.02);transition:opacity .45s cubic-bezier(.16,1,.3,1),transform .45s cubic-bezier(.16,1,.3,1),visibility 0s .45s;outline:0}
+.open #panel{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+#panel .close{position:sticky;top:22px;float:right;margin:22px 22px 0 0}
+#panel .pill.close{position:sticky}
+.nogl #wall,.nogl #hint,.nogl #tip,.nogl .br,.nogl #panel .close{display:none}
+.nogl body.wall,body.wall.nogl{overflow:auto}
+.nogl #panel{position:static;opacity:1;visibility:visible;transform:none;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.nogl .pill{position:absolute}
+@media (max-width:640px){.pill{height:40px;padding:0 15px;font-size:14px}.tl{top:14px;left:14px}.tr{top:14px;right:14px}.bl{bottom:14px;left:14px}.br{bottom:14px;right:14px}#hint{display:none}}
 `;
 
 const DL = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v9m0 0L4 7m4 4l4-4M2 14h12"/></svg>';
@@ -247,15 +269,37 @@ function indexPage() {
 <div class="info"><h2><a href="/${s.slug}/">${esc(k.style)}</a></h2><a class="btn" href="/kits/${zipName(s)}" download>${DL}Download</a>
 <span class="by">From ${esc(s.title)}${s.creator !== s.title ? ' by ' + esc(s.creator) : ''} · ${esc(s.award)}, ${day(s.awardDate)}</span></div></article>`;
   }).join('\n');
-  return page({
-    title: 'Shemoqmedi Styles: design systems from award-winning sites, ready for Claude',
-    desc: 'Free style kits learned from Shemoqmedi Site of the Day winners: colours, type, spacing, motion and what each site does right, packed as tokens and a Claude skill.',
-    url: BASE + '/', fonts: kits.flatMap(x => kitFonts(x.kit)),
-    body: `<main class="wrap"><section class="hero"><h1>Style kits from award&#8209;winning sites<em>.</em></h1>
+  const data = kits.map(({ kit: k, site: s }) => ({ slug: s.slug, title: s.title, style: k.style, specimen: k.specimen, specimen2: k.specimen2, specimen2Font: k.specimen2Font,
+    colors: k.colors, fonts: k.fonts.map(f => ({ family: f.family, stack: f.stack, italic: !!f.italic, stretch: f.stretch })), type: k.type, motion: k.motion, radius: k.radius }));
+  const title = 'Shemoqmedi Styles: design systems from award-winning sites, ready for Claude';
+  const desc = 'Free style kits learned from Shemoqmedi Site of the Day winners: colours, type, spacing, motion and what each site does right, packed as tokens and a Claude skill.';
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${BASE}/">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${BASE}/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f6f6f4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Crect x='19' y='19' width='7' height='7' fill='%23ff4d00'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+${fontLinks(kits.flatMap(x => kitFonts(x.kit)))}
+<link rel="stylesheet" href="/styles.css"></head><body class="wall">
+<canvas id="wall" aria-hidden="true"></canvas>
+<a class="pill tl" href="/" aria-label="Shemoqmedi Styles home"><i></i>Shemoqmedi Styles</a>
+<a class="pill tr" href="https://shemoqmedi.space/submit?utm_source=styles">Submit your site</a>
+<span class="pill bl" id="clock" aria-hidden="true">Tbilisi</span>
+<button class="pill br" data-open>All kits</button>
+<div id="tip" aria-hidden="true"></div><div id="hint" aria-hidden="true">Drag to explore · click a tile</div>
+<div id="panel" tabindex="-1" role="dialog" aria-label="All style kits"><button class="pill close" data-close>Close</button>
+<main class="wrap"><section class="hero"><h1>Style kits from award&#8209;winning sites<em>.</em></h1>
 <p>Each kit reads a Shemoqmedi Site of the Day: its <strong>colours, type, spacing and motion</strong>, plus what it does right. Download it, drop the skill into Claude Code (or paste it into any AI chat) and bring the feel into your own app. Free, open source, one click.</p></section>
 <div class="meta"><span>${kits.length} kits</span><span>Free</span><span>Tokens + Tailwind + Claude skill</span></div>
-<section class="grid">${cards}</section></main>`,
-  });
+<section class="grid">${cards}</section></main>
+<footer class="wrap">
+<div><b style="color:var(--fg)">Learn the system, not the site.</b><br>Every kit describes a site its creator made and Shemoqmedi awarded. Use the colours, type and motion as a starting point and make it your own. Never copy a logo, name, image or text.</div>
+<div>Free and open source. Code MIT, kit text CC BY 4.0.<br><a href="${REPO}">Source on GitHub</a> · <a href="https://shemoqmedi.space">Shemoqmedi awards</a></div>
+<div>Is your site here and you would rather it was not, or something is wrong? Email <a href="mailto:${CONTACT}">${CONTACT}</a> and we will fix or remove it.</div>
+</footer></div>
+<script>window.STYLE_KITS=${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
+<script src="/canvas.js" defer></script>
+</body></html>`;
 }
 
 function kitPage(x) {
@@ -303,6 +347,7 @@ fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(path.join(DIST, 'kits'), { recursive: true });
 fs.writeFileSync(path.join(DIST, 'styles.css'), CSS.trim() + '\n');
 fs.writeFileSync(path.join(DIST, 'index.html'), indexPage());
+fs.copyFileSync(path.join(ROOT, 'site', 'canvas.js'), path.join(DIST, 'canvas.js'));
 for (const x of kits) {
   const d = path.join(DIST, x.site.slug); fs.mkdirSync(d, { recursive: true });
   fs.writeFileSync(path.join(d, 'index.html'), kitPage(x));
