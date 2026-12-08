@@ -5,6 +5,7 @@
 const fs = require('fs'); const path = require('path');
 const { zipSync, strToU8 } = require('fflate');
 const kitPage = require('./kitpage');
+const seo = require('./seo');
 
 const ROOT = path.join(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
@@ -197,6 +198,7 @@ body.wall{overflow:hidden;background:#f6f6f4;height:100vh;height:100dvh;overscro
 .intro-k{display:inline-flex;align-items:center;gap:10px;font:600 15px/1 var(--head)}.intro-k i{width:10px;height:10px;background:var(--accent)}
 #intro h2{font:800 clamp(40px,6vw,104px)/.94 var(--head);font-stretch:88%;letter-spacing:-.04em;max-width:17ch;color:#0a0a0a}
 #intro h2 em{font-style:normal;color:var(--accent)}
+.lost{background:#f6f6f4}.lost main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:22px;padding:clamp(24px,7vw,112px)}.lost .eyebrow{font-weight:600;color:var(--muted)}.lost h1{font:800 clamp(56px,11vw,168px)/.9 var(--head);font-stretch:88%;letter-spacing:-.045em;margin:0}.lost h1 em{font-style:normal;color:var(--accent)}.lost p{font-size:18px;color:var(--muted);margin:0}
 .intro-row{display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px}
 .intro-go{height:64px;padding:0 32px;border-radius:999px;border:0;background:#0a0a0a;color:#fff;font:600 18px/1 var(--head);cursor:pointer;display:inline-flex;align-items:center;gap:12px;transition:background .25s,transform .4s cubic-bezier(.16,1,.3,1)}
 .intro-go:hover{background:var(--accent);transform:translateY(-2px)}.intro-go span{transition:transform .4s cubic-bezier(.16,1,.3,1)}.intro-go:hover span{transform:translateX(4px)}
@@ -214,7 +216,7 @@ body.wall{overflow:hidden;background:#f6f6f4;height:100vh;height:100dvh;overscro
 .kit{overflow-x:clip}.kit a{color:inherit}.kit .pill{color:#0a0a0a}.kit .kbtn{color:var(--fg)}.kit .kbtn.ghost{color:var(--bg)}.kit .pill.bl{cursor:pointer;font-variant-numeric:normal}.kit .pill.bl:hover{transform:scale(1.04)}.kit .pill svg{width:14px;height:14px}
 .js .kit [data-r]{opacity:0;transform:translateY(28px);transition:opacity var(--slow) var(--ease),transform var(--slow) var(--ease)}.js .kit [data-r].in{opacity:1;transform:none}
 .khero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:96px clamp(20px,4vw,56px) 0}
-.kmeta{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:auto}
+.kmeta{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:auto}.kmeta h1{font:inherit;letter-spacing:inherit;text-transform:inherit;margin:0}
 .kspec{margin:48px 0 clamp(28px,4vw,56px);max-width:15ch}
 .kspec .dot{display:inline-block;width:.13em;height:.13em;background:var(--ac);margin-left:.05em}
 .kbar{display:flex;height:clamp(14px,2vw,22px);margin:0 calc(-1*clamp(20px,4vw,56px))}.kbar i{flex:1}
@@ -293,13 +295,10 @@ function indexPage() {
   }).join('\n');
   const data = kits.map(({ kit: k, site: s }) => ({ slug: s.slug, title: s.title, style: k.style, specimen: k.specimen, specimen2: k.specimen2, specimen2Font: k.specimen2Font,
     colors: k.colors, fonts: k.fonts.map(f => ({ family: f.family, stack: f.stack, italic: !!f.italic, stretch: f.stretch })), type: k.type, motion: k.motion, radius: k.radius }));
-  const title = 'Shemoqmedi Styles: design systems from standout sites, ready for Claude';
-  const desc = 'Free style kits learned from sites listed and awarded on Shemoqmedi: colours, type, spacing, motion and what each site does right, packed as tokens and a Claude skill.';
+  const title = 'Shemoqmedi Styles: free style kits for Claude, from real websites';
+  const desc = `${kits.length} design systems learned from sites on Shemoqmedi: fonts, colours, spacing, motion and what each site does right. Free tokens, Tailwind theme, Claude skill.`;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${BASE}/">
-<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${BASE}/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#f6f6f4">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Crect x='19' y='19' width='7' height='7' fill='%23ff4d00'/%3E%3C/svg%3E">
+${seo.head({ title, desc, path: '/', image: '/og/home.png', imageAlt: 'Shemoqmedi Styles: a wall of style kits, each drawn in its own colours and type', theme: '#f6f6f4', ld: seo.homeLd({ title, desc, kits }) })}
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 ${fontLinks(kits.flatMap(x => kitFonts(x.kit)), true)}
 <link rel="stylesheet" href="/styles.css"></head><body class="wall">
@@ -337,6 +336,7 @@ fs.mkdirSync(path.join(DIST, 'kits'), { recursive: true });
 fs.writeFileSync(path.join(DIST, 'styles.css'), CSS.trim() + '\n');
 fs.writeFileSync(path.join(DIST, 'index.html'), indexPage());
 for (const js of ['canvas.js', 'kit.js']) fs.copyFileSync(path.join(ROOT, 'site', js), path.join(DIST, js));
+fs.cpSync(path.join(ROOT, 'site', 'public'), DIST, { recursive: true }); // icons + share pictures (made by scripts/og.js)
 for (const x of kits) {
   const d = path.join(DIST, x.site.slug); fs.mkdirSync(d, { recursive: true });
   const next = kits[(kits.indexOf(x) + 1) % kits.length];
@@ -345,6 +345,21 @@ for (const x of kits) {
   const z = makeZip(x); fs.writeFileSync(path.join(DIST, 'kits', zipName(x.site)), z);
   console.log(`${x.site.slug}: ${(z.length / 1024).toFixed(1)} KB zip`);
 }
+// llms.txt: a plain map for AI assistants, pointing at each kit's DESIGN.md
+fs.writeFileSync(path.join(DIST, 'llms.txt'), [
+  '# Shemoqmedi Styles', '',
+  `> ${kits.length} free style kits learned from websites listed on Shemoqmedi (shemoqmedi.space). Each kit is a design system (colours, fonts, type scale, spacing, radius, motion) with notes on what the site does right. Point an AI coding assistant at a DESIGN.md and ask it to restyle a project in that style. Teach the system, never copy the site's logo, name, images or text.`, '',
+  '## Kits', '',
+  ...kits.map(({ kit: k, site: s }) => `- [${s.title} style kit: ${k.style}](${BASE}/${s.slug}/DESIGN.md): ${k.summary.split('. ')[0]}.`), '',
+  '## More', '',
+  `- [All kits](${BASE}/): the catalogue`, `- [Source code](${REPO}): MIT code, CC BY 4.0 kit text`, '- [Shemoqmedi](https://www.shemoqmedi.space): website awards and web design inspiration; submit a site at https://www.shemoqmedi.space/submit', '',
+].join('\n'));
+fs.writeFileSync(path.join(DIST, 'site.webmanifest'), JSON.stringify({ name: 'Shemoqmedi Styles', short_name: 'Styles', start_url: '/', display: 'standalone', background_color: '#f6f6f4', theme_color: '#f6f6f4',
+  icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/icon.svg', sizes: 'any', type: 'image/svg+xml' }] }, null, 2));
+fs.writeFileSync(path.join(DIST, '404.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>No kit here · Shemoqmedi Styles</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/icon.svg" type="image/svg+xml">
+${fontLinks([])}<link rel="stylesheet" href="/styles.css"></head><body class="lost">
+<main><p class="eyebrow">404</p><h1>No kit here<em>.</em></h1><p>The page moved or never existed. There are ${kits.length} kits on the wall.</p><a class="btn" href="/">Back to the wall</a></main></body></html>`);
 fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${BASE}/sitemap.xml\n`);
 fs.writeFileSync(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`
   + ['/', ...kits.map(x => `/${x.site.slug}/`)].map(u => `  <url><loc>${BASE}${u}</loc></url>`).join('\n') + '\n</urlset>\n');

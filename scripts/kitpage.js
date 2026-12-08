@@ -1,5 +1,7 @@
 // A kit page wears its own kit: colours, fonts, type scale, radius and motion all come from kit.json.
 // Our own chrome is only the frosted corner pills, so every page reads as one catalogue.
+const seo = require('./seo');
+
 module.exports = function kitPage(x, next, h) {
   const { kit: k, site: s } = x;
   const { esc, day, color, fontOf, typeCss, fontLinks, kitFonts, zipName, BASE, REPO, CONTACT, DL } = h;
@@ -54,14 +56,16 @@ body.kit{--bg:${bg};--fg:${fg};--ac:${ac};--muted:color-mix(in srgb,var(--fg) 64
   const nb = color(next.kit, 'bg'), nf = color(next.kit, 'fg');
   const nd = next.kit.type[0];
 
-  const title_ = `${k.style}: style kit from ${s.title} · Shemoqmedi Styles`;
-  const desc = `${k.summary.split('. ')[0]}. Free kit with tokens, a Tailwind theme and a Claude skill.`;
+  // titles aim at what people search: "<site> fonts", "<site> colours", "<site> design"
+  const title_ = `${s.title} design system: fonts, colours and tokens`;
+  const fams = [...new Set(k.fonts.map(f => f.family.replace(/\s*\(.*\)$/, '').replace(/ Italic$/, '')))].join(', ');
+  // unique per page: site + fonts first, the style's own name last when it fits
+  const base = `${s.title} fonts (${fams}), ${k.colors.length} colours, type scale and motion as a free kit for Claude, Tailwind and CSS.`;
+  const more = ` ${k.style[0].toUpperCase() + k.style.slice(1)}.`;
+  const desc = base.length + more.length <= 158 ? base + more : base;
 
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>${esc(title_)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${BASE}/${s.slug}/">
-<meta property="og:title" content="${esc(title_)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${BASE}/${s.slug}/"><meta property="og:type" content="article"><meta name="twitter:card" content="summary">
-<meta name="theme-color" content="${bg}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Crect x='19' y='19' width='7' height='7' fill='%23ff4d00'/%3E%3C/svg%3E">
+${seo.head({ title: title_, desc, path: `/${s.slug}/`, image: `/og/${s.slug}.png`, imageAlt: `${s.title} style kit: ${k.style}, shown in its own colours and type`, type: 'article', theme: bg, ld: seo.kitLd(x, { title: title_, desc, zip: zipName(s) }) })}
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 ${fontLinks([...kitFonts(k), ...kitFonts(next.kit)])}
 <link rel="stylesheet" href="/styles.css"><style>${style}</style>
@@ -73,8 +77,8 @@ ${fontLinks([...kitFonts(k), ...kitFonts(next.kit)])}
 <a class="pill br" href="/#kits">All kits</a>
 
 <header class="khero">
-  <div class="kmeta t-label" data-r><span>${esc(k.style)}</span><span>Learned from <a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a>${credit}</span><span>${esc(s.award)} · ${day(s.awardDate)}</span></div>
-  <h1 class="kspec t-display" data-r style="--len:${Math.round(Math.max((k.specimen + (k.specimen2 || "")).length, 2.4 * Math.max(...(k.specimen + " " + (k.specimen2 || "")).split(/\s+/).map(w => w.length))))}">${esc(k.specimen2 ? k.specimen : k.specimen.replace(/[.!]$/, ''))}${k.specimen2 ? `<br><span style="${esc(typeCss(k, { ...display, font: k.specimen2Font, weight: 400, tracking: '-0.02em', style: 'italic' }))}font-size:1em">${esc(k.specimen2)}</span>` : ''}<span class="dot"></span></h1>
+  <div class="kmeta t-label" data-r><h1>${esc(s.title)} style kit</h1><span>${esc(k.style)}</span><span>Learned from <a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a>${credit} · <a href="${esc(s.listingUrl)}">on Shemoqmedi</a></span><span>${esc(s.award)} · ${day(s.awardDate)}</span></div>
+  <p class="kspec t-display" data-r style="--len:${Math.round(Math.max((k.specimen + (k.specimen2 || "")).length, 2.4 * Math.max(...(k.specimen + " " + (k.specimen2 || "")).split(/\s+/).map(w => w.length))))}">${esc(k.specimen2 ? k.specimen : k.specimen.replace(/[.!]$/, ''))}${k.specimen2 ? `<br><span style="${esc(typeCss(k, { ...display, font: k.specimen2Font, weight: 400, tracking: '-0.02em', style: 'italic' }))}font-size:1em">${esc(k.specimen2)}</span>` : ''}<span class="dot"></span></p>
   <div class="kbar">${k.colors.filter(c => c.hex !== bg && /^#/.test(c.hex)).map(c => `<i style="background:${c.hex}"></i>`).join('')}</div>
 </header>
 
